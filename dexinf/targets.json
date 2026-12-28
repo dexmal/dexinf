@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "targets": [
+    {
+      "name": "nvidia/rtx4090d",
+      "compute_capability": [
+        8,
+        9
+      ],
+      "cuda_arch": "sm_89",
+      "runtime_name_fragment": "RTX 4090 D",
+      "gpu_name": "NVIDIA GeForce RTX 4090 D",
+      "gpu_multiprocessors": 114
+    },
+    {
+      "name": "nvidia/rtx4090",
+      "compute_capability": [
+        8,
+        9
+      ],
+      "cuda_arch": "sm_89",
+      "runtime_name_fragment": "RTX 4090",
+      "gpu_name": "NVIDIA GeForce RTX 4090",
+      "gpu_multiprocessors": 128
+    },
+    {
+      "name": "nvidia/pro6000",
+      "compute_capability": [
+        12,
+        0
+      ],
+      "cuda_arch": "sm_120",
+      "runtime_name_fragment": "RTX PRO 6000"
+    },
+    {
+      "name": "nvidia/h100",
+      "compute_capability": [
+        9,
+        0
+      ],
+      "cuda_arch": "sm_90",
+      "runtime_name_fragment": "H100"
+    },
+    {
+      "name": "nvidia/h200",
+      "compute_capability": [
+        9,
+        0
+      ],
+      "cuda_arch": "sm_90",
+      "runtime_name_fragment": "H200"
+    },
+    {
+      "name": "nvidia/thor",
+      "compute_capability": [
+        11,
+        0
+      ],
+      "cuda_arch": "sm_110",
+      "runtime_name_fragment": "Thor",
+      "gpu_name": "NVIDIA Thor",
+      "gpu_multiprocessors": 20
+    }
+  ]
+}

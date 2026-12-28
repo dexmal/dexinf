@@ -1,0 +1,390 @@
+{
+  "schema_version": 1,
+  "target": {
+    "name": "nvidia/rtx4090d",
+    "compute_capability": "8.9"
+  },
+  "cases": [
+    {
+      "name": "legacy-model-target-absent",
+      "stage": {
+        "target": "sm_89",
+        "scope": "pi05-native-sm89-build-provenance"
+      },
+      "model": {
+        "command": []
+      },
+      "accepted": true
+    },
+    {
+      "name": "legacy-model-target-null",
+      "stage": {
+        "target": "sm_89",
+        "scope": "pi05-native-sm89-build-provenance"
+      },
+      "model": {
+        "command": [],
+        "target": null
+      },
+      "accepted": true
+    },
+    {
+      "name": "legacy-product-contract-null",
+      "stage": {
+        "target": "sm_89",
+        "scope": "pi05-native-sm89-build-provenance"
+      },
+      "model": {
+        "command": null,
+        "target_contract": null
+      },
+      "accepted": true
+    },
+    {
+      "name": "explicit-sm89-model-target",
+      "stage": {
+        "target": "sm_89",
+        "scope": "pi05-native-sm89-build-provenance"
+      },
+      "model": {
+        "command": [],
+        "target": "sm_89"
+      },
+      "accepted": true
+    },
+    {
+      "name": "explicit-product-contract",
+      "stage": {
+        "target": "sm_89",
+        "scope": "pi05-native-sm89-build-provenance"
+      },
+      "model": {
+        "command": [
+          "g++",
+          "-DPI05_CUDA_ARCH_MAJOR=8",
+          "-DPI05_CUDA_ARCH_MINOR=9",
+          "-DPI05_CUDA_PRODUCT=\"RTX 4090 D\""
+        ],
+        "target_contract": {
+          "name": "nvidia/rtx4090d",
+          "compute_capability": "8.9",
+          "major": 8,
+          "minor": 9
+        }
+      },
+      "accepted": true
+    },
+    {
+      "name": "partial-consistent-product-contract",
+      "stage": {
+        "target": "sm_89",
+        "scope": "pi05-native-sm89-build-provenance",
+        "target_contract": {
+          "name": "nvidia/rtx4090d",
+          "compute_capability": "8.9"
+        }
+      },
+      "model": {
+        "command": []
+      },
+      "accepted": true
+    },
+    {
+      "name": "wrong-stage-target",
+      "stage": {
+        "target": "sm_90",
+        "scope": "pi05-native-sm89-build-provenance"
+      },
+      "model": {
+        "command": []
+      },
+      "accepted": false
+    },
+    {
+      "name": "wrong-stage-scope",
+      "stage": {
+        "target": "sm_89",
+        "scope": "pi05-native-sm90-build-provenance"
+      },
+      "model": {
+        "command": []
+      },
+      "accepted": false
+    },
+    {
+      "name": "missing-stage-scope",
+      "stage": {
+        "target": "sm_89",
+        "scope": null
+      },
+      "model": {
+        "command": []
+      },
+      "accepted": false
+    },
+    {
+      "name": "wrong-model-target",
+      "stage": {
+        "target": "sm_89",
+        "scope": "pi05-native-sm89-build-provenance"
+      },
+      "model": {
+        "command": [],
+        "target": "sm_90"
+      },
+      "accepted": false
+    },
+    {
+      "name": "arch-suffix-not-silently-normalized",
+      "stage": {
+        "target": "sm_89",
+        "scope": "pi05-native-sm89-build-provenance"
+      },
+      "model": {
+        "command": [],
+        "target": "sm_89a"
+      },
+      "accepted": false
+    },
+    {
+      "name": "stage-conflicting-name-nvidia/rtx4090",
+      "stage": {
+        "target": "sm_89",
+        "scope": "pi05-native-sm89-build-provenance",
+        "target_contract": {
+          "name": "nvidia/rtx4090"
+        }
+      },
+      "model": {
+        "command": []
+      },
+      "accepted": false
+    },
+    {
+      "name": "stage-conflicting-compute_capability-11.0",
+      "stage": {
+        "target": "sm_89",
+        "scope": "pi05-native-sm89-build-provenance",
+        "target_contract": {
+          "compute_capability": "11.0"
+        }
+      },
+      "model": {
+        "command": []
+      },
+      "accepted": false
+    },
+    {
+      "name": "stage-conflicting-major-11",
+      "stage": {
+        "target": "sm_89",
+        "scope": "pi05-native-sm89-build-provenance",
+        "target_contract": {
+          "major": 11
+        }
+      },
+      "model": {
+        "command": []
+      },
+      "accepted": false
+    },
+    {
+      "name": "stage-conflicting-minor-0",
+      "stage": {
+        "target": "sm_89",
+        "scope": "pi05-native-sm89-build-provenance",
+        "target_contract": {
+          "minor": 0
+        }
+      },
+      "model": {
+        "command": []
+      },
+      "accepted": false
+    },
+    {
+      "name": "stage-conflicting-major-true",
+      "stage": {
+        "target": "sm_89",
+        "scope": "pi05-native-sm89-build-provenance",
+        "target_contract": {
+          "major": true
+        }
+      },
+      "model": {
+        "command": []
+      },
+      "accepted": false
+    },
+    {
+      "name": "stage-contract-nonobject",
+      "stage": {
+        "target": "sm_89",
+        "scope": "pi05-native-sm89-build-provenance",
+        "target_contract": "sm_89"
+      },
+      "model": {
+        "command": []
+      },
+      "accepted": false
+    },
+    {
+      "name": "model-conflicting-name-nvidia/rtx4090",
+      "stage": {
+        "target": "sm_89",
+        "scope": "pi05-native-sm89-build-provenance"
+      },
+      "model": {
+        "command": [],
+        "target_contract": {
+          "name": "nvidia/rtx4090"
+        }
+      },
+      "accepted": false
+    },
+    {
+      "name": "model-conflicting-compute_capability-11.0",
+      "stage": {
+        "target": "sm_89",
+        "scope": "pi05-native-sm89-build-provenance"
+      },
+      "model": {
+        "command": [],
+        "target_contract": {
+          "compute_capability": "11.0"
+        }
+      },
+      "accepted": false
+    },
+    {
+      "name": "model-conflicting-major-11",
+      "stage": {
+        "target": "sm_89",
+        "scope": "pi05-native-sm89-build-provenance"
+      },
+      "model": {
+        "command": [],
+        "target_contract": {
+          "major": 11
+        }
+      },
+      "accepted": false
+    },
+    {
+      "name": "model-conflicting-minor-0",
+      "stage": {
+        "target": "sm_89",
+        "scope": "pi05-native-sm89-build-provenance"
+      },
+      "model": {
+        "command": [],
+        "target_contract": {
+          "minor": 0
+        }
+      },
+      "accepted": false
+    },
+    {
+      "name": "model-conflicting-major-true",
+      "stage": {
+        "target": "sm_89",
+        "scope": "pi05-native-sm89-build-provenance"
+      },
+      "model": {
+        "command": [],
+        "target_contract": {
+          "major": true
+        }
+      },
+      "accepted": false
+    },
+    {
+      "name": "model-contract-nonobject",
+      "stage": {
+        "target": "sm_89",
+        "scope": "pi05-native-sm89-build-provenance"
+      },
+      "model": {
+        "command": [],
+        "target_contract": "sm_89"
+      },
+      "accepted": false
+    },
+    {
+      "name": "conflicting-model-compiler-major",
+      "stage": {
+        "target": "sm_89",
+        "scope": "pi05-native-sm89-build-provenance"
+      },
+      "model": {
+        "command": [
+          "g++",
+          "-DPI05_CUDA_ARCH_MAJOR=8",
+          "-DPI05_CUDA_ARCH_MINOR=9",
+          "-DPI05_CUDA_PRODUCT=\"RTX 4090 D\"",
+          "-DPI05_CUDA_ARCH_MAJOR=11"
+        ]
+      },
+      "accepted": false
+    },
+    {
+      "name": "conflicting-model-compiler-minor",
+      "stage": {
+        "target": "sm_89",
+        "scope": "pi05-native-sm89-build-provenance"
+      },
+      "model": {
+        "command": [
+          "g++",
+          "-DPI05_CUDA_ARCH_MAJOR=8",
+          "-DPI05_CUDA_ARCH_MINOR=9",
+          "-DPI05_CUDA_PRODUCT=\"RTX 4090 D\"",
+          "-DPI05_CUDA_ARCH_MINOR=0"
+        ]
+      },
+      "accepted": false
+    },
+    {
+      "name": "conflicting-model-compiler-product",
+      "stage": {
+        "target": "sm_89",
+        "scope": "pi05-native-sm89-build-provenance"
+      },
+      "model": {
+        "command": [
+          "g++",
+          "-DPI05_CUDA_ARCH_MAJOR=8",
+          "-DPI05_CUDA_ARCH_MINOR=9",
+          "-DPI05_CUDA_PRODUCT=\"RTX 4090 D\"",
+          "-DPI05_CUDA_PRODUCT=\"H100\""
+        ]
+      },
+      "accepted": false
+    },
+    {
+      "name": "command-not-array",
+      "stage": {
+        "target": "sm_89",
+        "scope": "pi05-native-sm89-build-provenance"
+      },
+      "model": {
+        "command": "g++"
+      },
+      "accepted": false
+    },
+    {
+      "name": "command-nonstring-argument",
+      "stage": {
+        "target": "sm_89",
+        "scope": "pi05-native-sm89-build-provenance"
+      },
+      "model": {
+        "command": [
+          "g++",
+          89
+        ]
+      },
+      "accepted": false
+    }
+  ]
+}

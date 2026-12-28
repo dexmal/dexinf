@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "model_id": "dm05-libero",
+  "suite": "libero-full",
+  "episodes": 2000,
+  "require_disjoint_selection_confirmation": true,
+  "minimum_delta_successes": 0
+}

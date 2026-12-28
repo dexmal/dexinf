@@ -1,0 +1,167 @@
+{
+  "schema_version": 1,
+  "target": {
+    "name": "nvidia/thor",
+    "gpu_name": "NVIDIA Thor",
+    "cuda_capability": [
+      11,
+      0
+    ],
+    "multiprocessors": 20
+  },
+  "buckets": [
+    576,
+    704,
+    768,
+    896,
+    1024
+  ],
+  "kernels": {
+    "prefix_image_merge": {
+      "block_scan": 1024,
+      "block_h": 1024,
+      "num_warps": 8
+    },
+    "prefix_input_rmsnorm": {
+      "max_programs": 1024,
+      "block_h": 1024,
+      "num_warps": 8
+    },
+    "qkv_qknorm_rope_split": {
+      "max_programs": 1024,
+      "block_d": 256,
+      "num_warps": 8
+    },
+    "input_adarmsnorm": {
+      "max_programs": 1024,
+      "block_h": 1024,
+      "num_warps": 8
+    },
+    "suffix_attn_postnorm_residual_prenorm": {
+      "max_programs": 1024,
+      "block_h": 1024,
+      "num_warps": 8
+    },
+    "suffix_post_ffn_norm_residual": {
+      "max_programs": 1024,
+      "block_h": 1024,
+      "num_warps": 8
+    },
+    "prefix_attn_postnorm_residual_prenorm": {
+      "max_programs": 1024,
+      "block_h": 1024,
+      "num_warps": 8
+    },
+    "prefix_geglu_from_gate_up": {
+      "block_m": 16,
+      "block_n": 64,
+      "num_warps": 4,
+      "num_stages": 4
+    },
+    "prefix_post_ffn_norm_residual": {
+      "max_programs": 1024,
+      "block_h": 1024,
+      "num_warps": 8
+    },
+    "geglu_gate_up": {
+      "block_m": 8,
+      "block_n": 64,
+      "block_k": 32,
+      "num_warps": 4,
+      "num_stages": 4
+    },
+    "mlp_down": {
+      "block_m": 16,
+      "block_n": 32,
+      "block_k": 256,
+      "num_warps": 4,
+      "num_stages": 4
+    },
+    "suffix_qk_logits": {
+      "block_m": 16,
+      "block_n": 32,
+      "block_d": 64,
+      "num_warps": 4,
+      "num_stages": 4
+    },
+    "suffix_softmax": {
+      "block_m": 2,
+      "block_k": 1024,
+      "num_warps": 8
+    },
+    "suffix_attn_value": {
+      "block_m": 16,
+      "block_n": 64,
+      "block_k": 64,
+      "num_warps": 4,
+      "num_stages": 4
+    },
+    "prefix_attention": {
+      "block_m": 16,
+      "block_n": 32,
+      "flex_block_m": 128,
+      "flex_block_n": 128,
+      "num_warps": 4,
+      "num_stages": 1
+    }
+  },
+  "provenance": {
+    "kind": "thor_bf16_profile_composition",
+    "bucket_576_source": "nvidia-thor-b576.json",
+    "other_buckets_source": "nvidia-thor-native.json",
+    "validation": "B576 OpenDM tuning only; native parity and latency require target validation"
+  },
+  "bucket_overrides": {
+    "576": {
+      "geglu_gate_up": {
+        "block_k": 32,
+        "block_m": 16,
+        "block_n": 64,
+        "num_stages": 3,
+        "num_warps": 4
+      },
+      "mlp_down": {
+        "block_k": 64,
+        "block_m": 16,
+        "block_n": 64,
+        "num_stages": 4,
+        "num_warps": 4
+      },
+      "prefix_attention": {
+        "block_m": 64,
+        "block_n": 64,
+        "flex_block_m": 128,
+        "flex_block_n": 128,
+        "num_stages": 1,
+        "num_warps": 4
+      },
+      "prefix_attn_postnorm_residual_prenorm": {
+        "block_h": 1024,
+        "max_programs": 576,
+        "num_warps": 8
+      },
+      "prefix_post_ffn_norm_residual": {
+        "block_h": 4096,
+        "max_programs": 1024,
+        "num_warps": 8
+      },
+      "qkv_qknorm_rope_split": {
+        "block_d": 256,
+        "max_programs": 1024,
+        "num_warps": 4
+      },
+      "suffix_attn_value": {
+        "block_k": 32,
+        "block_m": 16,
+        "block_n": 64,
+        "num_stages": 4,
+        "num_warps": 4
+      },
+      "suffix_softmax": {
+        "block_k": 1024,
+        "block_m": 4,
+        "num_warps": 8
+      }
+    }
+  }
+}

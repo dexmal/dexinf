@@ -1,0 +1,20 @@
+{
+  "method": "snapflow",
+  "schema_version": 1,
+  "teacher_policy": "online_self",
+  "fm_fraction": 0.5,
+  "shortcut_weight": 0.1,
+  "time_sampler": "beta_1p5_1",
+  "velocity_clip": 20.0,
+  "precision_policy": "bf16_mixed",
+  "target_time_init_seed": 20260805,
+  "steps": 30000,
+  "learning_rate": 2e-05,
+  "weight_decay": 0.01,
+  "batch_size": 8,
+  "gradient_accumulation_steps": 1,
+  "export_every": 1000,
+  "seed": 42,
+  "distributed": "none",
+  "branch_mode": "mixed"
+}

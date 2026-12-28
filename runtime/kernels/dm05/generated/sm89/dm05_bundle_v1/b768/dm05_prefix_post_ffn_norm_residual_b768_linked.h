@@ -1,0 +1,12 @@
+#include <cuda.h>
+
+CUresult dm05_prefix_post_ffn_norm_residual_b768_768x2560x1em06x1024_warps8xstages3(CUstream stream, CUdeviceptr mlp_out_ptr, CUdeviceptr residual_ptr, CUdeviceptr post_ffn_norm_weight_ptr, CUdeviceptr layer_out_ptr);
+void load_dm05_prefix_post_ffn_norm_residual_b768_768x2560x1em06x1024_warps8xstages3();
+void unload_dm05_prefix_post_ffn_norm_residual_b768_768x2560x1em06x1024_warps8xstages3();
+
+int dm05_prefix_post_ffn_norm_residual_b768_get_num_algos(void);
+
+CUresult dm05_prefix_post_ffn_norm_residual_b768_default(CUstream stream, CUdeviceptr mlp_out_ptr, CUdeviceptr residual_ptr, CUdeviceptr post_ffn_norm_weight_ptr, CUdeviceptr layer_out_ptr);
+CUresult dm05_prefix_post_ffn_norm_residual_b768(CUstream stream, CUdeviceptr mlp_out_ptr, CUdeviceptr residual_ptr, CUdeviceptr post_ffn_norm_weight_ptr, CUdeviceptr layer_out_ptr, int algo_id);
+void load_dm05_prefix_post_ffn_norm_residual_b768();
+void unload_dm05_prefix_post_ffn_norm_residual_b768();

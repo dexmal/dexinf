@@ -1,0 +1,152 @@
+{
+  "bucket_overrides": {
+    "576": {
+      "geglu_gate_up": {
+        "block_k": 32,
+        "block_m": 16,
+        "block_n": 64,
+        "num_stages": 3,
+        "num_warps": 4
+      },
+      "prefix_attention": {
+        "block_m": 64,
+        "block_n": 64,
+        "flex_block_m": 128,
+        "flex_block_n": 128,
+        "num_stages": 1,
+        "num_warps": 4
+      },
+      "prefix_attn_postnorm_residual_prenorm": {
+        "block_h": 1024,
+        "max_programs": 576,
+        "num_warps": 8
+      },
+      "prefix_post_ffn_norm_residual": {
+        "block_h": 4096,
+        "max_programs": 1024,
+        "num_warps": 8
+      },
+      "qkv_qknorm_rope_split": {
+        "block_d": 256,
+        "max_programs": 1024,
+        "num_warps": 4
+      }
+    }
+  },
+  "buckets": [
+    576
+  ],
+  "kernels": {
+    "geglu_gate_up": {
+      "block_k": 32,
+      "block_m": 16,
+      "block_n": 64,
+      "num_stages": 4,
+      "num_warps": 4
+    },
+    "input_adarmsnorm": {
+      "block_h": 1024,
+      "max_programs": 1024,
+      "num_warps": 8
+    },
+    "mlp_down": {
+      "block_k": 64,
+      "block_m": 16,
+      "block_n": 64,
+      "num_stages": 4,
+      "num_warps": 4
+    },
+    "prefix_attention": {
+      "block_m": 16,
+      "block_n": 32,
+      "flex_block_m": 128,
+      "flex_block_n": 128,
+      "num_stages": 1,
+      "num_warps": 4
+    },
+    "prefix_attn_postnorm_residual_prenorm": {
+      "block_h": 1024,
+      "max_programs": 1024,
+      "num_warps": 8
+    },
+    "prefix_geglu_from_gate_up": {
+      "block_m": 16,
+      "block_n": 64,
+      "num_stages": 4,
+      "num_warps": 4
+    },
+    "prefix_image_merge": {
+      "block_h": 1024,
+      "block_scan": 1024,
+      "num_warps": 8
+    },
+    "prefix_input_rmsnorm": {
+      "block_h": 1024,
+      "max_programs": 1024,
+      "num_warps": 8
+    },
+    "prefix_post_ffn_norm_residual": {
+      "block_h": 1024,
+      "max_programs": 1024,
+      "num_warps": 8
+    },
+    "qkv_qknorm_rope_split": {
+      "block_d": 256,
+      "max_programs": 1024,
+      "num_warps": 8
+    },
+    "suffix_attn_postnorm_residual_prenorm": {
+      "block_h": 1024,
+      "max_programs": 1024,
+      "num_warps": 8
+    },
+    "suffix_attn_value": {
+      "block_k": 32,
+      "block_m": 16,
+      "block_n": 64,
+      "num_stages": 4,
+      "num_warps": 4
+    },
+    "suffix_post_ffn_norm_residual": {
+      "block_h": 1024,
+      "max_programs": 1024,
+      "num_warps": 8
+    },
+    "suffix_qk_logits": {
+      "block_d": 64,
+      "block_m": 16,
+      "block_n": 32,
+      "num_stages": 4,
+      "num_warps": 4
+    },
+    "suffix_softmax": {
+      "block_k": 1024,
+      "block_m": 4,
+      "num_warps": 8
+    }
+  },
+  "provenance": {
+    "bucket": 576,
+    "engine_sha256": "727d5b1c149482077492aa16ef407953c330894d27b4058aca68837bab1d35fd",
+    "kind": "dm05_cuda_graph_profile",
+    "num_images": 2,
+    "opendm_commit": "8c25bea5e0c5aad593001a0926614f8877ed3093",
+    "processed_prefix_length": 557,
+    "report": "artifacts/device-kernel-profiles/thor-b576/report.json",
+    "source_profile_sha256": "f4f71655984699025bebd3e37aa30ed1a43ec49df6a90863f35231f68aaa585c",
+    "tensorrt": "10.13.3.9",
+    "torch": "2.11.0",
+    "torch_cuda": "13.0",
+    "triton": "3.6.0"
+  },
+  "schema_version": 1,
+  "target": {
+    "cuda_capability": [
+      11,
+      0
+    ],
+    "gpu_name": "NVIDIA Thor",
+    "multiprocessors": 20,
+    "name": "nvidia/thor"
+  }
+}

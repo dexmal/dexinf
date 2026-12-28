@@ -1,0 +1,21 @@
+repos:
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.14.2
+    hooks:
+      - id: ruff-format
+        files: ^(dexinf|tools|tests|examples|tutorial)/.*\.py$
+  - repo: local
+    hooks:
+      - id: rustfmt
+        name: Rust formatting
+        language: system
+        entry: cargo fmt --all -- --check
+        files: \.rs$
+        pass_filenames: false
+      - id: clang-format
+        name: C++ and CUDA formatting
+        language: python
+        entry: python tools/format_native.py --check
+        additional_dependencies: [clang-format==18.1.8]
+        files: ^runtime/.*\.(c|cc|cpp|h|cuh|cu)$
+        pass_filenames: false

@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "model_id": "dm05-robotwin2",
+  "family": "dm05",
+  "robot_prompt_label": "Aloha RoboTwin2",
+  "hf_repo": "Dexmal/DM05-robotwin2",
+  "revision": "bef09062f8d9744b7691d0a5db4e23834e46071e",
+  "cameras": [
+    "head_camera_rgb",
+    "left_camera_rgb",
+    "right_camera_rgb"
+  ],
+  "image_prompts": [
+    "Head",
+    "Left wrist",
+    "Right wrist"
+  ],
+  "state_dim": 14,
+  "action_dim": 14,
+  "chunk_size": 50,
+  "add_state": true,
+  "sampling": {
+    "method": "legacy_euler",
+    "steps": 10
+  },
+  "files": {
+    "model.safetensors": {
+      "sha256": "74e8dbb475148080e35ede3f6823322eb6a0b061c8f843a932a4c4ce879bd282",
+      "size_bytes": 11658431136
+    },
+    "config.json": {
+      "sha256": "43b2a56ed9c79c3068849caa0a140458515e654d34ae0b06bb0bbb3ef4dd0f80",
+      "size_bytes": 6795
+    },
+    "norm_stats.json": {
+      "sha256": "0626f5fe65b2f2e44208034448fdda75dc4405fb7687e4a836bea97fafda51df",
+      "size_bytes": 3339
+    },
+    "tokenizer.json": {
+      "sha256": "daab2354f8a74e70d70b4d1f804939b68a8c9624dd06cb7858e52dd8970e9726",
+      "size_bytes": 33384567
+    },
+    "tokenizer_config.json": {
+      "sha256": "eb28e3a9807f77cd74dce1b8aed91884621c0302941794470c5a46f884462615",
+      "size_bytes": 715
+    },
+    "chat_template.jinja": {
+      "sha256": "7de1c58e208eda46e9c7f86397df37ec49883aeece39fb961e0a6b24088dd3c4",
+      "size_bytes": 1532
+    },
+    "processor_config.json": {
+      "sha256": "9eb2e8baf401c81b1517343d1dfc799a4c1b2238acaece111fe68f5fbe3a8d57",
+      "size_bytes": 560
+    },
+    "generation_config.json": {
+      "sha256": "640dbc106facaf0fb90980b5e182ce0c1fcfad6e88da14737578b5b65cb42f7a",
+      "size_bytes": 204
+    }
+  }
+}

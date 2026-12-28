@@ -1,0 +1,2211 @@
+{
+  "schema_version": 1,
+  "pytorch_commit": "70d99e998b4955e0049d13a98d77ae1b14db1f45",
+  "cutlass_commit": "0d2b201e8c1c4a03efa6e9c468161916e2334725",
+  "build_shared_libraries": true,
+  "cmake_disabled": [
+    "C10_USE_GLOG",
+    "C10_USE_GFLAGS",
+    "C10_USE_NUMA",
+    "C10_USE_MSVC_STATIC_RUNTIME",
+    "C10_USE_ROCM_KERNEL_ASSERT"
+  ],
+  "files": {
+    "ATen/cuda/PhiloxCudaState.h": {
+      "project": "pytorch",
+      "upstream_path": "aten/src/ATen/cuda/PhiloxCudaState.h",
+      "upstream_sha256": "f4285f95d94517827a41cafb54d06dad0ffe8ca56842ab883ae24a2d83d7cf49",
+      "installed_sha256": "c75298a4ada2e39b8c116b77ba275eb51f15ca9fb4bec1a472931076a104ff69",
+      "transform": "packaging_stable_api_guard",
+      "size_bytes": 339
+    },
+    "ATen/cuda/PhiloxUtils.cuh": {
+      "project": "pytorch",
+      "upstream_path": "aten/src/ATen/cuda/PhiloxUtils.cuh",
+      "upstream_sha256": "a559efb61b2e2078059de6d5e3f823d35297a6ea3716075d7377168b5bacc331",
+      "installed_sha256": "e36bd8564c79a83b1a9003176a4985337cc45e0cf1028a181bd8f9f4d4ff749f",
+      "transform": "packaging_stable_api_guard",
+      "size_bytes": 349
+    },
+    "ATen/cuda/detail/PhiloxCudaStateRaw.cuh": {
+      "project": "pytorch",
+      "upstream_path": "aten/src/ATen/cuda/detail/PhiloxCudaStateRaw.cuh",
+      "upstream_sha256": "6e65574961c05cfe25e9e8ce1f8f41e1bab8a0745baa521b02d68e6f308dfffc",
+      "installed_sha256": "d5bc0f886293eb60fb56ce25944425e164d3ef96966b735f80d63b1c147236f5",
+      "transform": "packaging_stable_api_guard",
+      "size_bytes": 1612
+    },
+    "ATen/cuda/detail/UnpackRaw.cuh": {
+      "project": "pytorch",
+      "upstream_path": "aten/src/ATen/cuda/detail/UnpackRaw.cuh",
+      "upstream_sha256": "64dc8c3fa182f876a4c876c24d7d1540ba90b74b14633fcbcb6d2a2b0b096536",
+      "installed_sha256": "8f98bbaf6d640ab83a48a41ffc104ffee0eb8a2e3122ea78217e19da928b5e7a",
+      "transform": "packaging_stable_api_guard",
+      "size_bytes": 1993
+    },
+    "ATen/native/transformers/cuda/mem_eff_attention/debug_utils.h": {
+      "project": "pytorch",
+      "upstream_path": "aten/src/ATen/native/transformers/cuda/mem_eff_attention/debug_utils.h",
+      "upstream_sha256": "0bc7029c77ea42c8144e92814a7417c7b49acb4dee002fba0763a35a7ee27c02",
+      "installed_sha256": "871148d3f18efd60935ef35c6d70f0e892ddd5975157b49ccc7f01e31ee6b7ff",
+      "transform": "packaging_stable_api_guard",
+      "size_bytes": 10508
+    },
+    "ATen/native/transformers/cuda/mem_eff_attention/epilogue/epilogue_pipelined.h": {
+      "project": "pytorch",
+      "upstream_path": "aten/src/ATen/native/transformers/cuda/mem_eff_attention/epilogue/epilogue_pipelined.h",
+      "upstream_sha256": "1c354cf139f6ae6b05fd22c41e3b18ad088d9d1a7165f58a0797c305d5ad45fa",
+      "installed_sha256": "a01ca0bfadc696111555218f257fd203a0a52867678e0f6d28f2c3d304658abc",
+      "transform": "packaging_stable_api_guard",
+      "size_bytes": 22541
+    },
+    "ATen/native/transformers/cuda/mem_eff_attention/epilogue/epilogue_rescale_output.h": {
+      "project": "pytorch",
+      "upstream_path": "aten/src/ATen/native/transformers/cuda/mem_eff_attention/epilogue/epilogue_rescale_output.h",
+      "upstream_sha256": "b0091648d28473857fd2aa79c583c390a4bdb64eb56fb65122460db5ec887621",
+      "installed_sha256": "69a175de0d5af86a634929e45a519299b7728ba23738256889110f2c4127fd57",
+      "transform": "packaging_stable_api_guard",
+      "size_bytes": 8036
+    },
+    "ATen/native/transformers/cuda/mem_eff_attention/epilogue/epilogue_thread_apply_logsumexp.h": {
+      "project": "pytorch",
+      "upstream_path": "aten/src/ATen/native/transformers/cuda/mem_eff_attention/epilogue/epilogue_thread_apply_logsumexp.h",
+      "upstream_sha256": "a7144a5582b8f967cdb3f3a8e9bc481ff69d7deb6ed7c01279344ffa958c1fb6",
+      "installed_sha256": "8ab69b5c63b069528882801ef4704122345e78a552d8db1b3d5e9c4c3e7c23c8",
+      "transform": "packaging_stable_api_guard",
+      "size_bytes": 6377
+    },
+    "ATen/native/transformers/cuda/mem_eff_attention/gemm/custom_mma.h": {
+      "project": "pytorch",
+      "upstream_path": "aten/src/ATen/native/transformers/cuda/mem_eff_attention/gemm/custom_mma.h",
+      "upstream_sha256": "5bdb4c6606d73a76fd740e762dcda90b175039d5e13cec18e1b074e1e9179397",
+      "installed_sha256": "38351d0f6633554503829d1b532216e9aec87ca279c41ad7f151a0893cc3fadf",
+      "transform": "packaging_stable_api_guard",
+      "size_bytes": 2745
+    },
+    "ATen/native/transformers/cuda/mem_eff_attention/gemm/custom_mma_base.h": {
+      "project": "pytorch",
+      "upstream_path": "aten/src/ATen/native/transformers/cuda/mem_eff_attention/gemm/custom_mma_base.h",
+      "upstream_sha256": "36674e649973ce3d05cbff6678894f8fea60a67b76438bed12168c913ac337c6",
+      "installed_sha256": "0999e3ebf45524eb9fd0bdaaaa3841837eb5d00e193acaa94e7b2ee93955107a",
+      "transform": "packaging_stable_api_guard",
+      "size_bytes": 6495
+    },
+    "ATen/native/transformers/cuda/mem_eff_attention/gemm/custom_mma_multistage.h": {
+      "project": "pytorch",
+      "upstream_path": "aten/src/ATen/native/transformers/cuda/mem_eff_attention/gemm/custom_mma_multistage.h",
+      "upstream_sha256": "2b73ea750e2f2455d42a2b6dcdf2553ed223a1efcd0865688866f3253dd80b41",
+      "installed_sha256": "fe4bc9fe542fa6b6f2ebd216a3d62062d96a20cd36bbde7083e140080656aa36",
+      "transform": "packaging_stable_api_guard",
+      "size_bytes": 27535
+    },
+    "ATen/native/transformers/cuda/mem_eff_attention/gemm/custom_mma_pipelined.h": {
+      "project": "pytorch",
+      "upstream_path": "aten/src/ATen/native/transformers/cuda/mem_eff_attention/gemm/custom_mma_pipelined.h",
+      "upstream_sha256": "71c2bb92d8a3ba5926cf27d1bf4657cd61b018f9cc6f03d937386bbb1f4876f1",
+      "installed_sha256": "8f495e4316ffb647d7914cba9e6a46a38527fe3d96f6222f5def5ad811e681c2",
+      "transform": "packaging_stable_api_guard",
+      "size_bytes": 14399
+    },
+    "ATen/native/transformers/cuda/mem_eff_attention/gemm/find_default_mma.h": {
+      "project": "pytorch",
+      "upstream_path": "aten/src/ATen/native/transformers/cuda/mem_eff_attention/gemm/find_default_mma.h",
+      "upstream_sha256": "223613991c96520b6dbeeefeb160b948483f80cb60800e81f184c22a0d335994",
+      "installed_sha256": "bb6603302e968706b03b39d577e8541c4cfced36e7fefc5375c633b523e69ef9",
+      "transform": "packaging_stable_api_guard",
+      "size_bytes": 5430
+    },
+    "ATen/native/transformers/cuda/mem_eff_attention/gemm/mma_accum_lambda_iterator.h": {
+      "project": "pytorch",
+      "upstream_path": "aten/src/ATen/native/transformers/cuda/mem_eff_attention/gemm/mma_accum_lambda_iterator.h",
+      "upstream_sha256": "ec666626f49dd4b6570a3f284735bf38bbbd5d56b53c49ffd3ff1f9345462784",
+      "installed_sha256": "625e45f970afdbaadfe177d2557704c008aa05b18c5c660796f3246fedc0baf1",
+      "transform": "packaging_stable_api_guard",
+      "size_bytes": 12604
+    },
+    "ATen/native/transformers/cuda/mem_eff_attention/gemm/mma_from_smem.h": {
+      "project": "pytorch",
+      "upstream_path": "aten/src/ATen/native/transformers/cuda/mem_eff_attention/gemm/mma_from_smem.h",
+      "upstream_sha256": "aa18d0eb6812037d128471464a20887192c84193e8f78396b8d3b1a3442abce8",
+      "installed_sha256": "310292dc398bfe0dddc822abc32c7e37fbc76fd739bd16aeda947d60617e7b0f",
+      "transform": "packaging_stable_api_guard",
+      "size_bytes": 69054
+    },
+    "ATen/native/transformers/cuda/mem_eff_attention/gemm_kernel_utils.h": {
+      "project": "pytorch",
+      "upstream_path": "aten/src/ATen/native/transformers/cuda/mem_eff_attention/gemm_kernel_utils.h",
+      "upstream_sha256": "ce914b76b79d92c487a44cfc3ed19f41da947d0354672ab716489091fb0a7cbf",
+      "installed_sha256": "73c1d10de2a95c599ffe960fbf585c3d65c44c8ec6d64e6866b9804bd27be24c",
+      "transform": "packaging_stable_api_guard",
+      "size_bytes": 8862
+    },
+    "ATen/native/transformers/cuda/mem_eff_attention/iterators/default_warp_iterator_from_smem.h": {
+      "project": "pytorch",
+      "upstream_path": "aten/src/ATen/native/transformers/cuda/mem_eff_attention/iterators/default_warp_iterator_from_smem.h",
+      "upstream_sha256": "c46d8c01507a4a049f784545379b323194750f9b34b3400a020f2ccc2bb912d8",
+      "installed_sha256": "fd00c18379a96132ef926e9098c3ef0a7957287fbaab95018318c59e30db783b",
+      "transform": "packaging_stable_api_guard",
+      "size_bytes": 6081
+    },
+    "ATen/native/transformers/cuda/mem_eff_attention/iterators/make_residual_last.h": {
+      "project": "pytorch",
+      "upstream_path": "aten/src/ATen/native/transformers/cuda/mem_eff_attention/iterators/make_residual_last.h",
+      "upstream_sha256": "17f4e1b6e4b473e21e106d2d4f71a07196a6849d41be8769c16fd2db43a0e666",
+      "installed_sha256": "e53c0480c5e76a9888f1d5e0483daa29a65a4c77539aee24e4e122225f086a89",
+      "transform": "packaging_stable_api_guard",
+      "size_bytes": 1904
+    },
+    "ATen/native/transformers/cuda/mem_eff_attention/iterators/predicated_tile_access_iterator_residual_last.h": {
+      "project": "pytorch",
+      "upstream_path": "aten/src/ATen/native/transformers/cuda/mem_eff_attention/iterators/predicated_tile_access_iterator_residual_last.h",
+      "upstream_sha256": "d17ec394229e52e693cea853694f0278f813624dc7cd497e2a2ace515d1d9ff6",
+      "installed_sha256": "b75643a8e77dd93358ee9a19cfc6962a0c5c118c68e54419e8baffb6b31da4a5",
+      "transform": "packaging_stable_api_guard",
+      "size_bytes": 64720
+    },
+    "ATen/native/transformers/cuda/mem_eff_attention/iterators/predicated_tile_iterator_residual_last.h": {
+      "project": "pytorch",
+      "upstream_path": "aten/src/ATen/native/transformers/cuda/mem_eff_attention/iterators/predicated_tile_iterator_residual_last.h",
+      "upstream_sha256": "880a3383d716b50f5527564d01e066a8eabeace93a534562065c55fa4faaf220",
+      "installed_sha256": "829eda9bac340c224485ba00515cf0e615c30120b11c887ee9b20e5b11119ff0",
+      "transform": "packaging_stable_api_guard",
+      "size_bytes": 64753
+    },
+    "ATen/native/transformers/cuda/mem_eff_attention/iterators/transpose_warp_iterator.h": {
+      "project": "pytorch",
+      "upstream_path": "aten/src/ATen/native/transformers/cuda/mem_eff_attention/iterators/transpose_warp_iterator.h",
+      "upstream_sha256": "8eb466e7e3013da32d0a083a3e5df978d7983b83a2dd2a5e362c526892ae894e",
+      "installed_sha256": "6b85fce14f7f1b6d0573f5c50f77c291f8efce8d9aeda928e004b8e298fc9e01",
+      "transform": "packaging_stable_api_guard",
+      "size_bytes": 1215
+    },
+    "ATen/native/transformers/cuda/mem_eff_attention/iterators/warp_iterator_from_smem.h": {
+      "project": "pytorch",
+      "upstream_path": "aten/src/ATen/native/transformers/cuda/mem_eff_attention/iterators/warp_iterator_from_smem.h",
+      "upstream_sha256": "3e97f7b3eae7cb5c21fb9b18761a6472b0b1b317923508c6a0cfcf8240983258",
+      "installed_sha256": "c61e7c7943f5e6b013a1a8c865d3ed12574585069ece5f186c5def2b21d6e2bc",
+      "transform": "packaging_stable_api_guard",
+      "size_bytes": 10309
+    },
+    "ATen/native/transformers/cuda/mem_eff_attention/kernel_forward.h": {
+      "project": "pytorch",
+      "upstream_path": "aten/src/ATen/native/transformers/cuda/mem_eff_attention/kernel_forward.h",
+      "upstream_sha256": "6dcc1d40f6f0a92af3a3a3c260cac28a54b45c7ef67b67003ae51878dc412d37",
+      "installed_sha256": "1b0c02f151dab946e59b8dfe047a3b0a6faee5481d9e37b2610ae11c2a174caf",
+      "transform": "packaging_stable_api_guard",
+      "size_bytes": 54368
+    },
+    "ATen/native/transformers/cuda/mem_eff_attention/transform/tile_smem_loader.h": {
+      "project": "pytorch",
+      "upstream_path": "aten/src/ATen/native/transformers/cuda/mem_eff_attention/transform/tile_smem_loader.h",
+      "upstream_sha256": "798f55c4a47fadbaad11316d7a175f1063f63919069e034cf67debc946a2ecb0",
+      "installed_sha256": "b5fd0ca9890cf4921a323f3cc907c85a0cda04c7da20f28c0288c0b498337bf1",
+      "transform": "packaging_stable_api_guard",
+      "size_bytes": 2406
+    },
+    "c10/macros/Export.h": {
+      "project": "pytorch",
+      "upstream_path": "c10/macros/Export.h",
+      "upstream_sha256": "3f725cbd019a13cc26c31b510d8676bfff220599f0cbf2ffe99c04fb56e95650",
+      "installed_sha256": "68a82d5fb2283e9f977c44d3e3b90b5338edae738c1f05e8029396bdf1079be9",
+      "transform": "packaging_stable_api_guard",
+      "size_bytes": 298
+    },
+    "c10/macros/Macros.h": {
+      "project": "pytorch",
+      "upstream_path": "c10/macros/Macros.h",
+      "upstream_sha256": "de4d808d8f961cce54acc12bda7628257aa7ddaabeb230fd15ee516605eafaa1",
+      "installed_sha256": "c07e2ae75387c3cd2240526aaa203d7dda263f3290c8d875eaf62143f1438e46",
+      "transform": "packaging_stable_api_guard",
+      "size_bytes": 298
+    },
+    "c10/util/Backtrace.h": {
+      "project": "pytorch",
+      "upstream_path": "c10/util/Backtrace.h",
+      "upstream_sha256": "9595e16b8a73e61f0f1dccf5100e8104a386c15e4e1a13d0990805eec3db260f",
+      "installed_sha256": "f7d861e9fad97df98bf41eaec8f94a3040bf0d5ad267dd220677f46ee62c04c0",
+      "transform": "packaging_stable_api_guard",
+      "size_bytes": 1051
+    },
+    "c10/util/Exception.h": {
+      "project": "pytorch",
+      "upstream_path": "c10/util/Exception.h",
+      "upstream_sha256": "67d10e488966c30e964dddc85f237765e64fe64623b25eb4887b564d0b9017ff",
+      "installed_sha256": "f46b6faf9b4126129b636bf436c615f43d4570a6c464f3fb4f6fce0082a49cba",
+      "transform": "packaging_stable_api_guard",
+      "size_bytes": 33827
+    },
+    "c10/util/Lazy.h": {
+      "project": "pytorch",
+      "upstream_path": "c10/util/Lazy.h",
+      "upstream_sha256": "dbdcea8849e3a723ef92e4c2b6aad0e9d48e9ef5d393cbfb5d7a22ed10b76a22",
+      "installed_sha256": "72a94663475f98f6a9032fd657b2e28798f8535ab44e86defff25a4d6d958d77",
+      "transform": "packaging_stable_api_guard",
+      "size_bytes": 3077
+    },
+    "c10/util/StringUtil.h": {
+      "project": "pytorch",
+      "upstream_path": "c10/util/StringUtil.h",
+      "upstream_sha256": "4ccfee31f8c90d8929d16d235bd62eba1eecb721a8572b1bd92b059cd4086239",
+      "installed_sha256": "6339747ddcba52918c3909ee4bc9cf5bd996947f1c3b53ee58601fc1f559da4c",
+      "transform": "packaging_stable_api_guard",
+      "size_bytes": 7300
+    },
+    "c10/util/string_utils.h": {
+      "project": "pytorch",
+      "upstream_path": "c10/util/string_utils.h",
+      "upstream_sha256": "0f881fcbeca11ddf26847a06b330e064566a8cc4ce9def7205bed0608c477fda",
+      "installed_sha256": "159fa6aa0ada53fb99a8f4b59ba89a274c43d3472e090e748b27206326b61816",
+      "transform": "packaging_stable_api_guard",
+      "size_bytes": 700
+    },
+    "cute/algorithm/functional.hpp": {
+      "project": "cutlass",
+      "upstream_path": "include/cute/algorithm/functional.hpp",
+      "upstream_sha256": "ce2c2fc47b8dac322370c29ffa636325179d7d7baa4bedd7bd58b9543ac2518d",
+      "installed_sha256": "ce2c2fc47b8dac322370c29ffa636325179d7d7baa4bedd7bd58b9543ac2518d",
+      "size_bytes": 10955,
+      "transform": "none"
+    },
+    "cute/algorithm/tuple_algorithms.hpp": {
+      "project": "cutlass",
+      "upstream_path": "include/cute/algorithm/tuple_algorithms.hpp",
+      "upstream_sha256": "e453c79cc676561ecf1cf549e88ee86d8bd64f9821687164f0d1999e1cbb289b",
+      "installed_sha256": "e453c79cc676561ecf1cf549e88ee86d8bd64f9821687164f0d1999e1cbb289b",
+      "size_bytes": 26041,
+      "transform": "none"
+    },
+    "cute/arch/config.hpp": {
+      "project": "cutlass",
+      "upstream_path": "include/cute/arch/config.hpp",
+      "upstream_sha256": "2a8fc840d92537c64878496563725611b1c1031b32163872f2ca41e8865c7e56",
+      "installed_sha256": "2a8fc840d92537c64878496563725611b1c1031b32163872f2ca41e8865c7e56",
+      "size_bytes": 8741,
+      "transform": "none"
+    },
+    "cute/arch/copy.hpp": {
+      "project": "cutlass",
+      "upstream_path": "include/cute/arch/copy.hpp",
+      "upstream_sha256": "21b9842867421d4f1c3b47b41d16563a090888f2ad08c5052e6174e69cf176d1",
+      "installed_sha256": "21b9842867421d4f1c3b47b41d16563a090888f2ad08c5052e6174e69cf176d1",
+      "size_bytes": 3626,
+      "transform": "none"
+    },
+    "cute/arch/copy_sm100_tma.hpp": {
+      "project": "cutlass",
+      "upstream_path": "include/cute/arch/copy_sm100_tma.hpp",
+      "upstream_sha256": "4fe26735f1d01879d79aad32cdc64297145465127112dd9d154aeadc06503b10",
+      "installed_sha256": "4fe26735f1d01879d79aad32cdc64297145465127112dd9d154aeadc06503b10",
+      "size_bytes": 28765,
+      "transform": "none"
+    },
+    "cute/arch/copy_sm75.hpp": {
+      "project": "cutlass",
+      "upstream_path": "include/cute/arch/copy_sm75.hpp",
+      "upstream_sha256": "2afca694d36f79ff52f3abe62042f5c0ebed2d795251aa925ba8b3238ff1dd77",
+      "installed_sha256": "2afca694d36f79ff52f3abe62042f5c0ebed2d795251aa925ba8b3238ff1dd77",
+      "size_bytes": 8804,
+      "transform": "none"
+    },
+    "cute/arch/copy_sm90.hpp": {
+      "project": "cutlass",
+      "upstream_path": "include/cute/arch/copy_sm90.hpp",
+      "upstream_sha256": "773b7707430d26ac7971352afb2380ff1690e99998ba2add1778f84497813e9c",
+      "installed_sha256": "773b7707430d26ac7971352afb2380ff1690e99998ba2add1778f84497813e9c",
+      "size_bytes": 7267,
+      "transform": "none"
+    },
+    "cute/arch/copy_sm90_desc.hpp": {
+      "project": "cutlass",
+      "upstream_path": "include/cute/arch/copy_sm90_desc.hpp",
+      "upstream_sha256": "a04efe3836f9ccb8bc74c5b7fb4cb81cf0aa2a68f9f3c87d2e22dd95bb793374",
+      "installed_sha256": "a04efe3836f9ccb8bc74c5b7fb4cb81cf0aa2a68f9f3c87d2e22dd95bb793374",
+      "size_bytes": 19914,
+      "transform": "none"
+    },
+    "cute/arch/copy_sm90_tma.hpp": {
+      "project": "cutlass",
+      "upstream_path": "include/cute/arch/copy_sm90_tma.hpp",
+      "upstream_sha256": "78d928e2551e698a46fe7f282792613cc9ca6dc679a00a8914e918de618b19e7",
+      "installed_sha256": "78d928e2551e698a46fe7f282792613cc9ca6dc679a00a8914e918de618b19e7",
+      "size_bytes": 57107,
+      "transform": "none"
+    },
+    "cute/arch/mma.hpp": {
+      "project": "cutlass",
+      "upstream_path": "include/cute/arch/mma.hpp",
+      "upstream_sha256": "d5c998a76cc8a3fc1ba470c4371695bb002097b2dd87c8fdfab98d034968dab8",
+      "installed_sha256": "d5c998a76cc8a3fc1ba470c4371695bb002097b2dd87c8fdfab98d034968dab8",
+      "size_bytes": 2492,
+      "transform": "none"
+    },
+    "cute/arch/mma_sm100_desc.hpp": {
+      "project": "cutlass",
+      "upstream_path": "include/cute/arch/mma_sm100_desc.hpp",
+      "upstream_sha256": "6a0dd7d34af6bbaad3819d088827508e7ebf9ca8eeb3fe68979808bb9efb80c0",
+      "installed_sha256": "6a0dd7d34af6bbaad3819d088827508e7ebf9ca8eeb3fe68979808bb9efb80c0",
+      "size_bytes": 26060,
+      "transform": "none"
+    },
+    "cute/arch/util.hpp": {
+      "project": "cutlass",
+      "upstream_path": "include/cute/arch/util.hpp",
+      "upstream_sha256": "41ab27ecac4423ef6f0157fca0cb04decf527e978d1a75c977d3c161bfbb2af8",
+      "installed_sha256": "41ab27ecac4423ef6f0157fca0cb04decf527e978d1a75c977d3c161bfbb2af8",
+      "size_bytes": 9422,
+      "transform": "none"
+    },
+    "cute/config.hpp": {
+      "project": "cutlass",
+      "upstream_path": "include/cute/config.hpp",
+      "upstream_sha256": "99d1ab9b25680fe19cd804e654ce3e7fcb3b3c03b06b81aff11d65254d296c41",
+      "installed_sha256": "99d1ab9b25680fe19cd804e654ce3e7fcb3b3c03b06b81aff11d65254d296c41",
+      "size_bytes": 5323,
+      "transform": "none"
+    },
+    "cute/container/alignment.hpp": {
+      "project": "cutlass",
+      "upstream_path": "include/cute/container/alignment.hpp",
+      "upstream_sha256": "b3c87930342925652ae4123f97ab716900b2d980e582a58b5abb37bde784c38f",
+      "installed_sha256": "b3c87930342925652ae4123f97ab716900b2d980e582a58b5abb37bde784c38f",
+      "size_bytes": 3164,
+      "transform": "none"
+    },
+    "cute/container/array.hpp": {
+      "project": "cutlass",
+      "upstream_path": "include/cute/container/array.hpp",
+      "upstream_sha256": "771ce0ecad8cc6da02aafca55174f2c1a9090fc1566959896ccec12dce6190d1",
+      "installed_sha256": "771ce0ecad8cc6da02aafca55174f2c1a9090fc1566959896ccec12dce6190d1",
+      "size_bytes": 9015,
+      "transform": "none"
+    },
+    "cute/container/bit_field.hpp": {
+      "project": "cutlass",
+      "upstream_path": "include/cute/container/bit_field.hpp",
+      "upstream_sha256": "807f3c46954847712a2642230d86f360f97b832f1a7366964a3df08ade446372",
+      "installed_sha256": "807f3c46954847712a2642230d86f360f97b832f1a7366964a3df08ade446372",
+      "size_bytes": 5587,
+      "transform": "none"
+    },
+    "cute/container/cuda_types.hpp": {
+      "project": "cutlass",
+      "upstream_path": "include/cute/container/cuda_types.hpp",
+      "upstream_sha256": "fa6bc1314024d3812f390e7c218dcc2aed9bed08d33750417cc61b843eee68ab",
+      "installed_sha256": "fa6bc1314024d3812f390e7c218dcc2aed9bed08d33750417cc61b843eee68ab",
+      "size_bytes": 4640,
+      "transform": "none"
+    },
+    "cute/container/tuple.hpp": {
+      "project": "cutlass",
+      "upstream_path": "include/cute/container/tuple.hpp",
+      "upstream_sha256": "f4c7bad41113370753712bbd62b871ce96a7b929c684f6617728aa76cf0ebce0",
+      "installed_sha256": "f4c7bad41113370753712bbd62b871ce96a7b929c684f6617728aa76cf0ebce0",
+      "size_bytes": 20821,
+      "transform": "none"
+    },
+    "cute/container/type_list.hpp": {
+      "project": "cutlass",
+      "upstream_path": "include/cute/container/type_list.hpp",
+      "upstream_sha256": "ca5823793c7f13dcb9591805212d4ca4d42b7c4c52d4e8faf0c695a527495a15",
+      "installed_sha256": "ca5823793c7f13dcb9591805212d4ca4d42b7c4c52d4e8faf0c695a527495a15",
+      "size_bytes": 4058,
+      "transform": "none"
+    },
+    "cute/int_tuple.hpp": {
+      "project": "cutlass",
+      "upstream_path": "include/cute/int_tuple.hpp",
+      "upstream_sha256": "fb282ccefc4735370b28e669fecb138b6fe0c71cf797707d1d57d94c504898ba",
+      "installed_sha256": "fb282ccefc4735370b28e669fecb138b6fe0c71cf797707d1d57d94c504898ba",
+      "size_bytes": 26801,
+      "transform": "none"
+    },
+    "cute/layout.hpp": {
+      "project": "cutlass",
+      "upstream_path": "include/cute/layout.hpp",
+      "upstream_sha256": "7ecaab029ea5a065a029f44c7e44142860f70bcb2fad53eb0d27ad460a68aa46",
+      "installed_sha256": "7ecaab029ea5a065a029f44c7e44142860f70bcb2fad53eb0d27ad460a68aa46",
+      "size_bytes": 64700,
+      "transform": "none"
+    },
+    "cute/layout_composed.hpp": {
+      "project": "cutlass",
+      "upstream_path": "include/cute/layout_composed.hpp",
+      "upstream_sha256": "a6bb12feb096b9f683e01a160e918c08c2adec5c8166bf54022f85f07b8b7ce4",
+      "installed_sha256": "a6bb12feb096b9f683e01a160e918c08c2adec5c8166bf54022f85f07b8b7ce4",
+      "size_bytes": 18748,
+      "transform": "none"
+    },
+    "cute/numeric/arithmetic_tuple.hpp": {
+      "project": "cutlass",
+      "upstream_path": "include/cute/numeric/arithmetic_tuple.hpp",
+      "upstream_sha256": "dcaaff2c8b7cdf2e4b461db060472f0feb7a1dcad188cc03f527b0719b2181ac",
+      "installed_sha256": "dcaaff2c8b7cdf2e4b461db060472f0feb7a1dcad188cc03f527b0719b2181ac",
+      "size_bytes": 14354,
+      "transform": "none"
+    },
+    "cute/numeric/complex.hpp": {
+      "project": "cutlass",
+      "upstream_path": "include/cute/numeric/complex.hpp",
+      "upstream_sha256": "67b1ced968b811f7bf3bb4d2c84086d87ab8f7070a72bd2b46a45e9da35a3b33",
+      "installed_sha256": "67b1ced968b811f7bf3bb4d2c84086d87ab8f7070a72bd2b46a45e9da35a3b33",
+      "size_bytes": 2886,
+      "transform": "none"
+    },
+    "cute/numeric/int.hpp": {
+      "project": "cutlass",
+      "upstream_path": "include/cute/numeric/int.hpp",
+      "upstream_sha256": "f42e1f7c63b53fa9a27a08d7b549f2165a057fe2301291bcf4750db0d1dd9750",
+      "installed_sha256": "f42e1f7c63b53fa9a27a08d7b549f2165a057fe2301291bcf4750db0d1dd9750",
+      "size_bytes": 4179,
+      "transform": "none"
+    },
+    "cute/numeric/integer_sequence.hpp": {
+      "project": "cutlass",
+      "upstream_path": "include/cute/numeric/integer_sequence.hpp",
+      "upstream_sha256": "4745908f4fd67c113556c65bebfe31e6c3485215d0270e5cbed5623146da87be",
+      "installed_sha256": "4745908f4fd67c113556c65bebfe31e6c3485215d0270e5cbed5623146da87be",
+      "size_bytes": 5143,
+      "transform": "none"
+    },
+    "cute/numeric/integral_constant.hpp": {
+      "project": "cutlass",
+      "upstream_path": "include/cute/numeric/integral_constant.hpp",
+      "upstream_sha256": "6ec510a057c81ae62dbc6d44ffd0d6ee9165dbefd939dc7a418f89d9324a4a8a",
+      "installed_sha256": "6ec510a057c81ae62dbc6d44ffd0d6ee9165dbefd939dc7a418f89d9324a4a8a",
+      "size_bytes": 15268,
+      "transform": "none"
+    },
+    "cute/numeric/integral_ratio.hpp": {
+      "project": "cutlass",
+      "upstream_path": "include/cute/numeric/integral_ratio.hpp",
+      "upstream_sha256": "3b3f18ce600e4b626cffc8e9d92a7fe294421b6467c30ab1f92ca976601bafd6",
+      "installed_sha256": "3b3f18ce600e4b626cffc8e9d92a7fe294421b6467c30ab1f92ca976601bafd6",
+      "size_bytes": 8454,
+      "transform": "none"
+    },
+    "cute/numeric/math.hpp": {
+      "project": "cutlass",
+      "upstream_path": "include/cute/numeric/math.hpp",
+      "upstream_sha256": "84d47318515ecb054ee445e8e0aa9bd6b2504ea06a4337c40018e3afe385fc8e",
+      "installed_sha256": "84d47318515ecb054ee445e8e0aa9bd6b2504ea06a4337c40018e3afe385fc8e",
+      "size_bytes": 9993,
+      "transform": "none"
+    },
+    "cute/numeric/numeric_types.hpp": {
+      "project": "cutlass",
+      "upstream_path": "include/cute/numeric/numeric_types.hpp",
+      "upstream_sha256": "41614b0d8a093d9448329829d64d83e86cfa80d12afdec3a0e80cd914e01327d",
+      "installed_sha256": "41614b0d8a093d9448329829d64d83e86cfa80d12afdec3a0e80cd914e01327d",
+      "size_bytes": 5370,
+      "transform": "none"
+    },
+    "cute/numeric/real.hpp": {
+      "project": "cutlass",
+      "upstream_path": "include/cute/numeric/real.hpp",
+      "upstream_sha256": "45db0ecc2c0944d3c07b00ab529eebf1c44f624b6586ee076c1d8636d233a8a6",
+      "installed_sha256": "45db0ecc2c0944d3c07b00ab529eebf1c44f624b6586ee076c1d8636d233a8a6",
+      "size_bytes": 2538,
+      "transform": "none"
+    },
+    "cute/pointer_base.hpp": {
+      "project": "cutlass",
+      "upstream_path": "include/cute/pointer_base.hpp",
+      "upstream_sha256": "122f9ea5756dae74cd0d178748b1c21c922b833e1dafe110340c968c26b90952",
+      "installed_sha256": "122f9ea5756dae74cd0d178748b1c21c922b833e1dafe110340c968c26b90952",
+      "size_bytes": 11156,
+      "transform": "none"
+    },
+    "cute/pointer_sparse.hpp": {
+      "project": "cutlass",
+      "upstream_path": "include/cute/pointer_sparse.hpp",
+      "upstream_sha256": "71bcf4c033cb3e593f7565bd80909898b8aedef50b097716d481cdf9b71d60e6",
+      "installed_sha256": "71bcf4c033cb3e593f7565bd80909898b8aedef50b097716d481cdf9b71d60e6",
+      "size_bytes": 7239,
+      "transform": "none"
+    },
+    "cute/stride.hpp": {
+      "project": "cutlass",
+      "upstream_path": "include/cute/stride.hpp",
+      "upstream_sha256": "b8b240f0b78aa4fcbadfd763e14216064884481aa12db5ed7131de6e454580f6",
+      "installed_sha256": "b8b240f0b78aa4fcbadfd763e14216064884481aa12db5ed7131de6e454580f6",
+      "size_bytes": 21477,
+      "transform": "none"
+    },
+    "cute/swizzle.hpp": {
+      "project": "cutlass",
+      "upstream_path": "include/cute/swizzle.hpp",
+      "upstream_sha256": "b2a7a78d24f812490cf728bbe33f5243790afe7695ec903d0177cc0d4237b2b8",
+      "installed_sha256": "b2a7a78d24f812490cf728bbe33f5243790afe7695ec903d0177cc0d4237b2b8",
+      "size_bytes": 16120,
+      "transform": "none"
+    },
+    "cute/swizzle_layout.hpp": {
+      "project": "cutlass",
+      "upstream_path": "include/cute/swizzle_layout.hpp",
+      "upstream_sha256": "097b8e9bf1c8372599b57aea94b714528e7bede842a61c139533856b5dff8358",
+      "installed_sha256": "097b8e9bf1c8372599b57aea94b714528e7bede842a61c139533856b5dff8358",
+      "size_bytes": 22448,
+      "transform": "none"
+    },
+    "cute/underscore.hpp": {
+      "project": "cutlass",
+      "upstream_path": "include/cute/underscore.hpp",
+      "upstream_sha256": "90838069c028c3c23a2cbda86bc1b0305d0157f608057586166094425ec810f9",
+      "installed_sha256": "90838069c028c3c23a2cbda86bc1b0305d0157f608057586166094425ec810f9",
+      "size_bytes": 6282,
+      "transform": "none"
+    },
+    "cute/util/debug.hpp": {
+      "project": "cutlass",
+      "upstream_path": "include/cute/util/debug.hpp",
+      "upstream_sha256": "e2aceb8f20d8e6e9bad94654589f08a1440f72cde73ddf357878d2246788a8cc",
+      "installed_sha256": "e2aceb8f20d8e6e9bad94654589f08a1440f72cde73ddf357878d2246788a8cc",
+      "size_bytes": 5115,
+      "transform": "none"
+    },
+    "cute/util/print.hpp": {
+      "project": "cutlass",
+      "upstream_path": "include/cute/util/print.hpp",
+      "upstream_sha256": "f94dc111b8014b3d34d7e5a1e0d8ebdb295ee18fbcb5b36aee480754caee3d56",
+      "installed_sha256": "f94dc111b8014b3d34d7e5a1e0d8ebdb295ee18fbcb5b36aee480754caee3d56",
+      "size_bytes": 5647,
+      "transform": "none"
+    },
+    "cute/util/type_traits.hpp": {
+      "project": "cutlass",
+      "upstream_path": "include/cute/util/type_traits.hpp",
+      "upstream_sha256": "39ecb6a46c5dcd800b6376f4096f4e42be4a71f306de9395ae16d65add3b9c31",
+      "installed_sha256": "39ecb6a46c5dcd800b6376f4096f4e42be4a71f306de9395ae16d65add3b9c31",
+      "size_bytes": 9772,
+      "transform": "none"
+    },
+    "cutlass/aligned_buffer.h": {
+      "project": "cutlass",
+      "upstream_path": "include/cutlass/aligned_buffer.h",
+      "upstream_sha256": "4e272a3f8f0f9e1f61c96a13de9b2036a81d949fbb0dd8bd47f9ff13ad9cad75",
+      "installed_sha256": "4e272a3f8f0f9e1f61c96a13de9b2036a81d949fbb0dd8bd47f9ff13ad9cad75",
+      "size_bytes": 3793,
+      "transform": "none"
+    },
+    "cutlass/arch/arch.h": {
+      "project": "cutlass",
+      "upstream_path": "include/cutlass/arch/arch.h",
+      "upstream_sha256": "7519d330f68934b1315a70fef2f5f1dda75a4ace0c0a8d2f24acf5f7d21bc631",
+      "installed_sha256": "7519d330f68934b1315a70fef2f5f1dda75a4ace0c0a8d2f24acf5f7d21bc631",
+      "size_bytes": 4003,
+      "transform": "none"
+    },
+    "cutlass/arch/cache_operation.h": {
+      "project": "cutlass",
+      "upstream_path": "include/cutlass/arch/cache_operation.h",
+      "upstream_sha256": "3d4bcbca6a8a206c03c1cd1858d2528423c303066cea90cea171a9a805bf08f5",
+      "installed_sha256": "3d4bcbca6a8a206c03c1cd1858d2528423c303066cea90cea171a9a805bf08f5",
+      "size_bytes": 2691,
+      "transform": "none"
+    },
+    "cutlass/arch/config.h": {
+      "project": "cutlass",
+      "upstream_path": "include/cutlass/arch/config.h",
+      "upstream_sha256": "1baf70cb9b5c0feba43b78e5791f0befca0a38de0806e15f66ef1c46d95cb6e9",
+      "installed_sha256": "1baf70cb9b5c0feba43b78e5791f0befca0a38de0806e15f66ef1c46d95cb6e9",
+      "size_bytes": 9833,
+      "transform": "none"
+    },
+    "cutlass/arch/memory.h": {
+      "project": "cutlass",
+      "upstream_path": "include/cutlass/arch/memory.h",
+      "upstream_sha256": "ef4cf40a100e7788d439e595b1b1107fc0608af331ad83b794aec7b85205ebff",
+      "installed_sha256": "ef4cf40a100e7788d439e595b1b1107fc0608af331ad83b794aec7b85205ebff",
+      "size_bytes": 18305,
+      "transform": "none"
+    },
+    "cutlass/arch/memory_sm75.h": {
+      "project": "cutlass",
+      "upstream_path": "include/cutlass/arch/memory_sm75.h",
+      "upstream_sha256": "6ab69e1c324a9db12d5992afd3d0c70f98ba47d238a9f54f209f7b11233496be",
+      "installed_sha256": "6ab69e1c324a9db12d5992afd3d0c70f98ba47d238a9f54f209f7b11233496be",
+      "size_bytes": 8282,
+      "transform": "none"
+    },
+    "cutlass/arch/memory_sm80.h": {
+      "project": "cutlass",
+      "upstream_path": "include/cutlass/arch/memory_sm80.h",
+      "upstream_sha256": "e0aede1b96a9fd8bdd25e04afb58a4d33da97170c3aa224423b9cc68292b9d4b",
+      "installed_sha256": "e0aede1b96a9fd8bdd25e04afb58a4d33da97170c3aa224423b9cc68292b9d4b",
+      "size_bytes": 15687,
+      "transform": "none"
+    },
+    "cutlass/arch/mma.h": {
+      "project": "cutlass",
+      "upstream_path": "include/cutlass/arch/mma.h",
+      "upstream_sha256": "59b4df24fa3b36820c2969edfd93df2e0c496edbc6f7f7fd2d95fb412fa390bd",
+      "installed_sha256": "59b4df24fa3b36820c2969edfd93df2e0c496edbc6f7f7fd2d95fb412fa390bd",
+      "size_bytes": 10302,
+      "transform": "none"
+    },
+    "cutlass/arch/mma_sm50.h": {
+      "project": "cutlass",
+      "upstream_path": "include/cutlass/arch/mma_sm50.h",
+      "upstream_sha256": "fc0bc9cc74765c58cc9002102602b76675b19192a8fd9df2ce7c19097f40ea11",
+      "installed_sha256": "fc0bc9cc74765c58cc9002102602b76675b19192a8fd9df2ce7c19097f40ea11",
+      "size_bytes": 11096,
+      "transform": "none"
+    },
+    "cutlass/arch/mma_sm60.h": {
+      "project": "cutlass",
+      "upstream_path": "include/cutlass/arch/mma_sm60.h",
+      "upstream_sha256": "8a4f7c87d78db2c34f042b5b8fdf6c304ef9c5d728403f3bf71e9f11c83ef93f",
+      "installed_sha256": "8a4f7c87d78db2c34f042b5b8fdf6c304ef9c5d728403f3bf71e9f11c83ef93f",
+      "size_bytes": 7040,
+      "transform": "none"
+    },
+    "cutlass/arch/mma_sm61.h": {
+      "project": "cutlass",
+      "upstream_path": "include/cutlass/arch/mma_sm61.h",
+      "upstream_sha256": "01153545fd400b63c97e3aa2470294ab31eb85a70e1554ef55a1f996baf39349",
+      "installed_sha256": "01153545fd400b63c97e3aa2470294ab31eb85a70e1554ef55a1f996baf39349",
+      "size_bytes": 4193,
+      "transform": "none"
+    },
+    "cutlass/arch/mma_sm70.h": {
+      "project": "cutlass",
+      "upstream_path": "include/cutlass/arch/mma_sm70.h",
+      "upstream_sha256": "2c7d68290e39db54eb971a0f6b3edc9677e3bc10c60ba5dee2aaf139bac03131",
+      "installed_sha256": "2c7d68290e39db54eb971a0f6b3edc9677e3bc10c60ba5dee2aaf139bac03131",
+      "size_bytes": 16527,
+      "transform": "none"
+    },
+    "cutlass/arch/mma_sm75.h": {
+      "project": "cutlass",
+      "upstream_path": "include/cutlass/arch/mma_sm75.h",
+      "upstream_sha256": "824f81058906c6255555247b79248bf9b98cf26deecb878917882a3ca55ef244",
+      "installed_sha256": "824f81058906c6255555247b79248bf9b98cf26deecb878917882a3ca55ef244",
+      "size_bytes": 20418,
+      "transform": "none"
+    },
+    "cutlass/arch/mma_sm80.h": {
+      "project": "cutlass",
+      "upstream_path": "include/cutlass/arch/mma_sm80.h",
+      "upstream_sha256": "ea3cb44c44c8c2a1d442d33d9ad630dfd63b2a7bd7517a7eef84c9d5af21bea5",
+      "installed_sha256": "ea3cb44c44c8c2a1d442d33d9ad630dfd63b2a7bd7517a7eef84c9d5af21bea5",
+      "size_bytes": 39009,
+      "transform": "none"
+    },
+    "cutlass/arch/mma_sm89.h": {
+      "project": "cutlass",
+      "upstream_path": "include/cutlass/arch/mma_sm89.h",
+      "upstream_sha256": "0429649658d85472851316c063e9abc310ff976da581da1448634c8a32cccb1f",
+      "installed_sha256": "0429649658d85472851316c063e9abc310ff976da581da1448634c8a32cccb1f",
+      "size_bytes": 19020,
+      "transform": "none"
+    },
+    "cutlass/arch/mma_sm90.h": {
+      "project": "cutlass",
+      "upstream_path": "include/cutlass/arch/mma_sm90.h",
+      "upstream_sha256": "f746c34433ef7b60670bb5031e39e964af36a93727964f7b742841c36953fbda",
+      "installed_sha256": "f746c34433ef7b60670bb5031e39e964af36a93727964f7b742841c36953fbda",
+      "size_bytes": 7585,
+      "transform": "none"
+    },
+    "cutlass/arch/mma_sparse_sm80.h": {
+      "project": "cutlass",
+      "upstream_path": "include/cutlass/arch/mma_sparse_sm80.h",
+      "upstream_sha256": "7259037e0245f74ba3a0a963a2ffecdb8cad0d23f8c178701b55b2b0b4039cfc",
+      "installed_sha256": "7259037e0245f74ba3a0a963a2ffecdb8cad0d23f8c178701b55b2b0b4039cfc",
+      "size_bytes": 37401,
+      "transform": "none"
+    },
+    "cutlass/arch/mma_sparse_sm89.h": {
+      "project": "cutlass",
+      "upstream_path": "include/cutlass/arch/mma_sparse_sm89.h",
+      "upstream_sha256": "327c56f393b42ea2fdd214caa77d6ad52019b90772b2bd0a9c323de30c749d79",
+      "installed_sha256": "327c56f393b42ea2fdd214caa77d6ad52019b90772b2bd0a9c323de30c749d79",
+      "size_bytes": 12138,
+      "transform": "none"
+    },
+    "cutlass/arch/synclog.hpp": {
+      "project": "cutlass",
+      "upstream_path": "include/cutlass/arch/synclog.hpp",
+      "upstream_sha256": "127a60698e3e1242ffe5a248181a448849b0e75484020870aacd48bdebe79342",
+      "installed_sha256": "127a60698e3e1242ffe5a248181a448849b0e75484020870aacd48bdebe79342",
+      "size_bytes": 47813,
+      "transform": "none"
+    },
+    "cutlass/arch/wmma.h": {
+      "project": "cutlass",
+      "upstream_path": "include/cutlass/arch/wmma.h",
+      "upstream_sha256": "1a04e3a24a6a895147a4f4868742103e943279747d4082fc062a8f039e03986e",
+      "installed_sha256": "1a04e3a24a6a895147a4f4868742103e943279747d4082fc062a8f039e03986e",
+      "size_bytes": 8322,
+      "transform": "none"
+    },
+    "cutlass/arch/wmma_sm70.h": {
+      "project": "cutlass",
+      "upstream_path": "include/cutlass/arch/wmma_sm70.h",
+      "upstream_sha256": "2343689012fc45f79fa29255a8904e0ab8cf1a6a6b9a65dbb0f3fe674ecad939",
+      "installed_sha256": "2343689012fc45f79fa29255a8904e0ab8cf1a6a6b9a65dbb0f3fe674ecad939",
+      "size_bytes": 5259,
+      "transform": "none"
+    },
+    "cutlass/arch/wmma_sm72.h": {
+      "project": "cutlass",
+      "upstream_path": "include/cutlass/arch/wmma_sm72.h",
+      "upstream_sha256": "84a5312cc3cd3031cb9f3cb5801279444318ec2a27445b129997c0655bc81491",
+      "installed_sha256": "84a5312cc3cd3031cb9f3cb5801279444318ec2a27445b129997c0655bc81491",
+      "size_bytes": 7717,
+      "transform": "none"
+    },
+    "cutlass/arch/wmma_sm75.h": {
+      "project": "cutlass",
+      "upstream_path": "include/cutlass/arch/wmma_sm75.h",
+      "upstream_sha256": "2e2bdaa7abe4fdc7707268a07af51f1f8ec9ccdab141bee26bc99d2dcf8b2ff0",
+      "installed_sha256": "2e2bdaa7abe4fdc7707268a07af51f1f8ec9ccdab141bee26bc99d2dcf8b2ff0",
+      "size_bytes": 7587,
+      "transform": "none"
+    },
+    "cutlass/array.h": {
+      "project": "cutlass",
+      "upstream_path": "include/cutlass/array.h",
+      "upstream_sha256": "02be0ec88e3bee59d0affcf42f5fb91fb910eba24ed53ca07997900482746730",
+      "installed_sha256": "02be0ec88e3bee59d0affcf42f5fb91fb910eba24ed53ca07997900482746730",
+      "size_bytes": 74316,
+      "transform": "none"
+    },
+    "cutlass/array_planar_complex.h": {
+      "project": "cutlass",
+      "upstream_path": "include/cutlass/array_planar_complex.h",
+      "upstream_sha256": "fbf866d52f5348cefeeae7d0c272e9c2964c442032f5d45d8835469526a080aa",
+      "installed_sha256": "fbf866d52f5348cefeeae7d0c272e9c2964c442032f5d45d8835469526a080aa",
+      "size_bytes": 3463,
+      "transform": "none"
+    },
+    "cutlass/array_subbyte.h": {
+      "project": "cutlass",
+      "upstream_path": "include/cutlass/array_subbyte.h",
+      "upstream_sha256": "b3f5bd097c8a497269f63d7336eedf9c02179a7edbd1a55b69997e7de16c0dde",
+      "installed_sha256": "b3f5bd097c8a497269f63d7336eedf9c02179a7edbd1a55b69997e7de16c0dde",
+      "size_bytes": 13537,
+      "transform": "none"
+    },
+    "cutlass/bfloat16.h": {
+      "project": "cutlass",
+      "upstream_path": "include/cutlass/bfloat16.h",
+      "upstream_sha256": "8735d6a10de4de0b890f6505ca15f4a0231495e0e8d8a5aa68c762561c578953",
+      "installed_sha256": "8735d6a10de4de0b890f6505ca15f4a0231495e0e8d8a5aa68c762561c578953",
+      "size_bytes": 19166,
+      "transform": "none"
+    },
+    "cutlass/block_striped.h": {
+      "project": "cutlass",
+      "upstream_path": "include/cutlass/block_striped.h",
+      "upstream_sha256": "90c718b8e54ea5f0b9912f9ca9913fcd14e6e36f559f06971c965deed8cbd391",
+      "installed_sha256": "90c718b8e54ea5f0b9912f9ca9913fcd14e6e36f559f06971c965deed8cbd391",
+      "size_bytes": 9386,
+      "transform": "none"
+    },
+    "cutlass/complex.h": {
+      "project": "cutlass",
+      "upstream_path": "include/cutlass/complex.h",
+      "upstream_sha256": "cd57caf5bdccef2886bc3177fddc5ffc64984a38f3a7c7dfb326763c44a14f71",
+      "installed_sha256": "cd57caf5bdccef2886bc3177fddc5ffc64984a38f3a7c7dfb326763c44a14f71",
+      "size_bytes": 24045,
+      "transform": "none"
+    },
+    "cutlass/constants.h": {
+      "project": "cutlass",
+      "upstream_path": "include/cutlass/constants.h",
+      "upstream_sha256": "e85424d11c1fa0d4c8eb4469fa10dbba8d557f6e11c59e9fbee365dbfaa745ee",
+      "installed_sha256": "e85424d11c1fa0d4c8eb4469fa10dbba8d557f6e11c59e9fbee365dbfaa745ee",
+      "size_bytes": 47943,
+      "transform": "none"
+    },
+    "cutlass/conv/conv2d_problem_size.h": {
+      "project": "cutlass",
+      "upstream_path": "include/cutlass/conv/conv2d_problem_size.h",
+      "upstream_sha256": "e8f111fe7e98882d9d5e68465b3ae1f0efb98dd3f79af2370247e8218cc4ff7f",
+      "installed_sha256": "e8f111fe7e98882d9d5e68465b3ae1f0efb98dd3f79af2370247e8218cc4ff7f",
+      "size_bytes": 23454,
+      "transform": "none"
+    },
+    "cutlass/conv/conv3d_problem_size.h": {
+      "project": "cutlass",
+      "upstream_path": "include/cutlass/conv/conv3d_problem_size.h",
+      "upstream_sha256": "55866cb5f800a30f5dc49a0fae70eb2be558e2f8d8bb3a30d57105cc2d53b94d",
+      "installed_sha256": "55866cb5f800a30f5dc49a0fae70eb2be558e2f8d8bb3a30d57105cc2d53b94d",
+      "size_bytes": 18548,
+      "transform": "none"
+    },
+    "cutlass/conv/convolution.h": {
+      "project": "cutlass",
+      "upstream_path": "include/cutlass/conv/convolution.h",
+      "upstream_sha256": "db5c4ee98058f94f8e13df1796a903fbfefd9366992a7ebc17133b75d3c26d01",
+      "installed_sha256": "db5c4ee98058f94f8e13df1796a903fbfefd9366992a7ebc17133b75d3c26d01",
+      "size_bytes": 7293,
+      "transform": "none"
+    },
+    "cutlass/coord.h": {
+      "project": "cutlass",
+      "upstream_path": "include/cutlass/coord.h",
+      "upstream_sha256": "4dacd8ac5c4af336a62f9b0337025e18f6c07593fac8e8a552133d8d9bb952a7",
+      "installed_sha256": "4dacd8ac5c4af336a62f9b0337025e18f6c07593fac8e8a552133d8d9bb952a7",
+      "size_bytes": 11861,
+      "transform": "none"
+    },
+    "cutlass/core_io.h": {
+      "project": "cutlass",
+      "upstream_path": "include/cutlass/core_io.h",
+      "upstream_sha256": "933fd8836726b394fa539cd0c3d2d1492cebf784b60cb98305141226fe6806e0",
+      "installed_sha256": "933fd8836726b394fa539cd0c3d2d1492cebf784b60cb98305141226fe6806e0",
+      "size_bytes": 11901,
+      "transform": "none"
+    },
+    "cutlass/cutlass.h": {
+      "project": "cutlass",
+      "upstream_path": "include/cutlass/cutlass.h",
+      "upstream_sha256": "b142e5504ad01fdc8c428cdde1617b90f3cd13a2e0dc2b520f73d5f7298d8318",
+      "installed_sha256": "b142e5504ad01fdc8c428cdde1617b90f3cd13a2e0dc2b520f73d5f7298d8318",
+      "size_bytes": 6634,
+      "transform": "none"
+    },
+    "cutlass/detail/collective.hpp": {
+      "project": "cutlass",
+      "upstream_path": "include/cutlass/detail/collective.hpp",
+      "upstream_sha256": "2c2fd0bdf6f178e2c372220c6042cddc529aca496ad2b3cf0f833b1f996994bc",
+      "installed_sha256": "2c2fd0bdf6f178e2c372220c6042cddc529aca496ad2b3cf0f833b1f996994bc",
+      "size_bytes": 7885,
+      "transform": "none"
+    },
+    "cutlass/detail/helper_macros.hpp": {
+      "project": "cutlass",
+      "upstream_path": "include/cutlass/detail/helper_macros.hpp",
+      "upstream_sha256": "be3a5a1a94af0ceb540a8e7343f1cfc0bbace6177bf02446f62b193c377fc3d2",
+      "installed_sha256": "be3a5a1a94af0ceb540a8e7343f1cfc0bbace6177bf02446f62b193c377fc3d2",
+      "size_bytes": 8169,
+      "transform": "none"
+    },
+    "cutlass/detail/layout.hpp": {
+      "project": "cutlass",
+      "upstream_path": "include/cutlass/detail/layout.hpp",
+      "upstream_sha256": "e9a08143ff28f16fed929cb939912e7ac1a5cd70926ad9398be953c10bbfa10a",
+      "installed_sha256": "e9a08143ff28f16fed929cb939912e7ac1a5cd70926ad9398be953c10bbfa10a",
+      "size_bytes": 15934,
+      "transform": "none"
+    },
+    "cutlass/epilogue/thread/activation.h": {
+      "project": "cutlass",
+      "upstream_path": "include/cutlass/epilogue/thread/activation.h",
+      "upstream_sha256": "ebaa2f8e3c0332154c239215ed400974928a8e37b1832d685cf9eddf3e5deec3",
+      "installed_sha256": "ebaa2f8e3c0332154c239215ed400974928a8e37b1832d685cf9eddf3e5deec3",
+      "size_bytes": 24071,
+      "transform": "none"
+    },
+    "cutlass/epilogue/thread/conversion_op.h": {
+      "project": "cutlass",
+      "upstream_path": "include/cutlass/epilogue/thread/conversion_op.h",
+      "upstream_sha256": "7ddba6de507214d79bdc6ca15a57c1e19881fcb55bac53b8eb79595a9f5200a9",
+      "installed_sha256": "7ddba6de507214d79bdc6ca15a57c1e19881fcb55bac53b8eb79595a9f5200a9",
+      "size_bytes": 5360,
+      "transform": "none"
+    },
+    "cutlass/epilogue/thread/linear_combination.h": {
+      "project": "cutlass",
+      "upstream_path": "include/cutlass/epilogue/thread/linear_combination.h",
+      "upstream_sha256": "7a2342568f7edb5cb87282c82d08c3c7cd3c150a71e55f6f7bce618ddc1585bd",
+      "installed_sha256": "7a2342568f7edb5cb87282c82d08c3c7cd3c150a71e55f6f7bce618ddc1585bd",
+      "size_bytes": 19123,
+      "transform": "none"
+    },
+    "cutlass/epilogue/thread/linear_combination_clamp.h": {
+      "project": "cutlass",
+      "upstream_path": "include/cutlass/epilogue/thread/linear_combination_clamp.h",
+      "upstream_sha256": "9dd3fad965d1f61b19d0dcf13cd924ddafdf1de5c03d41006ad8f29e5a2527fd",
+      "installed_sha256": "9dd3fad965d1f61b19d0dcf13cd924ddafdf1de5c03d41006ad8f29e5a2527fd",
+      "size_bytes": 23368,
+      "transform": "none"
+    },
+    "cutlass/epilogue/thread/linear_combination_gelu.h": {
+      "project": "cutlass",
+      "upstream_path": "include/cutlass/epilogue/thread/linear_combination_gelu.h",
+      "upstream_sha256": "6e39fbdfdc510cb6807fb82d6e7e0b3730641c0c529eb0d48c50874503dfa9f6",
+      "installed_sha256": "6e39fbdfdc510cb6807fb82d6e7e0b3730641c0c529eb0d48c50874503dfa9f6",
+      "size_bytes": 3669,
+      "transform": "none"
+    },
+    "cutlass/epilogue/thread/linear_combination_generic.h": {
+      "project": "cutlass",
+      "upstream_path": "include/cutlass/epilogue/thread/linear_combination_generic.h",
+      "upstream_sha256": "07cd7680a49a101e974e3183b805d189306af91df5cc28df8d02231bcf1e024f",
+      "installed_sha256": "07cd7680a49a101e974e3183b805d189306af91df5cc28df8d02231bcf1e024f",
+      "size_bytes": 10056,
+      "transform": "none"
+    },
+    "cutlass/epilogue/thread/linear_combination_hardswish.h": {
+      "project": "cutlass",
+      "upstream_path": "include/cutlass/epilogue/thread/linear_combination_hardswish.h",
+      "upstream_sha256": "61972c3ece5a5f0dab037101a4ded552ebece2fb98706fda97e138122d144023",
+      "installed_sha256": "61972c3ece5a5f0dab037101a4ded552ebece2fb98706fda97e138122d144023",
+      "size_bytes": 3693,
+      "transform": "none"
+    },
+    "cutlass/epilogue/thread/linear_combination_params.h": {
+      "project": "cutlass",
+      "upstream_path": "include/cutlass/epilogue/thread/linear_combination_params.h",
+      "upstream_sha256": "48ddc361141932bae17a97a8b187a26f4f3c77640c6e5b7fd591ef7c8a93f1d5",
+      "installed_sha256": "48ddc361141932bae17a97a8b187a26f4f3c77640c6e5b7fd591ef7c8a93f1d5",
+      "size_bytes": 3046,
+      "transform": "none"
+    },
+    "cutlass/epilogue/thread/linear_combination_planar_complex.h": {
+      "project": "cutlass",
+      "upstream_path": "include/cutlass/epilogue/thread/linear_combination_planar_complex.h",
+      "upstream_sha256": "623662f6ec760002ca663f7a73dc428063b0459b2455225c9934ccf1de22fc60",
+      "installed_sha256": "623662f6ec760002ca663f7a73dc428063b0459b2455225c9934ccf1de22fc60",
+      "size_bytes": 9278,
+      "transform": "none"
+    },
+    "cutlass/epilogue/thread/linear_combination_relu.h": {
+      "project": "cutlass",
+      "upstream_path": "include/cutlass/epilogue/thread/linear_combination_relu.h",
+      "upstream_sha256": "f35314036e000d1420f3947eda24962a26faca02cb5f32d40c01d07ea27687b3",
+      "installed_sha256": "f35314036e000d1420f3947eda24962a26faca02cb5f32d40c01d07ea27687b3",
+      "size_bytes": 20623,
+      "transform": "none"
+    },
+    "cutlass/epilogue/thread/linear_combination_relu0.h": {
+      "project": "cutlass",
+      "upstream_path": "include/cutlass/epilogue/thread/linear_combination_relu0.h",
+      "upstream_sha256": "fec4140fbe00285edc5a91f4d1f13cbd9fdf4fbab0df77f6f987a57ac783910e",
+      "installed_sha256": "fec4140fbe00285edc5a91f4d1f13cbd9fdf4fbab0df77f6f987a57ac783910e",
+      "size_bytes": 19485,
+      "transform": "none"
+    },
+    "cutlass/epilogue/thread/linear_combination_sigmoid.h": {
+      "project": "cutlass",
+      "upstream_path": "include/cutlass/epilogue/thread/linear_combination_sigmoid.h",
+      "upstream_sha256": "b0d462c25af60a289401a17ae43fad354d70bb8b0a802b2c8847245732695875",
+      "installed_sha256": "b0d462c25af60a289401a17ae43fad354d70bb8b0a802b2c8847245732695875",
+      "size_bytes": 3688,
+      "transform": "none"
+    },
+    "cutlass/epilogue/thread/reduction_op.h": {
+      "project": "cutlass",
+      "upstream_path": "include/cutlass/epilogue/thread/reduction_op.h",
+      "upstream_sha256": "96c3bdce107d7572d08b05b6e8505587859936fab7414a1ec197c5772962e151",
+      "installed_sha256": "96c3bdce107d7572d08b05b6e8505587859936fab7414a1ec197c5772962e151",
+      "size_bytes": 3416,
+      "transform": "none"
+    },
+    "cutlass/epilogue/thread/scale_type.h": {
+      "project": "cutlass",
+      "upstream_path": "include/cutlass/epilogue/thread/scale_type.h",
+      "upstream_sha256": "141b44df48a497933356a5259ccbfbfb2a811d9c9f4738837502cbf9dbed2b98",
+      "installed_sha256": "141b44df48a497933356a5259ccbfbfb2a811d9c9f4738837502cbf9dbed2b98",
+      "size_bytes": 3048,
+      "transform": "none"
+    },
+    "cutlass/epilogue/threadblock/default_epilogue_simt.h": {
+      "project": "cutlass",
+      "upstream_path": "include/cutlass/epilogue/threadblock/default_epilogue_simt.h",
+      "upstream_sha256": "c8496cf3c691080a27d5450666111c0cfa3f1d79078763f800911ff6b2c496d6",
+      "installed_sha256": "c8496cf3c691080a27d5450666111c0cfa3f1d79078763f800911ff6b2c496d6",
+      "size_bytes": 14255,
+      "transform": "none"
+    },
+    "cutlass/epilogue/threadblock/default_epilogue_tensor_op.h": {
+      "project": "cutlass",
+      "upstream_path": "include/cutlass/epilogue/threadblock/default_epilogue_tensor_op.h",
+      "upstream_sha256": "e881e1815c948b80acaa574f87d5a8f10df731a6e0455b2949dfe7bf84b57d43",
+      "installed_sha256": "e881e1815c948b80acaa574f87d5a8f10df731a6e0455b2949dfe7bf84b57d43",
+      "size_bytes": 30009,
+      "transform": "none"
+    },
+    "cutlass/epilogue/threadblock/default_epilogue_volta_tensor_op.h": {
+      "project": "cutlass",
+      "upstream_path": "include/cutlass/epilogue/threadblock/default_epilogue_volta_tensor_op.h",
+      "upstream_sha256": "7eb5c52c7b2c2c493ba48d5d34acd271c1ea95edeeef8bb687d31286846c3851",
+      "installed_sha256": "7eb5c52c7b2c2c493ba48d5d34acd271c1ea95edeeef8bb687d31286846c3851",
+      "size_bytes": 10846,
+      "transform": "none"
+    },
+    "cutlass/epilogue/threadblock/default_epilogue_wmma_tensor_op.h": {
+      "project": "cutlass",
+      "upstream_path": "include/cutlass/epilogue/threadblock/default_epilogue_wmma_tensor_op.h",
+      "upstream_sha256": "37a9f8c4365a44a9a112f8e202c981908ab0af58479a3a09509476dd05bb6b6c",
+      "installed_sha256": "37a9f8c4365a44a9a112f8e202c981908ab0af58479a3a09509476dd05bb6b6c",
+      "size_bytes": 5947,
+      "transform": "none"
+    },
+    "cutlass/epilogue/threadblock/default_thread_map_simt.h": {
+      "project": "cutlass",
+      "upstream_path": "include/cutlass/epilogue/threadblock/default_thread_map_simt.h",
+      "upstream_sha256": "b4991acb029d46f0f163f918bb6cc5566491c35a6da61df9af5022d849dd242e",
+      "installed_sha256": "b4991acb029d46f0f163f918bb6cc5566491c35a6da61df9af5022d849dd242e",
+      "size_bytes": 4438,
+      "transform": "none"
+    },
+    "cutlass/epilogue/threadblock/default_thread_map_tensor_op.h": {
+      "project": "cutlass",
+      "upstream_path": "include/cutlass/epilogue/threadblock/default_thread_map_tensor_op.h",
+      "upstream_sha256": "e0d566b58be4e775ad3c0d1418a60d8c447c0c61232ab6525310b1e7ecccb5a7",
+      "installed_sha256": "e0d566b58be4e775ad3c0d1418a60d8c447c0c61232ab6525310b1e7ecccb5a7",
+      "size_bytes": 7427,
+      "transform": "none"
+    },
+    "cutlass/epilogue/threadblock/default_thread_map_volta_tensor_op.h": {
+      "project": "cutlass",
+      "upstream_path": "include/cutlass/epilogue/threadblock/default_thread_map_volta_tensor_op.h",
+      "upstream_sha256": "40708051d62a6811a63dc565fdf6aae078dab8f67b982032689059941668fa56",
+      "installed_sha256": "40708051d62a6811a63dc565fdf6aae078dab8f67b982032689059941668fa56",
+      "size_bytes": 7332,
+      "transform": "none"
+    },
+    "cutlass/epilogue/threadblock/default_thread_map_wmma_tensor_op.h": {
+      "project": "cutlass",
+      "upstream_path": "include/cutlass/epilogue/threadblock/default_thread_map_wmma_tensor_op.h",
+      "upstream_sha256": "b36638789dcd83cfc1b01a8d49cd955dfd7b57eab9db179ee5d9dcb0bf6240ec",
+      "installed_sha256": "b36638789dcd83cfc1b01a8d49cd955dfd7b57eab9db179ee5d9dcb0bf6240ec",
+      "size_bytes": 4127,
+      "transform": "none"
+    },
+    "cutlass/epilogue/threadblock/epilogue.h": {
+      "project": "cutlass",
+      "upstream_path": "include/cutlass/epilogue/threadblock/epilogue.h",
+      "upstream_sha256": "9516fc73461a2fe17af42251880b9a177c34b9e42fa40aafd4be3d0a82f70a0d",
+      "installed_sha256": "9516fc73461a2fe17af42251880b9a177c34b9e42fa40aafd4be3d0a82f70a0d",
+      "size_bytes": 19429,
+      "transform": "none"
+    },
+    "cutlass/epilogue/threadblock/epilogue_base.h": {
+      "project": "cutlass",
+      "upstream_path": "include/cutlass/epilogue/threadblock/epilogue_base.h",
+      "upstream_sha256": "44d506017dc7f70190cd80968761e83a01699abd42c284b732e848ad27f98aff",
+      "installed_sha256": "44d506017dc7f70190cd80968761e83a01699abd42c284b732e848ad27f98aff",
+      "size_bytes": 8222,
+      "transform": "none"
+    },
+    "cutlass/epilogue/threadblock/epilogue_base_streamk.h": {
+      "project": "cutlass",
+      "upstream_path": "include/cutlass/epilogue/threadblock/epilogue_base_streamk.h",
+      "upstream_sha256": "aa5b218ec8ca0cd8bfc48e6545f1ae6cf662d75abd9c43b5628facf37c2ca8a8",
+      "installed_sha256": "aa5b218ec8ca0cd8bfc48e6545f1ae6cf662d75abd9c43b5628facf37c2ca8a8",
+      "size_bytes": 7455,
+      "transform": "none"
+    },
+    "cutlass/epilogue/threadblock/epilogue_depthwise.h": {
+      "project": "cutlass",
+      "upstream_path": "include/cutlass/epilogue/threadblock/epilogue_depthwise.h",
+      "upstream_sha256": "fe37b57f830edf64b1cbfe6f536c8a1045f9747eb89c279a3668bb8124028f1e",
+      "installed_sha256": "fe37b57f830edf64b1cbfe6f536c8a1045f9747eb89c279a3668bb8124028f1e",
+      "size_bytes": 13424,
+      "transform": "none"
+    },
+    "cutlass/epilogue/threadblock/epilogue_smem_accumulator.h": {
+      "project": "cutlass",
+      "upstream_path": "include/cutlass/epilogue/threadblock/epilogue_smem_accumulator.h",
+      "upstream_sha256": "a4eaf2cf19baf2324fba7d2ee6102addf2c7ad097e57d431b71d9f723ccef647",
+      "installed_sha256": "a4eaf2cf19baf2324fba7d2ee6102addf2c7ad097e57d431b71d9f723ccef647",
+      "size_bytes": 9016,
+      "transform": "none"
+    },
+    "cutlass/epilogue/threadblock/interleaved_epilogue.h": {
+      "project": "cutlass",
+      "upstream_path": "include/cutlass/epilogue/threadblock/interleaved_epilogue.h",
+      "upstream_sha256": "55cff96cc749664524195e6caebe5e4ada474a1f416b62c1fbc5e34701d32f2c",
+      "installed_sha256": "55cff96cc749664524195e6caebe5e4ada474a1f416b62c1fbc5e34701d32f2c",
+      "size_bytes": 14359,
+      "transform": "none"
+    },
+    "cutlass/epilogue/threadblock/output_tile_thread_map.h": {
+      "project": "cutlass",
+      "upstream_path": "include/cutlass/epilogue/threadblock/output_tile_thread_map.h",
+      "upstream_sha256": "6b69c7e6ce7abf969d5e7db51d832dd663da89a2510e0e59dafdcfa459275d09",
+      "installed_sha256": "6b69c7e6ce7abf969d5e7db51d832dd663da89a2510e0e59dafdcfa459275d09",
+      "size_bytes": 19852,
+      "transform": "none"
+    },
+    "cutlass/epilogue/threadblock/predicated_tile_iterator.h": {
+      "project": "cutlass",
+      "upstream_path": "include/cutlass/epilogue/threadblock/predicated_tile_iterator.h",
+      "upstream_sha256": "3e05003de651623a4cb5286086f113ab1bcc419098c5ed9d4e324365f6051785",
+      "installed_sha256": "3e05003de651623a4cb5286086f113ab1bcc419098c5ed9d4e324365f6051785",
+      "size_bytes": 41699,
+      "transform": "none"
+    },
+    "cutlass/epilogue/threadblock/predicated_tile_iterator_affine.h": {
+      "project": "cutlass",
+      "upstream_path": "include/cutlass/epilogue/threadblock/predicated_tile_iterator_affine.h",
+      "upstream_sha256": "4c5c7f010d1085b591c403848848377865456f87dcf1f8b3e864a0859ec07a8b",
+      "installed_sha256": "4c5c7f010d1085b591c403848848377865456f87dcf1f8b3e864a0859ec07a8b",
+      "size_bytes": 18821,
+      "transform": "none"
+    },
+    "cutlass/epilogue/threadblock/predicated_tile_iterator_conv.h": {
+      "project": "cutlass",
+      "upstream_path": "include/cutlass/epilogue/threadblock/predicated_tile_iterator_conv.h",
+      "upstream_sha256": "70d74edf770f2d22d1c6135fbbee5723d4eda9b60fbf1436d4e13c2c2931266f",
+      "installed_sha256": "70d74edf770f2d22d1c6135fbbee5723d4eda9b60fbf1436d4e13c2c2931266f",
+      "size_bytes": 17733,
+      "transform": "none"
+    },
+    "cutlass/epilogue/threadblock/predicated_tile_iterator_direct_conv.h": {
+      "project": "cutlass",
+      "upstream_path": "include/cutlass/epilogue/threadblock/predicated_tile_iterator_direct_conv.h",
+      "upstream_sha256": "93b1b9c973d1730384198e1749fef8b9bf5b88424cdbfb7d6e296775a13f810a",
+      "installed_sha256": "93b1b9c973d1730384198e1749fef8b9bf5b88424cdbfb7d6e296775a13f810a",
+      "size_bytes": 13873,
+      "transform": "none"
+    },
+    "cutlass/epilogue/threadblock/predicated_tile_iterator_params.h": {
+      "project": "cutlass",
+      "upstream_path": "include/cutlass/epilogue/threadblock/predicated_tile_iterator_params.h",
+      "upstream_sha256": "66f26be1802361971a139efe5bdbc488238a1dbb54748f68a50529528e3311ca",
+      "installed_sha256": "66f26be1802361971a139efe5bdbc488238a1dbb54748f68a50529528e3311ca",
+      "size_bytes": 14985,
+      "transform": "none"
+    },
+    "cutlass/epilogue/threadblock/predicated_tile_iterator_strided_dgrad.h": {
+      "project": "cutlass",
+      "upstream_path": "include/cutlass/epilogue/threadblock/predicated_tile_iterator_strided_dgrad.h",
+      "upstream_sha256": "c66de23d6bffb2a76aeda682046e73d7c7e736e13e22af4eaa079806a2ed2b09",
+      "installed_sha256": "c66de23d6bffb2a76aeda682046e73d7c7e736e13e22af4eaa079806a2ed2b09",
+      "size_bytes": 15534,
+      "transform": "none"
+    },
+    "cutlass/epilogue/threadblock/shared_load_iterator.h": {
+      "project": "cutlass",
+      "upstream_path": "include/cutlass/epilogue/threadblock/shared_load_iterator.h",
+      "upstream_sha256": "25247c844c2ee019ec3a1d94c17c1c214de675d43937df1a4b291a81604ee398",
+      "installed_sha256": "25247c844c2ee019ec3a1d94c17c1c214de675d43937df1a4b291a81604ee398",
+      "size_bytes": 7487,
+      "transform": "none"
+    },
+    "cutlass/epilogue/threadblock/shared_load_iterator_mixed.h": {
+      "project": "cutlass",
+      "upstream_path": "include/cutlass/epilogue/threadblock/shared_load_iterator_mixed.h",
+      "upstream_sha256": "9d537cd5f4f9b013f09f18a44206e26076714b26286e72cb5f1f77d26629bfc2",
+      "installed_sha256": "9d537cd5f4f9b013f09f18a44206e26076714b26286e72cb5f1f77d26629bfc2",
+      "size_bytes": 18100,
+      "transform": "none"
+    },
+    "cutlass/epilogue/threadblock/shared_load_iterator_pitch_linear.h": {
+      "project": "cutlass",
+      "upstream_path": "include/cutlass/epilogue/threadblock/shared_load_iterator_pitch_linear.h",
+      "upstream_sha256": "cf92c45f3e943d519d3d57100e3207d5c0a146984266d38df2dd0c2ff89f1963",
+      "installed_sha256": "cf92c45f3e943d519d3d57100e3207d5c0a146984266d38df2dd0c2ff89f1963",
+      "size_bytes": 7396,
+      "transform": "none"
+    },
+    "cutlass/epilogue/warp/fragment_iterator_complex_tensor_op.h": {
+      "project": "cutlass",
+      "upstream_path": "include/cutlass/epilogue/warp/fragment_iterator_complex_tensor_op.h",
+      "upstream_sha256": "55f56370d5250618f808469b648141b44dd8b895b0066cc6bf8307a5e8b56857",
+      "installed_sha256": "55f56370d5250618f808469b648141b44dd8b895b0066cc6bf8307a5e8b56857",
+      "size_bytes": 7055,
+      "transform": "none"
+    },
+    "cutlass/epilogue/warp/fragment_iterator_simt.h": {
+      "project": "cutlass",
+      "upstream_path": "include/cutlass/epilogue/warp/fragment_iterator_simt.h",
+      "upstream_sha256": "94c46f6503e23943242162603bbc826e1db723844b626ed73b08c90fa5fb10ba",
+      "installed_sha256": "94c46f6503e23943242162603bbc826e1db723844b626ed73b08c90fa5fb10ba",
+      "size_bytes": 5880,
+      "transform": "none"
+    },
+    "cutlass/epilogue/warp/fragment_iterator_tensor_op.h": {
+      "project": "cutlass",
+      "upstream_path": "include/cutlass/epilogue/warp/fragment_iterator_tensor_op.h",
+      "upstream_sha256": "db9472d45093c80e2add565d749251726a212e62fdb5422496fb585557e2e350",
+      "installed_sha256": "db9472d45093c80e2add565d749251726a212e62fdb5422496fb585557e2e350",
+      "size_bytes": 12945,
+      "transform": "none"
+    },
+    "cutlass/epilogue/warp/fragment_iterator_volta_tensor_op.h": {
+      "project": "cutlass",
+      "upstream_path": "include/cutlass/epilogue/warp/fragment_iterator_volta_tensor_op.h",
+      "upstream_sha256": "3590387de04cdfa0d353816c965653123a2e07519c08c4a81828d911abe40ad2",
+      "installed_sha256": "3590387de04cdfa0d353816c965653123a2e07519c08c4a81828d911abe40ad2",
+      "size_bytes": 8924,
+      "transform": "none"
+    },
+    "cutlass/epilogue/warp/fragment_iterator_wmma_tensor_op.h": {
+      "project": "cutlass",
+      "upstream_path": "include/cutlass/epilogue/warp/fragment_iterator_wmma_tensor_op.h",
+      "upstream_sha256": "7f0120a694914d662488c20ffda336ee6631d479e71494a53d590628a43949d1",
+      "installed_sha256": "7f0120a694914d662488c20ffda336ee6631d479e71494a53d590628a43949d1",
+      "size_bytes": 5911,
+      "transform": "none"
+    },
+    "cutlass/epilogue/warp/simt_policy.h": {
+      "project": "cutlass",
+      "upstream_path": "include/cutlass/epilogue/warp/simt_policy.h",
+      "upstream_sha256": "2ff89da0b401eb06132b8ee28d18043228e8e05b39b9ce915ec28b6ee695b8d5",
+      "installed_sha256": "2ff89da0b401eb06132b8ee28d18043228e8e05b39b9ce915ec28b6ee695b8d5",
+      "size_bytes": 4864,
+      "transform": "none"
+    },
+    "cutlass/epilogue/warp/tensor_op_policy.h": {
+      "project": "cutlass",
+      "upstream_path": "include/cutlass/epilogue/warp/tensor_op_policy.h",
+      "upstream_sha256": "e2510cc0214421d7f4c51b11407ae8d2961ae36fedbad0806c4bee1741f93e2d",
+      "installed_sha256": "e2510cc0214421d7f4c51b11407ae8d2961ae36fedbad0806c4bee1741f93e2d",
+      "size_bytes": 7363,
+      "transform": "none"
+    },
+    "cutlass/epilogue/warp/tile_iterator_simt.h": {
+      "project": "cutlass",
+      "upstream_path": "include/cutlass/epilogue/warp/tile_iterator_simt.h",
+      "upstream_sha256": "d69ffd056bf114bdff6ba973cb33e9ddd0139585a28977df492b2c383f930d36",
+      "installed_sha256": "d69ffd056bf114bdff6ba973cb33e9ddd0139585a28977df492b2c383f930d36",
+      "size_bytes": 25658,
+      "transform": "none"
+    },
+    "cutlass/epilogue/warp/tile_iterator_tensor_op.h": {
+      "project": "cutlass",
+      "upstream_path": "include/cutlass/epilogue/warp/tile_iterator_tensor_op.h",
+      "upstream_sha256": "5e16a1d248d2af6f869d5005f5a5f1fb042f537ead8e37edca1e1c3f4de2fa60",
+      "installed_sha256": "5e16a1d248d2af6f869d5005f5a5f1fb042f537ead8e37edca1e1c3f4de2fa60",
+      "size_bytes": 20290,
+      "transform": "none"
+    },
+    "cutlass/epilogue/warp/tile_iterator_tensor_op_mixed.h": {
+      "project": "cutlass",
+      "upstream_path": "include/cutlass/epilogue/warp/tile_iterator_tensor_op_mixed.h",
+      "upstream_sha256": "967135af0826e6b7a2b4446a9f06ec578595d1987bf544abc90026968ccc04ca",
+      "installed_sha256": "967135af0826e6b7a2b4446a9f06ec578595d1987bf544abc90026968ccc04ca",
+      "size_bytes": 33464,
+      "transform": "none"
+    },
+    "cutlass/epilogue/warp/tile_iterator_volta_tensor_op.h": {
+      "project": "cutlass",
+      "upstream_path": "include/cutlass/epilogue/warp/tile_iterator_volta_tensor_op.h",
+      "upstream_sha256": "a3654817ee3f5275ea583d9f4fb0345d4010c6de5a6c2d453aec0ec019769e3d",
+      "installed_sha256": "a3654817ee3f5275ea583d9f4fb0345d4010c6de5a6c2d453aec0ec019769e3d",
+      "size_bytes": 14250,
+      "transform": "none"
+    },
+    "cutlass/epilogue/warp/tile_iterator_wmma_tensor_op.h": {
+      "project": "cutlass",
+      "upstream_path": "include/cutlass/epilogue/warp/tile_iterator_wmma_tensor_op.h",
+      "upstream_sha256": "d9441dde87556909102b9d78c98367e151e4b508dc4e0975e6df1204029adaff",
+      "installed_sha256": "d9441dde87556909102b9d78c98367e151e4b508dc4e0975e6df1204029adaff",
+      "size_bytes": 7626,
+      "transform": "none"
+    },
+    "cutlass/epilogue/warp/volta_tensor_op_policy.h": {
+      "project": "cutlass",
+      "upstream_path": "include/cutlass/epilogue/warp/volta_tensor_op_policy.h",
+      "upstream_sha256": "5f72eba076a87210e91b85c214f5666c3d6f3dff9e94c1f736fe5bc9e9f6310e",
+      "installed_sha256": "5f72eba076a87210e91b85c214f5666c3d6f3dff9e94c1f736fe5bc9e9f6310e",
+      "size_bytes": 7485,
+      "transform": "none"
+    },
+    "cutlass/epilogue/warp/wmma_tensor_op_policy.h": {
+      "project": "cutlass",
+      "upstream_path": "include/cutlass/epilogue/warp/wmma_tensor_op_policy.h",
+      "upstream_sha256": "1ad1b5156fd72eb28d1d6bcb1439e0bd585ec572096256602e32efa3692da992",
+      "installed_sha256": "1ad1b5156fd72eb28d1d6bcb1439e0bd585ec572096256602e32efa3692da992",
+      "size_bytes": 3916,
+      "transform": "none"
+    },
+    "cutlass/exmy_base.h": {
+      "project": "cutlass",
+      "upstream_path": "include/cutlass/exmy_base.h",
+      "upstream_sha256": "231bfdeef99a4968ffdeaa002c003df44560035baeaaa0a3117d09c9453dd8c9",
+      "installed_sha256": "231bfdeef99a4968ffdeaa002c003df44560035baeaaa0a3117d09c9453dd8c9",
+      "size_bytes": 45113,
+      "transform": "none"
+    },
+    "cutlass/fast_math.h": {
+      "project": "cutlass",
+      "upstream_path": "include/cutlass/fast_math.h",
+      "upstream_sha256": "1d343d0a76cce4d4cfb8d8b18cfcca3131bfb6a63a694e3b1d4f796506ab3110",
+      "installed_sha256": "1d343d0a76cce4d4cfb8d8b18cfcca3131bfb6a63a694e3b1d4f796506ab3110",
+      "size_bytes": 29425,
+      "transform": "none"
+    },
+    "cutlass/float8.h": {
+      "project": "cutlass",
+      "upstream_path": "include/cutlass/float8.h",
+      "upstream_sha256": "adc7cf102061af629f59c8d15be2e2db5251e27d5cb63b7a2f5b7ec5704afd10",
+      "installed_sha256": "adc7cf102061af629f59c8d15be2e2db5251e27d5cb63b7a2f5b7ec5704afd10",
+      "size_bytes": 50223,
+      "transform": "none"
+    },
+    "cutlass/float_subbyte.h": {
+      "project": "cutlass",
+      "upstream_path": "include/cutlass/float_subbyte.h",
+      "upstream_sha256": "da7bae8ce842df7861600b9e6b6521460b3480a1b3c5d4070a8535d2f403f113",
+      "installed_sha256": "da7bae8ce842df7861600b9e6b6521460b3480a1b3c5d4070a8535d2f403f113",
+      "size_bytes": 24831,
+      "transform": "none"
+    },
+    "cutlass/functional.h": {
+      "project": "cutlass",
+      "upstream_path": "include/cutlass/functional.h",
+      "upstream_sha256": "83f3483fb37175d21c294b73bdecf9b3eb329dc0f5652fbb1be3c3637149bd06",
+      "installed_sha256": "83f3483fb37175d21c294b73bdecf9b3eb329dc0f5652fbb1be3c3637149bd06",
+      "size_bytes": 30007,
+      "transform": "none"
+    },
+    "cutlass/gemm/device/default_gemm_configuration.h": {
+      "project": "cutlass",
+      "upstream_path": "include/cutlass/gemm/device/default_gemm_configuration.h",
+      "upstream_sha256": "834d77aea9a59d9f6305a25ca7914322f0c3f910d91d2d1219f8f5b6c7f2502f",
+      "installed_sha256": "834d77aea9a59d9f6305a25ca7914322f0c3f910d91d2d1219f8f5b6c7f2502f",
+      "size_bytes": 28995,
+      "transform": "none"
+    },
+    "cutlass/gemm/gemm.h": {
+      "project": "cutlass",
+      "upstream_path": "include/cutlass/gemm/gemm.h",
+      "upstream_sha256": "fc35da6fd3be7c404867e4405635613c7d3277c29fafa75337119bf84fb012a5",
+      "installed_sha256": "fc35da6fd3be7c404867e4405635613c7d3277c29fafa75337119bf84fb012a5",
+      "size_bytes": 4942,
+      "transform": "none"
+    },
+    "cutlass/gemm/gemm_enumerated_types.h": {
+      "project": "cutlass",
+      "upstream_path": "include/cutlass/gemm/gemm_enumerated_types.h",
+      "upstream_sha256": "0f43e12fe13d82477f1e91e8c8b569313db38b406ff851be2a8e473a6176d021",
+      "installed_sha256": "0f43e12fe13d82477f1e91e8c8b569313db38b406ff851be2a8e473a6176d021",
+      "size_bytes": 3174,
+      "transform": "none"
+    },
+    "cutlass/gemm/kernel/default_gemm.h": {
+      "project": "cutlass",
+      "upstream_path": "include/cutlass/gemm/kernel/default_gemm.h",
+      "upstream_sha256": "3d4128792da55f3869f69204f9af458a1a86ede8818ec51c0828f8e5ee898191",
+      "installed_sha256": "3d4128792da55f3869f69204f9af458a1a86ede8818ec51c0828f8e5ee898191",
+      "size_bytes": 42401,
+      "transform": "none"
+    },
+    "cutlass/gemm/kernel/gemm.h": {
+      "project": "cutlass",
+      "upstream_path": "include/cutlass/gemm/kernel/gemm.h",
+      "upstream_sha256": "8e293ca5a8b3cf3e891d83a404e16de654998a2a497f8156114c4c7d14a4e237",
+      "installed_sha256": "8e293ca5a8b3cf3e891d83a404e16de654998a2a497f8156114c4c7d14a4e237",
+      "size_bytes": 13362,
+      "transform": "none"
+    },
+    "cutlass/gemm/kernel/gemm_pipelined.h": {
+      "project": "cutlass",
+      "upstream_path": "include/cutlass/gemm/kernel/gemm_pipelined.h",
+      "upstream_sha256": "3db1351262ee05c2de2e6231b117fc0b911949bbe996b402fbde4827da9d0485",
+      "installed_sha256": "3db1351262ee05c2de2e6231b117fc0b911949bbe996b402fbde4827da9d0485",
+      "size_bytes": 5150,
+      "transform": "none"
+    },
+    "cutlass/gemm/thread/mma.h": {
+      "project": "cutlass",
+      "upstream_path": "include/cutlass/gemm/thread/mma.h",
+      "upstream_sha256": "2401355b10a47213eba3fbb6993b497ecc93021f2856fda54b84c286a9f876b8",
+      "installed_sha256": "2401355b10a47213eba3fbb6993b497ecc93021f2856fda54b84c286a9f876b8",
+      "size_bytes": 3567,
+      "transform": "none"
+    },
+    "cutlass/gemm/thread/mma_sm50.h": {
+      "project": "cutlass",
+      "upstream_path": "include/cutlass/gemm/thread/mma_sm50.h",
+      "upstream_sha256": "b85e63673c65784a61580fbdac7c2107faa806284d314d6ee69e58d32961b8f6",
+      "installed_sha256": "b85e63673c65784a61580fbdac7c2107faa806284d314d6ee69e58d32961b8f6",
+      "size_bytes": 15471,
+      "transform": "none"
+    },
+    "cutlass/gemm/thread/mma_sm60.h": {
+      "project": "cutlass",
+      "upstream_path": "include/cutlass/gemm/thread/mma_sm60.h",
+      "upstream_sha256": "a8c6ae554b6922054235ddf3e2065e6bd2d2fb12c952ffcb5ec94dfffa62f502",
+      "installed_sha256": "a8c6ae554b6922054235ddf3e2065e6bd2d2fb12c952ffcb5ec94dfffa62f502",
+      "size_bytes": 29390,
+      "transform": "none"
+    },
+    "cutlass/gemm/thread/mma_sm61.h": {
+      "project": "cutlass",
+      "upstream_path": "include/cutlass/gemm/thread/mma_sm61.h",
+      "upstream_sha256": "ced7f31f2cca908e78b041f00233fe419d56632abc1f908d1758303feb869532",
+      "installed_sha256": "ced7f31f2cca908e78b041f00233fe419d56632abc1f908d1758303feb869532",
+      "size_bytes": 8142,
+      "transform": "none"
+    },
+    "cutlass/gemm/threadblock/default_mma.h": {
+      "project": "cutlass",
+      "upstream_path": "include/cutlass/gemm/threadblock/default_mma.h",
+      "upstream_sha256": "37d4f83b71c89ce13692e77dba20545ec41915c5c6e2aee432b44eaf7d94f5b1",
+      "installed_sha256": "37d4f83b71c89ce13692e77dba20545ec41915c5c6e2aee432b44eaf7d94f5b1",
+      "size_bytes": 35585,
+      "transform": "none"
+    },
+    "cutlass/gemm/threadblock/default_mma_core.h": {
+      "project": "cutlass",
+      "upstream_path": "include/cutlass/gemm/threadblock/default_mma_core.h",
+      "upstream_sha256": "cbc33aa01d9a824c77b0cf6fb364fae0150223a6d4b9c5658f8e689398da8548",
+      "installed_sha256": "cbc33aa01d9a824c77b0cf6fb364fae0150223a6d4b9c5658f8e689398da8548",
+      "size_bytes": 5123,
+      "transform": "none"
+    },
+    "cutlass/gemm/threadblock/default_mma_core_simt.h": {
+      "project": "cutlass",
+      "upstream_path": "include/cutlass/gemm/threadblock/default_mma_core_simt.h",
+      "upstream_sha256": "ab85fce019c079ffd660cf3eb1f1ea258d8292e402d12ff51c29a5553a22f576",
+      "installed_sha256": "ab85fce019c079ffd660cf3eb1f1ea258d8292e402d12ff51c29a5553a22f576",
+      "size_bytes": 57426,
+      "transform": "none"
+    },
+    "cutlass/gemm/threadblock/default_mma_core_sm70.h": {
+      "project": "cutlass",
+      "upstream_path": "include/cutlass/gemm/threadblock/default_mma_core_sm70.h",
+      "upstream_sha256": "71dcca7b903732eddcd99e900bf0f336de67186360403b0a54437c9d421d057c",
+      "installed_sha256": "71dcca7b903732eddcd99e900bf0f336de67186360403b0a54437c9d421d057c",
+      "size_bytes": 19257,
+      "transform": "none"
+    },
+    "cutlass/gemm/threadblock/default_mma_core_sm75.h": {
+      "project": "cutlass",
+      "upstream_path": "include/cutlass/gemm/threadblock/default_mma_core_sm75.h",
+      "upstream_sha256": "ed8d3846742a830b8414b447432af04d5713c602e78b3fd2e87b66be3baa6b1e",
+      "installed_sha256": "ed8d3846742a830b8414b447432af04d5713c602e78b3fd2e87b66be3baa6b1e",
+      "size_bytes": 44176,
+      "transform": "none"
+    },
+    "cutlass/gemm/threadblock/default_mma_core_sm80.h": {
+      "project": "cutlass",
+      "upstream_path": "include/cutlass/gemm/threadblock/default_mma_core_sm80.h",
+      "upstream_sha256": "1ff2ccd7e327cfdcdf4321802e994a63545b299cd475f495bb273a9cf0d4d4aa",
+      "installed_sha256": "1ff2ccd7e327cfdcdf4321802e994a63545b299cd475f495bb273a9cf0d4d4aa",
+      "size_bytes": 104676,
+      "transform": "none"
+    },
+    "cutlass/gemm/threadblock/default_mma_core_wmma.h": {
+      "project": "cutlass",
+      "upstream_path": "include/cutlass/gemm/threadblock/default_mma_core_wmma.h",
+      "upstream_sha256": "ad7b1652f25888088a9f824d3296b470a37ef86ad08d8758aacf36102d993e50",
+      "installed_sha256": "ad7b1652f25888088a9f824d3296b470a37ef86ad08d8758aacf36102d993e50",
+      "size_bytes": 20975,
+      "transform": "none"
+    },
+    "cutlass/gemm/threadblock/default_multistage_mma_complex_core.h": {
+      "project": "cutlass",
+      "upstream_path": "include/cutlass/gemm/threadblock/default_multistage_mma_complex_core.h",
+      "upstream_sha256": "12eeb029f2d94cb0243ca2590e86fd9d8c9c14d6c5b2d6b2d00ffac796e94060",
+      "installed_sha256": "12eeb029f2d94cb0243ca2590e86fd9d8c9c14d6c5b2d6b2d00ffac796e94060",
+      "size_bytes": 4959,
+      "transform": "none"
+    },
+    "cutlass/gemm/threadblock/default_multistage_mma_complex_core_sm80.h": {
+      "project": "cutlass",
+      "upstream_path": "include/cutlass/gemm/threadblock/default_multistage_mma_complex_core_sm80.h",
+      "upstream_sha256": "19b59ce1de6c082731a30285ed4722b7f7ba70f0338876b2764b2630333b45ec",
+      "installed_sha256": "19b59ce1de6c082731a30285ed4722b7f7ba70f0338876b2764b2630333b45ec",
+      "size_bytes": 65005,
+      "transform": "none"
+    },
+    "cutlass/gemm/threadblock/index_remat.h": {
+      "project": "cutlass",
+      "upstream_path": "include/cutlass/gemm/threadblock/index_remat.h",
+      "upstream_sha256": "54ea73fe45e549b210a828cd0501201be439f38f937af4aeb6e036587eefe4ff",
+      "installed_sha256": "54ea73fe45e549b210a828cd0501201be439f38f937af4aeb6e036587eefe4ff",
+      "size_bytes": 3652,
+      "transform": "none"
+    },
+    "cutlass/gemm/threadblock/mma_base.h": {
+      "project": "cutlass",
+      "upstream_path": "include/cutlass/gemm/threadblock/mma_base.h",
+      "upstream_sha256": "4415a4b0a409ce1837708670bf3f344f527313a0a87d7489bbc9c6aefdb0295b",
+      "installed_sha256": "4415a4b0a409ce1837708670bf3f344f527313a0a87d7489bbc9c6aefdb0295b",
+      "size_bytes": 7823,
+      "transform": "none"
+    },
+    "cutlass/gemm/threadblock/mma_multistage.h": {
+      "project": "cutlass",
+      "upstream_path": "include/cutlass/gemm/threadblock/mma_multistage.h",
+      "upstream_sha256": "3a836300eff954e1995daa7998c954018660e5d94793927021880c565c588c33",
+      "installed_sha256": "3a836300eff954e1995daa7998c954018660e5d94793927021880c565c588c33",
+      "size_bytes": 27786,
+      "transform": "none"
+    },
+    "cutlass/gemm/threadblock/mma_pipelined.h": {
+      "project": "cutlass",
+      "upstream_path": "include/cutlass/gemm/threadblock/mma_pipelined.h",
+      "upstream_sha256": "1e9a7cc49e3486bf5b5d54836c51d1990cd78f66fdae1e0e37324ecfbc7f6352",
+      "installed_sha256": "1e9a7cc49e3486bf5b5d54836c51d1990cd78f66fdae1e0e37324ecfbc7f6352",
+      "size_bytes": 15995,
+      "transform": "none"
+    },
+    "cutlass/gemm/threadblock/mma_singlestage.h": {
+      "project": "cutlass",
+      "upstream_path": "include/cutlass/gemm/threadblock/mma_singlestage.h",
+      "upstream_sha256": "98207f644a4eb0d44c969f25c9d25b8affc59cf48c04811e31b900ffa23554b8",
+      "installed_sha256": "98207f644a4eb0d44c969f25c9d25b8affc59cf48c04811e31b900ffa23554b8",
+      "size_bytes": 9864,
+      "transform": "none"
+    },
+    "cutlass/gemm/threadblock/threadblock_swizzle.h": {
+      "project": "cutlass",
+      "upstream_path": "include/cutlass/gemm/threadblock/threadblock_swizzle.h",
+      "upstream_sha256": "84e9415e2daa65ce423374b889364325147b00dd0ae3d34e0039b4876fface40",
+      "installed_sha256": "84e9415e2daa65ce423374b889364325147b00dd0ae3d34e0039b4876fface40",
+      "size_bytes": 15041,
+      "transform": "none"
+    },
+    "cutlass/gemm/threadblock/threadblock_swizzle_streamk.h": {
+      "project": "cutlass",
+      "upstream_path": "include/cutlass/gemm/threadblock/threadblock_swizzle_streamk.h",
+      "upstream_sha256": "c0191acadb6a741c5233073e985b87d2f06c8b613d0be975f998365a55297c13",
+      "installed_sha256": "c0191acadb6a741c5233073e985b87d2f06c8b613d0be975f998365a55297c13",
+      "size_bytes": 26219,
+      "transform": "none"
+    },
+    "cutlass/gemm/warp/default_mma_complex_tensor_op.h": {
+      "project": "cutlass",
+      "upstream_path": "include/cutlass/gemm/warp/default_mma_complex_tensor_op.h",
+      "upstream_sha256": "d726d58c8b17117a4a7781fb70fa7c1d0dadf13d466acb85226c29b2d07a3dae",
+      "installed_sha256": "d726d58c8b17117a4a7781fb70fa7c1d0dadf13d466acb85226c29b2d07a3dae",
+      "size_bytes": 20553,
+      "transform": "none"
+    },
+    "cutlass/gemm/warp/default_mma_tensor_op.h": {
+      "project": "cutlass",
+      "upstream_path": "include/cutlass/gemm/warp/default_mma_tensor_op.h",
+      "upstream_sha256": "99ac7271292f9fa4c7e3fa064b566b922c759a959be6080161d3d5fa05b82ccd",
+      "installed_sha256": "99ac7271292f9fa4c7e3fa064b566b922c759a959be6080161d3d5fa05b82ccd",
+      "size_bytes": 5178,
+      "transform": "none"
+    },
+    "cutlass/gemm/warp/default_mma_tensor_op_sm80.h": {
+      "project": "cutlass",
+      "upstream_path": "include/cutlass/gemm/warp/default_mma_tensor_op_sm80.h",
+      "upstream_sha256": "a0d259f53ccf3cac555c10786eb69cb4b17f0e2e027d94825a97f30f204f698d",
+      "installed_sha256": "a0d259f53ccf3cac555c10786eb69cb4b17f0e2e027d94825a97f30f204f698d",
+      "size_bytes": 15236,
+      "transform": "none"
+    },
+    "cutlass/gemm/warp/mma.h": {
+      "project": "cutlass",
+      "upstream_path": "include/cutlass/gemm/warp/mma.h",
+      "upstream_sha256": "5349df0fc14632f49ee898d5d665ea766825d792f4112cf535db8af511105e2a",
+      "installed_sha256": "5349df0fc14632f49ee898d5d665ea766825d792f4112cf535db8af511105e2a",
+      "size_bytes": 2619,
+      "transform": "none"
+    },
+    "cutlass/gemm/warp/mma_complex_tensor_op.h": {
+      "project": "cutlass",
+      "upstream_path": "include/cutlass/gemm/warp/mma_complex_tensor_op.h",
+      "upstream_sha256": "d513caa0ccdce345b28cbf249582a6560afae45a6f1238a366e2b780b7130bf2",
+      "installed_sha256": "d513caa0ccdce345b28cbf249582a6560afae45a6f1238a366e2b780b7130bf2",
+      "size_bytes": 37767,
+      "transform": "none"
+    },
+    "cutlass/gemm/warp/mma_complex_tensor_op_fast_f32.h": {
+      "project": "cutlass",
+      "upstream_path": "include/cutlass/gemm/warp/mma_complex_tensor_op_fast_f32.h",
+      "upstream_sha256": "7eefe28108113c34bac2d8032fc5d5acc12596eeb3bc9458b92f759ac439a617",
+      "installed_sha256": "7eefe28108113c34bac2d8032fc5d5acc12596eeb3bc9458b92f759ac439a617",
+      "size_bytes": 23132,
+      "transform": "none"
+    },
+    "cutlass/gemm/warp/mma_complex_tensor_op_tile_iterator_sm80.h": {
+      "project": "cutlass",
+      "upstream_path": "include/cutlass/gemm/warp/mma_complex_tensor_op_tile_iterator_sm80.h",
+      "upstream_sha256": "c343cb985bc28ed0a8372b7e49d9b5e6da3b1bf8328872416bc4e9316f36aad7",
+      "installed_sha256": "c343cb985bc28ed0a8372b7e49d9b5e6da3b1bf8328872416bc4e9316f36aad7",
+      "size_bytes": 78519,
+      "transform": "none"
+    },
+    "cutlass/gemm/warp/mma_gaussian_complex_tensor_op.h": {
+      "project": "cutlass",
+      "upstream_path": "include/cutlass/gemm/warp/mma_gaussian_complex_tensor_op.h",
+      "upstream_sha256": "985dcc870eb4c342c7c63f0d32e60545994d0fd553766d2cb9949c892d7eb27c",
+      "installed_sha256": "985dcc870eb4c342c7c63f0d32e60545994d0fd553766d2cb9949c892d7eb27c",
+      "size_bytes": 21178,
+      "transform": "none"
+    },
+    "cutlass/gemm/warp/mma_gaussian_complex_tensor_op_tile_iterator_sm80.h": {
+      "project": "cutlass",
+      "upstream_path": "include/cutlass/gemm/warp/mma_gaussian_complex_tensor_op_tile_iterator_sm80.h",
+      "upstream_sha256": "823cb6d1eb81ab559a29029888a8a91ac1c8a78183cb59b991df5567a3c082cc",
+      "installed_sha256": "823cb6d1eb81ab559a29029888a8a91ac1c8a78183cb59b991df5567a3c082cc",
+      "size_bytes": 14589,
+      "transform": "none"
+    },
+    "cutlass/gemm/warp/mma_mixed_input_tensor_op.h": {
+      "project": "cutlass",
+      "upstream_path": "include/cutlass/gemm/warp/mma_mixed_input_tensor_op.h",
+      "upstream_sha256": "5bc554b9982eff881954f86da41fc2ff06eb7b4c6eaba2482bbadb41b95d7025",
+      "installed_sha256": "5bc554b9982eff881954f86da41fc2ff06eb7b4c6eaba2482bbadb41b95d7025",
+      "size_bytes": 20380,
+      "transform": "none"
+    },
+    "cutlass/gemm/warp/mma_simt.h": {
+      "project": "cutlass",
+      "upstream_path": "include/cutlass/gemm/warp/mma_simt.h",
+      "upstream_sha256": "66db492e498cb56c0da238eeb40a7353b8910a3eea60a791b629e28a8f4ead80",
+      "installed_sha256": "66db492e498cb56c0da238eeb40a7353b8910a3eea60a791b629e28a8f4ead80",
+      "size_bytes": 8419,
+      "transform": "none"
+    },
+    "cutlass/gemm/warp/mma_simt_policy.h": {
+      "project": "cutlass",
+      "upstream_path": "include/cutlass/gemm/warp/mma_simt_policy.h",
+      "upstream_sha256": "c5f6d1b98a5c66f1ccf1fe0a944dde21f30d51b99fdfdcda586d1ce9253f6677",
+      "installed_sha256": "c5f6d1b98a5c66f1ccf1fe0a944dde21f30d51b99fdfdcda586d1ce9253f6677",
+      "size_bytes": 3079,
+      "transform": "none"
+    },
+    "cutlass/gemm/warp/mma_simt_tile_iterator.h": {
+      "project": "cutlass",
+      "upstream_path": "include/cutlass/gemm/warp/mma_simt_tile_iterator.h",
+      "upstream_sha256": "103febe6771f459d494ecf5567694f42673274220372c61808e9b70efed3e2ab",
+      "installed_sha256": "103febe6771f459d494ecf5567694f42673274220372c61808e9b70efed3e2ab",
+      "size_bytes": 59793,
+      "transform": "none"
+    },
+    "cutlass/gemm/warp/mma_tensor_op.h": {
+      "project": "cutlass",
+      "upstream_path": "include/cutlass/gemm/warp/mma_tensor_op.h",
+      "upstream_sha256": "686bcc13fab61b7506628a3c7f0d308be6d7ca3bc17e1f60df591c0f988b9e7b",
+      "installed_sha256": "686bcc13fab61b7506628a3c7f0d308be6d7ca3bc17e1f60df591c0f988b9e7b",
+      "size_bytes": 14034,
+      "transform": "none"
+    },
+    "cutlass/gemm/warp/mma_tensor_op_fast_f32.h": {
+      "project": "cutlass",
+      "upstream_path": "include/cutlass/gemm/warp/mma_tensor_op_fast_f32.h",
+      "upstream_sha256": "3e68f3c5051e22ed7c57f4e87081839530a9ff2e198d6656ef7c09619e53063f",
+      "installed_sha256": "3e68f3c5051e22ed7c57f4e87081839530a9ff2e198d6656ef7c09619e53063f",
+      "size_bytes": 15721,
+      "transform": "none"
+    },
+    "cutlass/gemm/warp/mma_tensor_op_fragment_iterator.h": {
+      "project": "cutlass",
+      "upstream_path": "include/cutlass/gemm/warp/mma_tensor_op_fragment_iterator.h",
+      "upstream_sha256": "0da893a941fdc3ed43e8430d5cb5c4f40835e7bfa4a72e706f37f0cb7aae2df8",
+      "installed_sha256": "0da893a941fdc3ed43e8430d5cb5c4f40835e7bfa4a72e706f37f0cb7aae2df8",
+      "size_bytes": 20471,
+      "transform": "none"
+    },
+    "cutlass/gemm/warp/mma_tensor_op_policy.h": {
+      "project": "cutlass",
+      "upstream_path": "include/cutlass/gemm/warp/mma_tensor_op_policy.h",
+      "upstream_sha256": "121e12b849bf0e7e562fb3efc231b9c74c58b530a1d9074f6661af71ffdfbe14",
+      "installed_sha256": "121e12b849bf0e7e562fb3efc231b9c74c58b530a1d9074f6661af71ffdfbe14",
+      "size_bytes": 2939,
+      "transform": "none"
+    },
+    "cutlass/gemm/warp/mma_tensor_op_sm70.h": {
+      "project": "cutlass",
+      "upstream_path": "include/cutlass/gemm/warp/mma_tensor_op_sm70.h",
+      "upstream_sha256": "1a0585947fd26040a6686c709fc1abe725e24144842664b85f13e2fe17625a1e",
+      "installed_sha256": "1a0585947fd26040a6686c709fc1abe725e24144842664b85f13e2fe17625a1e",
+      "size_bytes": 8966,
+      "transform": "none"
+    },
+    "cutlass/gemm/warp/mma_tensor_op_tile_access_iterator.h": {
+      "project": "cutlass",
+      "upstream_path": "include/cutlass/gemm/warp/mma_tensor_op_tile_access_iterator.h",
+      "upstream_sha256": "dc0d12a4124ec1b5fc52e54006d4698829ad9c073fd3ecbd5a812800841cdca6",
+      "installed_sha256": "dc0d12a4124ec1b5fc52e54006d4698829ad9c073fd3ecbd5a812800841cdca6",
+      "size_bytes": 11018,
+      "transform": "none"
+    },
+    "cutlass/gemm/warp/mma_tensor_op_tile_iterator.h": {
+      "project": "cutlass",
+      "upstream_path": "include/cutlass/gemm/warp/mma_tensor_op_tile_iterator.h",
+      "upstream_sha256": "42a449fa95452897be90f38dfeaf1847c12151e50e876676c7753bc4fa82a7c8",
+      "installed_sha256": "42a449fa95452897be90f38dfeaf1847c12151e50e876676c7753bc4fa82a7c8",
+      "size_bytes": 164206,
+      "transform": "none"
+    },
+    "cutlass/gemm/warp/mma_tensor_op_tile_iterator_sm70.h": {
+      "project": "cutlass",
+      "upstream_path": "include/cutlass/gemm/warp/mma_tensor_op_tile_iterator_sm70.h",
+      "upstream_sha256": "ab4a9ed15a796bc4e6c9c88fc5662c9443f0b8badca7728aa90d39229cd996aa",
+      "installed_sha256": "ab4a9ed15a796bc4e6c9c88fc5662c9443f0b8badca7728aa90d39229cd996aa",
+      "size_bytes": 99452,
+      "transform": "none"
+    },
+    "cutlass/gemm/warp/mma_tensor_op_tile_iterator_sm80.h": {
+      "project": "cutlass",
+      "upstream_path": "include/cutlass/gemm/warp/mma_tensor_op_tile_iterator_sm80.h",
+      "upstream_sha256": "f1bcacff9d897bdd93d1a7b4c6f1e0b6053ecff067103b782da6509c23994b8a",
+      "installed_sha256": "f1bcacff9d897bdd93d1a7b4c6f1e0b6053ecff067103b782da6509c23994b8a",
+      "size_bytes": 74974,
+      "transform": "none"
+    },
+    "cutlass/gemm/warp/mma_tensor_op_tile_iterator_wmma.h": {
+      "project": "cutlass",
+      "upstream_path": "include/cutlass/gemm/warp/mma_tensor_op_tile_iterator_wmma.h",
+      "upstream_sha256": "f22d2247205a2e70a3f28dae0985b7fe737f6b73d8bd2b714325f57f4d616c01",
+      "installed_sha256": "f22d2247205a2e70a3f28dae0985b7fe737f6b73d8bd2b714325f57f4d616c01",
+      "size_bytes": 27101,
+      "transform": "none"
+    },
+    "cutlass/gemm/warp/mma_tensor_op_wmma.h": {
+      "project": "cutlass",
+      "upstream_path": "include/cutlass/gemm/warp/mma_tensor_op_wmma.h",
+      "upstream_sha256": "c01de48aab77180bbc905351b9519a22096a5077ead29e43b39990c36d20e2dc",
+      "installed_sha256": "c01de48aab77180bbc905351b9519a22096a5077ead29e43b39990c36d20e2dc",
+      "size_bytes": 7241,
+      "transform": "none"
+    },
+    "cutlass/gemm_coord.h": {
+      "project": "cutlass",
+      "upstream_path": "include/cutlass/gemm_coord.h",
+      "upstream_sha256": "a019821152ec1e677553fb91afe8e8c425c429d9c19c3952986569f5e8bdc731",
+      "installed_sha256": "a019821152ec1e677553fb91afe8e8c425c429d9c19c3952986569f5e8bdc731",
+      "size_bytes": 10599,
+      "transform": "none"
+    },
+    "cutlass/half.h": {
+      "project": "cutlass",
+      "upstream_path": "include/cutlass/half.h",
+      "upstream_sha256": "282871d26e9a35096c990c287c68ddad8eb0d1000ba54f6c89e6a65cda4c08b5",
+      "installed_sha256": "282871d26e9a35096c990c287c68ddad8eb0d1000ba54f6c89e6a65cda4c08b5",
+      "size_bytes": 23868,
+      "transform": "none"
+    },
+    "cutlass/integer_subbyte.h": {
+      "project": "cutlass",
+      "upstream_path": "include/cutlass/integer_subbyte.h",
+      "upstream_sha256": "1c595f0bc8ebcaa0dc8cebe7dad542a3b0aba0e185f56ae70bee580a22f1f046",
+      "installed_sha256": "1c595f0bc8ebcaa0dc8cebe7dad542a3b0aba0e185f56ae70bee580a22f1f046",
+      "size_bytes": 9443,
+      "transform": "none"
+    },
+    "cutlass/layout/matrix.h": {
+      "project": "cutlass",
+      "upstream_path": "include/cutlass/layout/matrix.h",
+      "upstream_sha256": "6c62ec676d26d5d63b51f936f81707aca6af3fb837b77cd953537908294fbc35",
+      "installed_sha256": "6c62ec676d26d5d63b51f936f81707aca6af3fb837b77cd953537908294fbc35",
+      "size_bytes": 34719,
+      "transform": "none"
+    },
+    "cutlass/layout/permute.h": {
+      "project": "cutlass",
+      "upstream_path": "include/cutlass/layout/permute.h",
+      "upstream_sha256": "a8d6943b929650f8fd5d61197c5843e04096ce4e4f757ce823ba5037a2d1a1e2",
+      "installed_sha256": "a8d6943b929650f8fd5d61197c5843e04096ce4e4f757ce823ba5037a2d1a1e2",
+      "size_bytes": 24851,
+      "transform": "none"
+    },
+    "cutlass/layout/pitch_linear.h": {
+      "project": "cutlass",
+      "upstream_path": "include/cutlass/layout/pitch_linear.h",
+      "upstream_sha256": "f1376e0bd52900e7f313135c63bab67f385b5dc0a05eeb60c8824cb171b17034",
+      "installed_sha256": "f1376e0bd52900e7f313135c63bab67f385b5dc0a05eeb60c8824cb171b17034",
+      "size_bytes": 4697,
+      "transform": "none"
+    },
+    "cutlass/layout/tensor.h": {
+      "project": "cutlass",
+      "upstream_path": "include/cutlass/layout/tensor.h",
+      "upstream_sha256": "dcee2eb2d147375d213588b89b23d3da90c54bb66b4df205413d3110bd08a029",
+      "installed_sha256": "dcee2eb2d147375d213588b89b23d3da90c54bb66b4df205413d3110bd08a029",
+      "size_bytes": 18670,
+      "transform": "none"
+    },
+    "cutlass/layout/tensor_op_multiplicand_sm70.h": {
+      "project": "cutlass",
+      "upstream_path": "include/cutlass/layout/tensor_op_multiplicand_sm70.h",
+      "upstream_sha256": "3e0437dcdab8a5730593b29f59e0d82789b6cb4f10d80cde91be94ef13088ae0",
+      "installed_sha256": "3e0437dcdab8a5730593b29f59e0d82789b6cb4f10d80cde91be94ef13088ae0",
+      "size_bytes": 29657,
+      "transform": "none"
+    },
+    "cutlass/layout/tensor_op_multiplicand_sm75.h": {
+      "project": "cutlass",
+      "upstream_path": "include/cutlass/layout/tensor_op_multiplicand_sm75.h",
+      "upstream_sha256": "41f6bc6f5010bcbeea6225d5d9906d7fe224b11d3cedf32a4eeb1433c8499dce",
+      "installed_sha256": "41f6bc6f5010bcbeea6225d5d9906d7fe224b11d3cedf32a4eeb1433c8499dce",
+      "size_bytes": 33494,
+      "transform": "none"
+    },
+    "cutlass/layout/tensor_op_multiplicand_sm80.h": {
+      "project": "cutlass",
+      "upstream_path": "include/cutlass/layout/tensor_op_multiplicand_sm80.h",
+      "upstream_sha256": "65556a58457bde86759a2ffa7181effadf1021257a2f039668c2dce5d9555284",
+      "installed_sha256": "65556a58457bde86759a2ffa7181effadf1021257a2f039668c2dce5d9555284",
+      "size_bytes": 29336,
+      "transform": "none"
+    },
+    "cutlass/layout/vector.h": {
+      "project": "cutlass",
+      "upstream_path": "include/cutlass/layout/vector.h",
+      "upstream_sha256": "35ff257a42db4447c8ac16ea4f4df5e96339c94f5a4f17b876f6e67d9e74dbbd",
+      "installed_sha256": "35ff257a42db4447c8ac16ea4f4df5e96339c94f5a4f17b876f6e67d9e74dbbd",
+      "size_bytes": 3354,
+      "transform": "none"
+    },
+    "cutlass/matrix.h": {
+      "project": "cutlass",
+      "upstream_path": "include/cutlass/matrix.h",
+      "upstream_sha256": "5cf8a6357e432ee6385647407b9fef521dd58ea19480203bb3cb60632e2ba00a",
+      "installed_sha256": "5cf8a6357e432ee6385647407b9fef521dd58ea19480203bb3cb60632e2ba00a",
+      "size_bytes": 363945,
+      "transform": "none"
+    },
+    "cutlass/matrix_coord.h": {
+      "project": "cutlass",
+      "upstream_path": "include/cutlass/matrix_coord.h",
+      "upstream_sha256": "117f4139a926ee5642eee9d3e883c5155583f1f6488b6506529e72e5ff719d50",
+      "installed_sha256": "117f4139a926ee5642eee9d3e883c5155583f1f6488b6506529e72e5ff719d50",
+      "size_bytes": 4991,
+      "transform": "none"
+    },
+    "cutlass/matrix_shape.h": {
+      "project": "cutlass",
+      "upstream_path": "include/cutlass/matrix_shape.h",
+      "upstream_sha256": "1eeb1ebacf2033db020f1e9752e607fcf650a226a4266dbe72e16e1588573bf5",
+      "installed_sha256": "1eeb1ebacf2033db020f1e9752e607fcf650a226a4266dbe72e16e1588573bf5",
+      "size_bytes": 2726,
+      "transform": "none"
+    },
+    "cutlass/numeric_conversion.h": {
+      "project": "cutlass",
+      "upstream_path": "include/cutlass/numeric_conversion.h",
+      "upstream_sha256": "1b37dcb24ea72e5829955d1e114eac403f9db82a54b1791660e0c0de617e049f",
+      "installed_sha256": "1b37dcb24ea72e5829955d1e114eac403f9db82a54b1791660e0c0de617e049f",
+      "size_bytes": 239782,
+      "transform": "none"
+    },
+    "cutlass/numeric_size.h": {
+      "project": "cutlass",
+      "upstream_path": "include/cutlass/numeric_size.h",
+      "upstream_sha256": "ca0e04228d4fd676f1cd2699714804d8e80b84490b976fe9b3fd75fde514231c",
+      "installed_sha256": "ca0e04228d4fd676f1cd2699714804d8e80b84490b976fe9b3fd75fde514231c",
+      "size_bytes": 3504,
+      "transform": "none"
+    },
+    "cutlass/numeric_types.h": {
+      "project": "cutlass",
+      "upstream_path": "include/cutlass/numeric_types.h",
+      "upstream_sha256": "42ee0ad3fc77a45b8562ba714830c21edf9e8b21c62d1e689e2fba79dc1b66c8",
+      "installed_sha256": "42ee0ad3fc77a45b8562ba714830c21edf9e8b21c62d1e689e2fba79dc1b66c8",
+      "size_bytes": 4884,
+      "transform": "none"
+    },
+    "cutlass/pitch_linear_coord.h": {
+      "project": "cutlass",
+      "upstream_path": "include/cutlass/pitch_linear_coord.h",
+      "upstream_sha256": "2869415850b05eaacd6dbec629acc4a89f2c1882ea6157d59a1dbd449dc77873",
+      "installed_sha256": "2869415850b05eaacd6dbec629acc4a89f2c1882ea6157d59a1dbd449dc77873",
+      "size_bytes": 5492,
+      "transform": "none"
+    },
+    "cutlass/platform/platform.h": {
+      "project": "cutlass",
+      "upstream_path": "include/cutlass/platform/platform.h",
+      "upstream_sha256": "63f4c72b82a8b12128103763ac67994bb370bbb148445a7d835db2a1d0a24e30",
+      "installed_sha256": "63f4c72b82a8b12128103763ac67994bb370bbb148445a7d835db2a1d0a24e30",
+      "size_bytes": 28360,
+      "transform": "none"
+    },
+    "cutlass/predicate_vector.h": {
+      "project": "cutlass",
+      "upstream_path": "include/cutlass/predicate_vector.h",
+      "upstream_sha256": "47a5d57ce954f25aa6638e0593928bea45ed190761eacdd7cea66dd1c6465c3c",
+      "installed_sha256": "47a5d57ce954f25aa6638e0593928bea45ed190761eacdd7cea66dd1c6465c3c",
+      "size_bytes": 16269,
+      "transform": "none"
+    },
+    "cutlass/quaternion.h": {
+      "project": "cutlass",
+      "upstream_path": "include/cutlass/quaternion.h",
+      "upstream_sha256": "804b4edf3661909cc33a364cb689b1d795da5f776d70f0aeeba0042548966f29",
+      "installed_sha256": "804b4edf3661909cc33a364cb689b1d795da5f776d70f0aeeba0042548966f29",
+      "size_bytes": 20891,
+      "transform": "none"
+    },
+    "cutlass/real.h": {
+      "project": "cutlass",
+      "upstream_path": "include/cutlass/real.h",
+      "upstream_sha256": "e148ea47bcfe0032dc620b83463de603ea735a6a93feb01bf5ddb562327fda53",
+      "installed_sha256": "e148ea47bcfe0032dc620b83463de603ea735a6a93feb01bf5ddb562327fda53",
+      "size_bytes": 2432,
+      "transform": "none"
+    },
+    "cutlass/reduction/thread/reduce.h": {
+      "project": "cutlass",
+      "upstream_path": "include/cutlass/reduction/thread/reduce.h",
+      "upstream_sha256": "5582ef80a9af76d8dff240811662fb9faf18dc8aff01d657e270d0e460fc7609",
+      "installed_sha256": "5582ef80a9af76d8dff240811662fb9faf18dc8aff01d657e270d0e460fc7609",
+      "size_bytes": 7208,
+      "transform": "none"
+    },
+    "cutlass/semaphore.h": {
+      "project": "cutlass",
+      "upstream_path": "include/cutlass/semaphore.h",
+      "upstream_sha256": "3eea8d0ff500659f636cf5c5db6a5a10289075d27047ca08c42b220914b2fbfa",
+      "installed_sha256": "3eea8d0ff500659f636cf5c5db6a5a10289075d27047ca08c42b220914b2fbfa",
+      "size_bytes": 3984,
+      "transform": "none"
+    },
+    "cutlass/subbyte_reference.h": {
+      "project": "cutlass",
+      "upstream_path": "include/cutlass/subbyte_reference.h",
+      "upstream_sha256": "fe29895c6aefb65a490f8a372fea445ab0db93ad0852846c19905c2b857f2c99",
+      "installed_sha256": "fe29895c6aefb65a490f8a372fea445ab0db93ad0852846c19905c2b857f2c99",
+      "size_bytes": 40804,
+      "transform": "none"
+    },
+    "cutlass/tensor_coord.h": {
+      "project": "cutlass",
+      "upstream_path": "include/cutlass/tensor_coord.h",
+      "upstream_sha256": "180248098a3ea9dbed271d808a78c6ff34d135dca0829e257fa73cc8d66943fc",
+      "installed_sha256": "180248098a3ea9dbed271d808a78c6ff34d135dca0829e257fa73cc8d66943fc",
+      "size_bytes": 8964,
+      "transform": "none"
+    },
+    "cutlass/tensor_ref.h": {
+      "project": "cutlass",
+      "upstream_path": "include/cutlass/tensor_ref.h",
+      "upstream_sha256": "a1f06211976fbf7517aa165474ab733dc49ef0544f140d8543dcd407e01c281e",
+      "installed_sha256": "a1f06211976fbf7517aa165474ab733dc49ef0544f140d8543dcd407e01c281e",
+      "size_bytes": 12344,
+      "transform": "none"
+    },
+    "cutlass/tensor_view.h": {
+      "project": "cutlass",
+      "upstream_path": "include/cutlass/tensor_view.h",
+      "upstream_sha256": "8620238bf392316d64087576d0bc17538263944131feeda92d93e042e367a82c",
+      "installed_sha256": "8620238bf392316d64087576d0bc17538263944131feeda92d93e042e367a82c",
+      "size_bytes": 9509,
+      "transform": "none"
+    },
+    "cutlass/tfloat32.h": {
+      "project": "cutlass",
+      "upstream_path": "include/cutlass/tfloat32.h",
+      "upstream_sha256": "84d7d38197a12805a311da0eefb0ad423be0089d934ddd9055d893ffa2ce7b16",
+      "installed_sha256": "84d7d38197a12805a311da0eefb0ad423be0089d934ddd9055d893ffa2ce7b16",
+      "size_bytes": 12908,
+      "transform": "none"
+    },
+    "cutlass/trace.h": {
+      "project": "cutlass",
+      "upstream_path": "include/cutlass/trace.h",
+      "upstream_sha256": "28c938ad8f266dfa77a85a3ee7659bfcde9f7c1173fd8f21f6274e4a79c9960e",
+      "installed_sha256": "28c938ad8f266dfa77a85a3ee7659bfcde9f7c1173fd8f21f6274e4a79c9960e",
+      "size_bytes": 2581,
+      "transform": "none"
+    },
+    "cutlass/transform/pitch_linear_thread_map.h": {
+      "project": "cutlass",
+      "upstream_path": "include/cutlass/transform/pitch_linear_thread_map.h",
+      "upstream_sha256": "dce63f0724bbbfd4820097f145e7b3207d63aef8f10cd8fd3f03a6a567ff3f03",
+      "installed_sha256": "dce63f0724bbbfd4820097f145e7b3207d63aef8f10cd8fd3f03a6a567ff3f03",
+      "size_bytes": 33343,
+      "transform": "none"
+    },
+    "cutlass/transform/thread/transpose.h": {
+      "project": "cutlass",
+      "upstream_path": "include/cutlass/transform/thread/transpose.h",
+      "upstream_sha256": "c1a52ec4e3cea2d1f9ee372ca0dce6c8c0fc97c79d5fade8ccfac39101bbf1ac",
+      "installed_sha256": "c1a52ec4e3cea2d1f9ee372ca0dce6c8c0fc97c79d5fade8ccfac39101bbf1ac",
+      "size_bytes": 3835,
+      "transform": "none"
+    },
+    "cutlass/transform/thread/unary_op.h": {
+      "project": "cutlass",
+      "upstream_path": "include/cutlass/transform/thread/unary_op.h",
+      "upstream_sha256": "72718df7a7d1b7f4997d309a4901630881f528f7f942bd40a6b6c568684029a3",
+      "installed_sha256": "72718df7a7d1b7f4997d309a4901630881f528f7f942bd40a6b6c568684029a3",
+      "size_bytes": 4309,
+      "transform": "none"
+    },
+    "cutlass/transform/threadblock/predicated_tile_access_iterator.h": {
+      "project": "cutlass",
+      "upstream_path": "include/cutlass/transform/threadblock/predicated_tile_access_iterator.h",
+      "upstream_sha256": "7700c217a413f4e6c2e69f69e42a90a37bab39a31fc7ec3395dafd5cc79e06b0",
+      "installed_sha256": "7700c217a413f4e6c2e69f69e42a90a37bab39a31fc7ec3395dafd5cc79e06b0",
+      "size_bytes": 72536,
+      "transform": "none"
+    },
+    "cutlass/transform/threadblock/predicated_tile_access_iterator_2dthreadtile.h": {
+      "project": "cutlass",
+      "upstream_path": "include/cutlass/transform/threadblock/predicated_tile_access_iterator_2dthreadtile.h",
+      "upstream_sha256": "d705266d285d78642b8827f7c44a528ea285d98a26ed30d70abe296491a2f5e0",
+      "installed_sha256": "d705266d285d78642b8827f7c44a528ea285d98a26ed30d70abe296491a2f5e0",
+      "size_bytes": 28232,
+      "transform": "none"
+    },
+    "cutlass/transform/threadblock/predicated_tile_access_iterator_params.h": {
+      "project": "cutlass",
+      "upstream_path": "include/cutlass/transform/threadblock/predicated_tile_access_iterator_params.h",
+      "upstream_sha256": "10ee5d4924f625e2c465311a9a821ab1821d020a7ab09ae27b784894ae09a768",
+      "installed_sha256": "10ee5d4924f625e2c465311a9a821ab1821d020a7ab09ae27b784894ae09a768",
+      "size_bytes": 10395,
+      "transform": "none"
+    },
+    "cutlass/transform/threadblock/predicated_tile_iterator.h": {
+      "project": "cutlass",
+      "upstream_path": "include/cutlass/transform/threadblock/predicated_tile_iterator.h",
+      "upstream_sha256": "894c373193b06e6592aec5403fc585bc6c6bc67a492a81a035f4cb89059e9557",
+      "installed_sha256": "894c373193b06e6592aec5403fc585bc6c6bc67a492a81a035f4cb89059e9557",
+      "size_bytes": 62950,
+      "transform": "none"
+    },
+    "cutlass/transform/threadblock/predicated_tile_iterator_2dthreadtile.h": {
+      "project": "cutlass",
+      "upstream_path": "include/cutlass/transform/threadblock/predicated_tile_iterator_2dthreadtile.h",
+      "upstream_sha256": "3855b9c9742f69db948fe882689e754a9759e08031ee95aefd572368d28cc7ab",
+      "installed_sha256": "3855b9c9742f69db948fe882689e754a9759e08031ee95aefd572368d28cc7ab",
+      "size_bytes": 27178,
+      "transform": "none"
+    },
+    "cutlass/transform/threadblock/predicated_vector_access_iterator.h": {
+      "project": "cutlass",
+      "upstream_path": "include/cutlass/transform/threadblock/predicated_vector_access_iterator.h",
+      "upstream_sha256": "644bb1f6ec72e4913fe1724a58ae80cc660d9a3793c86fa214a8ca3a9d02dfcd",
+      "installed_sha256": "644bb1f6ec72e4913fe1724a58ae80cc660d9a3793c86fa214a8ca3a9d02dfcd",
+      "size_bytes": 13088,
+      "transform": "none"
+    },
+    "cutlass/transform/threadblock/regular_tile_access_iterator.h": {
+      "project": "cutlass",
+      "upstream_path": "include/cutlass/transform/threadblock/regular_tile_access_iterator.h",
+      "upstream_sha256": "dec7250b39f0345f69dc1bab0f7a18f827f39bfd495b32186f5174899588c90a",
+      "installed_sha256": "dec7250b39f0345f69dc1bab0f7a18f827f39bfd495b32186f5174899588c90a",
+      "size_bytes": 2638,
+      "transform": "none"
+    },
+    "cutlass/transform/threadblock/regular_tile_access_iterator_pitch_linear.h": {
+      "project": "cutlass",
+      "upstream_path": "include/cutlass/transform/threadblock/regular_tile_access_iterator_pitch_linear.h",
+      "upstream_sha256": "5234118ed3c94104ea70f10b51c3f1fa30e107050aa6f78331731670dde2768a",
+      "installed_sha256": "5234118ed3c94104ea70f10b51c3f1fa30e107050aa6f78331731670dde2768a",
+      "size_bytes": 13283,
+      "transform": "none"
+    },
+    "cutlass/transform/threadblock/regular_tile_access_iterator_tensor_op.h": {
+      "project": "cutlass",
+      "upstream_path": "include/cutlass/transform/threadblock/regular_tile_access_iterator_tensor_op.h",
+      "upstream_sha256": "2c7630a9672b3ae6f847360b13728ca7c0c3233e060765265d7eec05cedf5833",
+      "installed_sha256": "2c7630a9672b3ae6f847360b13728ca7c0c3233e060765265d7eec05cedf5833",
+      "size_bytes": 27938,
+      "transform": "none"
+    },
+    "cutlass/transform/threadblock/regular_tile_access_iterator_tensor_op_sm80.h": {
+      "project": "cutlass",
+      "upstream_path": "include/cutlass/transform/threadblock/regular_tile_access_iterator_tensor_op_sm80.h",
+      "upstream_sha256": "b4c95675d46a0efe73e7f4f871da4b7f8261b163ec453195ff0c464061597106",
+      "installed_sha256": "b4c95675d46a0efe73e7f4f871da4b7f8261b163ec453195ff0c464061597106",
+      "size_bytes": 47789,
+      "transform": "none"
+    },
+    "cutlass/transform/threadblock/regular_tile_iterator.h": {
+      "project": "cutlass",
+      "upstream_path": "include/cutlass/transform/threadblock/regular_tile_iterator.h",
+      "upstream_sha256": "93aa302e3e79b08c8d1ce66bb66f7ad993a0a19489b0e2790e5b788aaf60b508",
+      "installed_sha256": "93aa302e3e79b08c8d1ce66bb66f7ad993a0a19489b0e2790e5b788aaf60b508",
+      "size_bytes": 2616,
+      "transform": "none"
+    },
+    "cutlass/transform/threadblock/regular_tile_iterator_pitch_linear.h": {
+      "project": "cutlass",
+      "upstream_path": "include/cutlass/transform/threadblock/regular_tile_iterator_pitch_linear.h",
+      "upstream_sha256": "2fed43eb9695187c2e5da89d68c6949a5a7544dd40088a9fb976e6c1c893145d",
+      "installed_sha256": "2fed43eb9695187c2e5da89d68c6949a5a7544dd40088a9fb976e6c1c893145d",
+      "size_bytes": 16538,
+      "transform": "none"
+    },
+    "cutlass/transform/threadblock/regular_tile_iterator_pitch_linear_2dthreadtile.h": {
+      "project": "cutlass",
+      "upstream_path": "include/cutlass/transform/threadblock/regular_tile_iterator_pitch_linear_2dthreadtile.h",
+      "upstream_sha256": "54772e9331b0aa4fa83ae5d4cf2d78c828ce9c6d9e40627938c62e25fe86c149",
+      "installed_sha256": "54772e9331b0aa4fa83ae5d4cf2d78c828ce9c6d9e40627938c62e25fe86c149",
+      "size_bytes": 15516,
+      "transform": "none"
+    },
+    "cutlass/transform/threadblock/regular_tile_iterator_tensor_op.h": {
+      "project": "cutlass",
+      "upstream_path": "include/cutlass/transform/threadblock/regular_tile_iterator_tensor_op.h",
+      "upstream_sha256": "c4a00de83b83cbc28c8ed2a0d8a53c3134394a65900bb2812bea1948976fb95c",
+      "installed_sha256": "c4a00de83b83cbc28c8ed2a0d8a53c3134394a65900bb2812bea1948976fb95c",
+      "size_bytes": 35956,
+      "transform": "none"
+    },
+    "cutlass/transform/threadblock/regular_tile_iterator_tensor_op_sm70.h": {
+      "project": "cutlass",
+      "upstream_path": "include/cutlass/transform/threadblock/regular_tile_iterator_tensor_op_sm70.h",
+      "upstream_sha256": "382c5747dec50950c679f981c208c4b0ecb7456039bdbbad6f86686f3f9b8890",
+      "installed_sha256": "382c5747dec50950c679f981c208c4b0ecb7456039bdbbad6f86686f3f9b8890",
+      "size_bytes": 43663,
+      "transform": "none"
+    },
+    "cutlass/transform/threadblock/vector_iterator.h": {
+      "project": "cutlass",
+      "upstream_path": "include/cutlass/transform/threadblock/vector_iterator.h",
+      "upstream_sha256": "e6efc290d14eae70c924d2440b4cc8ff9ec73a3b150943234b026fe781b696d6",
+      "installed_sha256": "e6efc290d14eae70c924d2440b4cc8ff9ec73a3b150943234b026fe781b696d6",
+      "size_bytes": 5226,
+      "transform": "none"
+    },
+    "cutlass/uint128.h": {
+      "project": "cutlass",
+      "upstream_path": "include/cutlass/uint128.h",
+      "upstream_sha256": "7f39859eff3ce83fa9d7e7f9caea909a1f5b930885adef6a0cafc9864257bb82",
+      "installed_sha256": "7f39859eff3ce83fa9d7e7f9caea909a1f5b930885adef6a0cafc9864257bb82",
+      "size_bytes": 8869,
+      "transform": "none"
+    },
+    "cutlass/uint256.h": {
+      "project": "cutlass",
+      "upstream_path": "include/cutlass/uint256.h",
+      "upstream_sha256": "36f8ec73f4f20536560abfe218f6cbd2dc65a5e4fab11455523dfee2cdb7a4d2",
+      "installed_sha256": "36f8ec73f4f20536560abfe218f6cbd2dc65a5e4fab11455523dfee2cdb7a4d2",
+      "size_bytes": 3173,
+      "transform": "none"
+    },
+    "cutlass/wmma_array.h": {
+      "project": "cutlass",
+      "upstream_path": "include/cutlass/wmma_array.h",
+      "upstream_sha256": "06e3a77c0b599a61784a9ad315fc97ba4dbf7ec2f4df00c0908fc926f15f2d6e",
+      "installed_sha256": "06e3a77c0b599a61784a9ad315fc97ba4dbf7ec2f4df00c0908fc926f15f2d6e",
+      "size_bytes": 4540,
+      "transform": "none"
+    },
+    "torch/headeronly/macros/Export.h": {
+      "project": "pytorch",
+      "upstream_path": "torch/headeronly/macros/Export.h",
+      "upstream_sha256": "6c2dbf6f93ebce560141d9260617b6307da710e003b1c1ea74bba205505070ef",
+      "installed_sha256": "6c2dbf6f93ebce560141d9260617b6307da710e003b1c1ea74bba205505070ef",
+      "transform": "none",
+      "size_bytes": 5599
+    },
+    "torch/headeronly/macros/Macros.h": {
+      "project": "pytorch",
+      "upstream_path": "torch/headeronly/macros/Macros.h",
+      "upstream_sha256": "173be638ae15cd9b6d4d69fce525b9f2c8434fbb6b1060f952db3d9db777a491",
+      "installed_sha256": "173be638ae15cd9b6d4d69fce525b9f2c8434fbb6b1060f952db3d9db777a491",
+      "transform": "none",
+      "size_bytes": 25363
+    },
+    "torch/headeronly/macros/cmake_macros.h": {
+      "project": "pytorch",
+      "upstream_path": "torch/headeronly/macros/cmake_macros.h.in",
+      "upstream_sha256": "8a897c2110407f4ba4b22cb9fec4473e649a8f9e2ca84006b4470d1b5bb75464",
+      "installed_sha256": "6fe4adb1aeb6181ff6903ff6ca6f585baca3093bd7a17e66d65889ff8637a6df",
+      "transform": "configure_cmake_macros",
+      "size_bytes": 450
+    },
+    "torch/headeronly/util/Exception.h": {
+      "project": "pytorch",
+      "upstream_path": "torch/headeronly/util/Exception.h",
+      "upstream_sha256": "20956e0b77401847e1d0ce696a9ee1146c918b11203908f07d1f37085b1d4949",
+      "installed_sha256": "20956e0b77401847e1d0ce696a9ee1146c918b11203908f07d1f37085b1d4949",
+      "transform": "none",
+      "size_bytes": 3422
+    }
+  },
+  "licenses": {
+    "LICENSE-PYTORCH": {
+      "project": "pytorch",
+      "upstream_path": "LICENSE",
+      "sha256": "bd018feef8825e88181c84eb7e3aa4eafb8f08a20d9fd6ef948569610c4a3e43"
+    },
+    "LICENSE-CUTLASS": {
+      "project": "cutlass",
+      "upstream_path": "LICENSE.txt",
+      "sha256": "7bc733829f16663593865344541c6dcc433beb6b6b555c8f86a43e9b399993cf"
+    }
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "chunk_size": 50,
+  "created_at": "2026-09-15T18:53:10+08:00",
+  "kernels": [
+    {
+      "generated_header": "dm05_robotwin_action_snapflow_update_linked.h",
+      "generated_source": "dm05_robotwin_action_snapflow_update_linked.c",
+      "grid": [
+        1,
+        1,
+        1
+      ],
+      "kernel": "_snapflow_update_kernel",
+      "output_name": "dm05_robotwin_action_snapflow_update",
+      "signature": "*bf16:16,*bf16:16,*bf16:16,*bf16:16,*bf16:16,50,32,20.0,2048",
+      "source": "native",
+      "stages": 3,
+      "warps": 4
+    }
+  ],
+  "profile": "dm05-robotwin2-snapflow1",
+  "schema_version": 1,
+  "source_sha256": "e3dd10c954b4817d4a0fa8ddb20bfb8cbf54309c4ef69c27f262edf4ded7a2fd"
+}

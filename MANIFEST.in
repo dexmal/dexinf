@@ -1,0 +1,2 @@
+# The Python sdist builds the wheel. Repository tests require a full native source checkout.
+prune tests

@@ -1,0 +1,45 @@
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" width="1200" height="240" viewBox="0 0 1200 240" role="img" aria-labelledby="title">
+  <title id="title">Dexinf · Native VLA inference</title>
+  <defs>
+    <linearGradient id="bg" x2="1" y2=".3">
+      <stop stop-color="#0b152b"/><stop offset="1" stop-color="#123952"/>
+    </linearGradient>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="1" fill="#79d9ee" opacity=".25"/>
+    </pattern>
+    <linearGradient id="shell" x2=".2" y2="1">
+      <stop stop-color="#fff"/><stop offset="1" stop-color="#92d1e5"/>
+    </linearGradient>
+    <g id="joint">
+      <circle r="27" fill="#102943" stroke="#c9f3fd" stroke-width="5"/>
+      <circle r="15" fill="none" stroke="#49dec8" stroke-width="3"/>
+      <circle r="6" fill="#49dec8"/>
+    </g>
+  </defs>
+  <rect width="1200" height="240" rx="20" fill="url(#bg)"/>
+  <path d="M477 0h700q23 0 23 23v194q0 23-23 23H477Z" fill="url(#grid)"/>
+  <g fill="none" stroke-linecap="round">
+    <path d="M507 158h73c66 0 60-110 135-110 48 0 70 38 70 87" stroke="#52e2cf" stroke-width="2.5" stroke-dasharray="4 10"/>
+    <path d="M557 179h41c67 0 58-93 111-93 35 0 49 21 49 46" stroke="#50849f" stroke-width="2"/>
+    <path d="M714 210h429" stroke="#50849f" stroke-width="2"/>
+  </g>
+  <g font-family="DejaVu Sans,Arial,sans-serif">
+    <text x="66" y="132" fill="#f5fcff" font-size="106" font-weight="bold" letter-spacing="-5">Dex<tspan fill="#57e1ce">inf</tspan></text>
+    <text x="73" y="179" fill="#b9d6e7" font-size="25" letter-spacing="2">Native VLA inference</text>
+  </g>
+  <g fill="url(#shell)" stroke="#102943" stroke-width="5" stroke-linejoin="round">
+    <path d="M959 46l113 110-37 28-106-114Z"/>
+    <path d="M941 76l-151 42-11-32 148-57Z"/>
+    <path d="M1011 207l10-44h66l13 44Z"/>
+    <path d="M985 211v-14h132v14Z"/>
+  </g>
+  <path d="M1060 170L938 53 785 101" fill="none" stroke="#277994" stroke-width="6"/>
+  <use xlink:href="#joint" x="938" y="53"/>
+  <use xlink:href="#joint" x="1054" y="164"/>
+  <g transform="translate(785 101) scale(.72)"><use xlink:href="#joint"/></g>
+  <path d="M785 118v17m-35 39v-22l15-16h40l15 16v22" fill="none" stroke="#cdf2fe" stroke-width="10" stroke-linejoin="round"/>
+  <path d="M750 165v13m70-13v13" stroke="#57e1ce" stroke-width="10"/>
+  <path d="M760 164l25-12 25 12-25 12Z" fill="#ffe2a6"/>
+  <path d="M760 164l25 12v30l-25-12Z" fill="#ffb35e"/>
+  <path d="M810 164l-25 12v30l25-12Z" fill="#ef7845"/>
+</svg>

@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "model_id": "pi05-libero",
+  "family": "pi05",
+  "hf_repo": null,
+  "revision": "gcs-generation-manifest",
+  "source": "gs://openpi-assets/checkpoints/pi05_libero/",
+  "source_inventory_sha256": "9cecc2b266c01a13c3bceb1e0166391a5a5646db8bcaa1dc27fb871da1dee4c3",
+  "upstream_config": "pi05_libero",
+  "upstream_commit": "650c5b0283a49c42784fb5055a0507da2c6d347d",
+  "cameras": ["agentview_image", "robot0_eye_in_hand_image"],
+  "image_slots": ["base_0_rgb", "left_wrist_0_rgb", "right_wrist_0_rgb"],
+  "masked_image_slots": ["right_wrist_0_rgb"],
+  "image_resolution": [224, 224],
+  "state_dim": 8,
+  "internal_action_dim": 32,
+  "action_dim": 7,
+  "chunk_size": 10,
+  "discrete_state_input": false,
+  "sampling": {"method": "flow_euler", "steps": 10}
+}

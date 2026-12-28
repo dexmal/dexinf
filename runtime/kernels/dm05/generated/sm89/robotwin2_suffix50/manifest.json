@@ -1,0 +1,241 @@
+{
+  "buckets": [
+    896,
+    1024
+  ],
+  "chunk_size": 50,
+  "created_at": "2026-09-15T18:36:35+08:00",
+  "kernels": [
+    {
+      "generated_header": "dm05_robotwin_action_input_bias_linked.h",
+      "generated_source": "dm05_robotwin_action_input_bias_linked.c",
+      "grid": [
+        50,
+        1,
+        1
+      ],
+      "kernel": "_bias_add_kernel",
+      "output_name": "dm05_robotwin_action_input_bias",
+      "signature": "*bf16:16,*bf16:16,*bf16:16,50,1024,1024",
+      "source": "native",
+      "stages": 3,
+      "warps": 8
+    },
+    {
+      "generated_header": "dm05_robotwin_suffix_final_adarmsnorm_linked.h",
+      "generated_source": "dm05_robotwin_suffix_final_adarmsnorm_linked.c",
+      "grid": [
+        50,
+        1,
+        1
+      ],
+      "kernel": "_final_adarmsnorm_kernel",
+      "output_name": "dm05_robotwin_suffix_final_adarmsnorm",
+      "signature": "*bf16:16,*bf16:16,*bf16:16,50,1024,1e-06,1024",
+      "source": "native",
+      "stages": 3,
+      "warps": 8
+    },
+    {
+      "generated_header": "dm05_robotwin_action_euler_bias_mask_linked.h",
+      "generated_source": "dm05_robotwin_action_euler_bias_mask_linked.c",
+      "grid": [
+        1,
+        1,
+        1
+      ],
+      "kernel": "_euler_bias_mask_kernel",
+      "output_name": "dm05_robotwin_action_euler_bias_mask",
+      "signature": "*bf16:16,*bf16:16,*bf16:16,*bf16:16,50,32,2048",
+      "source": "native",
+      "stages": 3,
+      "warps": 4
+    },
+    {
+      "generated_header": "dm05_robotwin_suffix_input_adarmsnorm_linked.h",
+      "generated_source": "dm05_robotwin_suffix_input_adarmsnorm_linked.c",
+      "grid": [
+        50,
+        1,
+        1
+      ],
+      "kernel": "_input_adarmsnorm_kernel",
+      "output_name": "dm05_robotwin_suffix_input_adarmsnorm",
+      "signature": "*bf16:16,*bf16:16,*bf16:16,3072,1,50,50,1024,1e-06,1024",
+      "source": "oracle",
+      "stages": 3,
+      "warps": 8
+    },
+    {
+      "generated_header": "dm05_robotwin_suffix_qkv_qknorm_rope_linked.h",
+      "generated_source": "dm05_robotwin_suffix_qkv_qknorm_rope_linked.c",
+      "grid": [
+        800,
+        1,
+        1
+      ],
+      "kernel": "_qkv_qknorm_rope_split_kernel",
+      "output_name": "dm05_robotwin_suffix_qkv_qknorm_rope",
+      "signature": "*bf16:16,*bf16:16,*bf16:16,*bf16:16,*bf16:16,*bf16:16,*bf16:16,*bf16:16,50,1,50,256,8,4,4096,1e-06,256",
+      "source": "oracle",
+      "stages": 3,
+      "warps": 8
+    },
+    {
+      "generated_header": "dm05_robotwin_suffix_attn_postnorm_residual_prenorm_linked.h",
+      "generated_source": "dm05_robotwin_suffix_attn_postnorm_residual_prenorm_linked.c",
+      "grid": [
+        50,
+        1,
+        1
+      ],
+      "kernel": "_attn_postnorm_residual_prenorm_kernel",
+      "output_name": "dm05_robotwin_suffix_attn_postnorm_residual_prenorm",
+      "signature": "*bf16:16,*bf16:16,*bf16:16,*bf16:16,*bf16:16,*bf16:16,*bf16:16,3072,1,3072,1,50,50,1024,1e-06,1e-06,1024",
+      "source": "oracle",
+      "stages": 3,
+      "warps": 8
+    },
+    {
+      "generated_header": "dm05_robotwin_suffix_geglu_gate_up_linked.h",
+      "generated_source": "dm05_robotwin_suffix_geglu_gate_up_linked.c",
+      "grid": [
+        256,
+        1,
+        1
+      ],
+      "kernel": "_geglu_gate_up_kernel",
+      "output_name": "dm05_robotwin_suffix_geglu_gate_up",
+      "signature": "*bf16:16,*bf16:16,*bf16:16,*bf16:16,50,1024,4096,16,64,32",
+      "source": "oracle",
+      "stages": 4,
+      "warps": 4
+    },
+    {
+      "generated_header": "dm05_robotwin_suffix_mlp_down_linked.h",
+      "generated_source": "dm05_robotwin_suffix_mlp_down_linked.c",
+      "grid": [
+        64,
+        1,
+        1
+      ],
+      "kernel": "_mlp_down_kernel",
+      "output_name": "dm05_robotwin_suffix_mlp_down",
+      "signature": "*bf16:16,*bf16:16,*bf16:16,50,4096,1024,16,64,64",
+      "source": "oracle",
+      "stages": 4,
+      "warps": 4
+    },
+    {
+      "generated_header": "dm05_robotwin_suffix_post_ffn_norm_residual_linked.h",
+      "generated_source": "dm05_robotwin_suffix_post_ffn_norm_residual_linked.c",
+      "grid": [
+        50,
+        1,
+        1
+      ],
+      "kernel": "_post_ffn_norm_residual_kernel",
+      "output_name": "dm05_robotwin_suffix_post_ffn_norm_residual",
+      "signature": "*bf16:16,*bf16:16,*bf16:16,*bf16:16,*bf16:16,3072,1,50,50,1024,1e-06,1024",
+      "source": "oracle",
+      "stages": 3,
+      "warps": 8
+    },
+    {
+      "generated_header": "dm05_robotwin_suffix_qk_logits_b896_linked.h",
+      "generated_source": "dm05_robotwin_suffix_qk_logits_b896_linked.c",
+      "grid": [
+        960,
+        1,
+        1
+      ],
+      "kernel": "_suffix_qk_logits_kernel",
+      "output_name": "dm05_robotwin_suffix_qk_logits_b896",
+      "signature": "*bf16:16,*bf16:16,*bf16:16,*i8:16,*fp32:16,1,896,50,946,946,8,4,256,0.0625,16,32,64",
+      "source": "oracle",
+      "stages": 4,
+      "warps": 4
+    },
+    {
+      "generated_header": "dm05_robotwin_suffix_softmax_b896_linked.h",
+      "generated_source": "dm05_robotwin_suffix_softmax_b896_linked.c",
+      "grid": [
+        104,
+        1,
+        1
+      ],
+      "kernel": "_suffix_softmax_kernel",
+      "output_name": "dm05_robotwin_suffix_softmax_b896",
+      "signature": "*fp32:16,*bf16:16,1,50,946,946,8,4,1024",
+      "source": "oracle",
+      "stages": 3,
+      "warps": 8
+    },
+    {
+      "generated_header": "dm05_robotwin_suffix_attn_value_b896_linked.h",
+      "generated_source": "dm05_robotwin_suffix_attn_value_b896_linked.c",
+      "grid": [
+        128,
+        1,
+        1
+      ],
+      "kernel": "_suffix_attn_value_kernel",
+      "output_name": "dm05_robotwin_suffix_attn_value_b896",
+      "signature": "*bf16:16,*bf16:16,*bf16:16,*bf16:16,1,896,50,946,946,8,4,256,16,64,32",
+      "source": "oracle",
+      "stages": 4,
+      "warps": 4
+    },
+    {
+      "generated_header": "dm05_robotwin_suffix_qk_logits_b1024_linked.h",
+      "generated_source": "dm05_robotwin_suffix_qk_logits_b1024_linked.c",
+      "grid": [
+        1088,
+        1,
+        1
+      ],
+      "kernel": "_suffix_qk_logits_kernel",
+      "output_name": "dm05_robotwin_suffix_qk_logits_b1024",
+      "signature": "*bf16:16,*bf16:16,*bf16:16,*i8:16,*fp32:16,1,1024,50,1074,1074,8,4,256,0.0625,16,32,64",
+      "source": "oracle",
+      "stages": 4,
+      "warps": 4
+    },
+    {
+      "generated_header": "dm05_robotwin_suffix_softmax_b1024_linked.h",
+      "generated_source": "dm05_robotwin_suffix_softmax_b1024_linked.c",
+      "grid": [
+        104,
+        1,
+        1
+      ],
+      "kernel": "_suffix_softmax_kernel",
+      "output_name": "dm05_robotwin_suffix_softmax_b1024",
+      "signature": "*fp32:16,*bf16:16,1,50,1074,1074,8,4,2048",
+      "source": "oracle",
+      "stages": 3,
+      "warps": 8
+    },
+    {
+      "generated_header": "dm05_robotwin_suffix_attn_value_b1024_linked.h",
+      "generated_source": "dm05_robotwin_suffix_attn_value_b1024_linked.c",
+      "grid": [
+        128,
+        1,
+        1
+      ],
+      "kernel": "_suffix_attn_value_kernel",
+      "output_name": "dm05_robotwin_suffix_attn_value_b1024",
+      "signature": "*bf16:16,*bf16:16,*bf16:16,*bf16:16,1,1024,50,1074,1074,8,4,256,16,64,32",
+      "source": "oracle",
+      "stages": 4,
+      "warps": 4
+    }
+  ],
+  "profile": "dm05-robotwin2",
+  "schema_version": 1,
+  "source_sha256": {
+    "native": "e3dd10c954b4817d4a0fa8ddb20bfb8cbf54309c4ef69c27f262edf4ded7a2fd",
+    "oracle": "ec99f4244108b700c96fb793efb0f828db3c7065246806f9aa2b70e0ba547919"
+  }
+}

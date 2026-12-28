@@ -1,0 +1,1260 @@
+{
+  "version": 1,
+  "target": "detected by Triton from the build GPU",
+  "shared": [
+    {
+      "kernel": "_bias_add_kernel",
+      "output_name": "dm05_action_input_bias",
+      "signature": "*bf16:16,*bf16:16,*bf16:16,10,1024,1024",
+      "grid": [
+        10,
+        1,
+        1
+      ],
+      "warps": 8,
+      "stages": 3,
+      "source": "native",
+      "generated_header": "dm05_action_input_bias_linked.h",
+      "generated_source": "dm05_action_input_bias_linked.c"
+    },
+    {
+      "kernel": "_bias_silu_kernel",
+      "output_name": "dm05_time_bias_silu",
+      "signature": "*bf16:16,*bf16:16,*bf16:16,10,1024,1024",
+      "grid": [
+        10,
+        1,
+        1
+      ],
+      "warps": 8,
+      "stages": 3,
+      "source": "native",
+      "generated_header": "dm05_time_bias_silu_linked.h",
+      "generated_source": "dm05_time_bias_silu_linked.c"
+    },
+    {
+      "kernel": "_elementwise_add_kernel",
+      "output_name": "dm05_time_add",
+      "signature": "*bf16:16,*bf16:16,*bf16:16,10240,1024",
+      "grid": [
+        10,
+        1,
+        1
+      ],
+      "warps": 8,
+      "stages": 3,
+      "source": "native",
+      "generated_header": "dm05_time_add_linked.h",
+      "generated_source": "dm05_time_add_linked.c"
+    },
+    {
+      "kernel": "_bias_add_kernel",
+      "output_name": "dm05_modulation_bias",
+      "signature": "*bf16:16,*bf16:16,*bf16:16,10,3072,4096",
+      "grid": [
+        10,
+        1,
+        1
+      ],
+      "warps": 8,
+      "stages": 3,
+      "source": "native",
+      "generated_header": "dm05_modulation_bias_linked.h",
+      "generated_source": "dm05_modulation_bias_linked.c"
+    },
+    {
+      "kernel": "_final_adarmsnorm_kernel",
+      "output_name": "dm05_suffix_final_adarmsnorm",
+      "signature": "*bf16:16,*bf16:16,*bf16:16,10,1024,1e-06,1024",
+      "grid": [
+        10,
+        1,
+        1
+      ],
+      "warps": 8,
+      "stages": 3,
+      "source": "native",
+      "generated_header": "dm05_suffix_final_adarmsnorm_linked.h",
+      "generated_source": "dm05_suffix_final_adarmsnorm_linked.c"
+    },
+    {
+      "kernel": "_euler_bias_mask_kernel",
+      "output_name": "dm05_action_euler_bias_mask",
+      "signature": "*bf16:16,*bf16:16,*bf16:16,*bf16:16,10,32,512",
+      "grid": [
+        1,
+        1,
+        1
+      ],
+      "warps": 4,
+      "stages": 3,
+      "source": "native",
+      "generated_header": "dm05_action_euler_bias_mask_linked.h",
+      "generated_source": "dm05_action_euler_bias_mask_linked.c"
+    },
+    {
+      "kernel": "_snapflow_update_kernel",
+      "output_name": "dm05_action_snapflow_update",
+      "signature": "*bf16:16,*bf16:16,*bf16:16,*bf16:16,*bf16:16,10,32,20.0,512",
+      "grid": [
+        1,
+        1,
+        1
+      ],
+      "warps": 4,
+      "stages": 3,
+      "source": "native",
+      "generated_header": "dm05_action_snapflow_update_linked.h",
+      "generated_source": "dm05_action_snapflow_update_linked.c"
+    },
+    {
+      "kernel": "_input_adarmsnorm_kernel",
+      "output_name": "dm05_suffix_input_adarmsnorm",
+      "signature": "*bf16:16,*bf16:16,*bf16:16,3072,1,10,10,1024,1e-06,1024",
+      "grid": [
+        10,
+        1,
+        1
+      ],
+      "warps": 8,
+      "stages": 3,
+      "source": "oracle",
+      "generated_header": "dm05_suffix_input_adarmsnorm_linked.h",
+      "generated_source": "dm05_suffix_input_adarmsnorm_linked.c"
+    },
+    {
+      "kernel": "_qkv_qknorm_rope_split_kernel",
+      "output_name": "dm05_suffix_qkv_qknorm_rope",
+      "signature": "*bf16:16,*bf16:16,*bf16:16,*bf16:16,*bf16:16,*bf16:16,*bf16:16,*bf16:16,10,1,10,256,8,4,4096,1e-06,256",
+      "grid": [
+        160,
+        1,
+        1
+      ],
+      "warps": 8,
+      "stages": 3,
+      "source": "oracle",
+      "generated_header": "dm05_suffix_qkv_qknorm_rope_linked.h",
+      "generated_source": "dm05_suffix_qkv_qknorm_rope_linked.c"
+    },
+    {
+      "kernel": "_attn_postnorm_residual_prenorm_kernel",
+      "output_name": "dm05_suffix_attn_postnorm_residual_prenorm",
+      "signature": "*bf16:16,*bf16:16,*bf16:16,*bf16:16,*bf16:16,*bf16:16,*bf16:16,3072,1,3072,1,10,10,1024,1e-06,1e-06,1024",
+      "grid": [
+        10,
+        1,
+        1
+      ],
+      "warps": 8,
+      "stages": 3,
+      "source": "oracle",
+      "generated_header": "dm05_suffix_attn_postnorm_residual_prenorm_linked.h",
+      "generated_source": "dm05_suffix_attn_postnorm_residual_prenorm_linked.c"
+    },
+    {
+      "kernel": "_geglu_gate_up_kernel",
+      "output_name": "dm05_suffix_geglu_gate_up",
+      "signature": "*bf16:16,*bf16:16,*bf16:16,*bf16:16,10,1024,4096,8,64,32",
+      "grid": [
+        128,
+        1,
+        1
+      ],
+      "warps": 4,
+      "stages": 4,
+      "source": "oracle",
+      "generated_header": "dm05_suffix_geglu_gate_up_linked.h",
+      "generated_source": "dm05_suffix_geglu_gate_up_linked.c"
+    },
+    {
+      "kernel": "_mlp_down_kernel",
+      "output_name": "dm05_suffix_mlp_down",
+      "signature": "*bf16:16,*bf16:16,*bf16:16,10,4096,1024,16,32,256",
+      "grid": [
+        32,
+        1,
+        1
+      ],
+      "warps": 4,
+      "stages": 4,
+      "source": "oracle",
+      "generated_header": "dm05_suffix_mlp_down_linked.h",
+      "generated_source": "dm05_suffix_mlp_down_linked.c"
+    },
+    {
+      "kernel": "_post_ffn_norm_residual_kernel",
+      "output_name": "dm05_suffix_post_ffn_norm_residual",
+      "signature": "*bf16:16,*bf16:16,*bf16:16,*bf16:16,*bf16:16,3072,1,10,10,1024,1e-06,1024",
+      "grid": [
+        10,
+        1,
+        1
+      ],
+      "warps": 8,
+      "stages": 3,
+      "source": "oracle",
+      "generated_header": "dm05_suffix_post_ffn_norm_residual_linked.h",
+      "generated_source": "dm05_suffix_post_ffn_norm_residual_linked.c"
+    }
+  ],
+  "buckets": {
+    "576": [
+      {
+        "kernel": "_embedding_lookup_kernel",
+        "output_name": "dm05_prefix_embedding_b576",
+        "signature": "*i64:16,*bf16:16,*bf16:16,576,262208,2560,1024",
+        "grid": [
+          576,
+          1,
+          1
+        ],
+        "warps": 8,
+        "stages": 3,
+        "source": "native",
+        "generated_header": "dm05_prefix_embedding_b576_linked.h",
+        "generated_source": "dm05_prefix_embedding_b576_linked.c"
+      },
+      {
+        "kernel": "_prefix_image_merge_kernel",
+        "output_name": "dm05_prefix_image_merge_b576",
+        "signature": "*i64:16,*bf16:16,*bf16:16,262144,576,2560,1024,1024",
+        "grid": [
+          576,
+          1,
+          1
+        ],
+        "warps": 8,
+        "stages": 3,
+        "source": "oracle",
+        "generated_header": "dm05_prefix_image_merge_b576_linked.h",
+        "generated_source": "dm05_prefix_image_merge_b576_linked.c"
+      },
+      {
+        "kernel": "dm05_prefix_input_rmsnorm_sm89",
+        "output_name": "dm05_prefix_input_rmsnorm_b576",
+        "signature": "CUdeviceptr,CUdeviceptr,CUdeviceptr",
+        "rows": 576,
+        "hidden_size": 2560,
+        "epsilon": 1e-06,
+        "grid": [
+          36,
+          1,
+          1
+        ],
+        "block": [
+          32,
+          16,
+          1
+        ],
+        "warps": 16,
+        "source": "cuda_nvcc",
+        "source_file": "native/cuda/dm05_prefix_input_rmsnorm.cu",
+        "source_sha256": "9e0aee47093a94d61e19adb4815dddd1b0ec41d8f5bbe16aa7485601e19d4f4c",
+        "compile_command": [
+          "nvcc",
+          "--std=c++17",
+          "-O3",
+          "--cubin",
+          "--generate-code=arch=compute_89,code=sm_89",
+          "-DDM05_PREFIX_RMSNORM_ROWS=576",
+          "dm05_prefix_input_rmsnorm.cu",
+          "-o",
+          "dm05_prefix_input_rmsnorm_b576_sm89.cubin"
+        ],
+        "generated_cubin": "dm05_prefix_input_rmsnorm_b576_sm89.cubin",
+        "generated_cubin_sha256": "77ea1f78c8d0f07b2ac5cd0bab1701f2063cb0bf7188b4462543e5a231678585",
+        "generated_header": "dm05_prefix_input_rmsnorm_b576_linked.h",
+        "generated_header_sha256": "29adb65760f0942c15611d59a38705fa63a13cbd8e52ac80c1877017cdd3dd43",
+        "generated_source": "dm05_prefix_input_rmsnorm_b576_linked.c",
+        "generated_source_sha256": "15a13e99f0b150b991e047d68a02432b1cad7a02f2dc0dc0e776f20ae24784b9"
+      },
+      {
+        "kernel": "_qkv_qknorm_rope_split_kernel",
+        "output_name": "dm05_prefix_qkv_qknorm_rope_b576",
+        "signature": "*bf16:16,*bf16:16,*bf16:16,*bf16:16,*bf16:16,*bf16:16,*bf16:16,*bf16:16,576,1,576,256,8,4,4096,1e-06,256",
+        "grid": [
+          1024,
+          1,
+          1
+        ],
+        "warps": 8,
+        "stages": 3,
+        "source": "oracle",
+        "generated_header": "dm05_prefix_qkv_qknorm_rope_b576_linked.h",
+        "generated_source": "dm05_prefix_qkv_qknorm_rope_b576_linked.c"
+      },
+      {
+        "kernel": "_convert_kernel",
+        "output_name": "dm05_prefix_bf16_to_fp16_b576",
+        "signature": "*bf16:16,*fp16:16,1474560,1024",
+        "grid": [
+          1440,
+          1,
+          1
+        ],
+        "warps": 8,
+        "stages": 3,
+        "source": "native",
+        "generated_header": "dm05_prefix_bf16_to_fp16_b576_linked.h",
+        "generated_source": "dm05_prefix_bf16_to_fp16_b576_linked.c"
+      },
+      {
+        "kernel": "_convert_kernel",
+        "output_name": "dm05_prefix_fp16_to_bf16_b576",
+        "signature": "*fp16:16,*bf16:16,1474560,1024",
+        "grid": [
+          1440,
+          1,
+          1
+        ],
+        "warps": 8,
+        "stages": 3,
+        "source": "native",
+        "generated_header": "dm05_prefix_fp16_to_bf16_b576_linked.h",
+        "generated_source": "dm05_prefix_fp16_to_bf16_b576_linked.c"
+      },
+      {
+        "kernel": "_prefix_gqa_attention_kernel",
+        "output_name": "dm05_prefix_attention_b576",
+        "signature": "*bf16:16,*bf16:16,*bf16:16,*i8:16,*i8:16,*i32:16,*i32:16,*bf16:16,576,256,8,4,16,32,128,128",
+        "grid": [
+          36,
+          8,
+          1
+        ],
+        "warps": 4,
+        "stages": 1,
+        "source": "native",
+        "generated_header": "dm05_prefix_attention_b576_linked.h",
+        "generated_source": "dm05_prefix_attention_b576_linked.c"
+      },
+      {
+        "kernel": "_prefix_attn_postnorm_residual_prenorm_kernel",
+        "output_name": "dm05_prefix_attn_postnorm_residual_prenorm_b576",
+        "signature": "*bf16:16,*bf16:16,*bf16:16,*bf16:16,*bf16:16,*bf16:16,576,2560,1e-06,1e-06,1024",
+        "grid": [
+          576,
+          1,
+          1
+        ],
+        "warps": 8,
+        "stages": 3,
+        "source": "oracle",
+        "generated_header": "dm05_prefix_attn_postnorm_residual_prenorm_b576_linked.h",
+        "generated_source": "dm05_prefix_attn_postnorm_residual_prenorm_b576_linked.c"
+      },
+      {
+        "kernel": "_prefix_post_ffn_norm_residual_kernel",
+        "output_name": "dm05_prefix_post_ffn_norm_residual_b576",
+        "signature": "*bf16:16,*bf16:16,*bf16:16,*bf16:16,576,2560,1e-06,1024",
+        "grid": [
+          576,
+          1,
+          1
+        ],
+        "warps": 8,
+        "stages": 3,
+        "source": "oracle",
+        "generated_header": "dm05_prefix_post_ffn_norm_residual_b576_linked.h",
+        "generated_source": "dm05_prefix_post_ffn_norm_residual_b576_linked.c"
+      },
+      {
+        "kernel": "_suffix_qk_logits_kernel",
+        "output_name": "dm05_suffix_qk_logits_b576",
+        "signature": "*bf16:16,*bf16:16,*bf16:16,*i8:16,*fp32:16,1,576,10,586,586,8,4,256,0.0625,16,32,64",
+        "grid": [
+          152,
+          1,
+          1
+        ],
+        "warps": 4,
+        "stages": 4,
+        "source": "oracle",
+        "generated_header": "dm05_suffix_qk_logits_b576_linked.h",
+        "generated_source": "dm05_suffix_qk_logits_b576_linked.c"
+      },
+      {
+        "kernel": "_suffix_softmax_kernel",
+        "output_name": "dm05_suffix_softmax_b576",
+        "signature": "*fp32:16,*bf16:16,1,10,586,586,8,2,1024",
+        "grid": [
+          40,
+          1,
+          1
+        ],
+        "warps": 8,
+        "stages": 3,
+        "source": "oracle",
+        "generated_header": "dm05_suffix_softmax_b576_linked.h",
+        "generated_source": "dm05_suffix_softmax_b576_linked.c"
+      },
+      {
+        "kernel": "_suffix_attn_value_kernel",
+        "output_name": "dm05_suffix_attn_value_b576",
+        "signature": "*bf16:16,*bf16:16,*bf16:16,*bf16:16,1,576,10,586,586,8,4,256,16,64,64",
+        "grid": [
+          32,
+          1,
+          1
+        ],
+        "warps": 4,
+        "stages": 4,
+        "source": "oracle",
+        "generated_header": "dm05_suffix_attn_value_b576_linked.h",
+        "generated_source": "dm05_suffix_attn_value_b576_linked.c"
+      }
+    ],
+    "704": [
+      {
+        "kernel": "_embedding_lookup_kernel",
+        "output_name": "dm05_prefix_embedding_b704",
+        "signature": "*i64:16,*bf16:16,*bf16:16,704,262208,2560,1024",
+        "grid": [
+          704,
+          1,
+          1
+        ],
+        "warps": 8,
+        "stages": 3,
+        "source": "native",
+        "generated_header": "dm05_prefix_embedding_b704_linked.h",
+        "generated_source": "dm05_prefix_embedding_b704_linked.c"
+      },
+      {
+        "kernel": "_prefix_image_merge_kernel",
+        "output_name": "dm05_prefix_image_merge_b704",
+        "signature": "*i64:16,*bf16:16,*bf16:16,262144,704,2560,1024,1024",
+        "grid": [
+          704,
+          1,
+          1
+        ],
+        "warps": 8,
+        "stages": 3,
+        "source": "oracle",
+        "generated_header": "dm05_prefix_image_merge_b704_linked.h",
+        "generated_source": "dm05_prefix_image_merge_b704_linked.c"
+      },
+      {
+        "kernel": "dm05_prefix_input_rmsnorm_sm89",
+        "output_name": "dm05_prefix_input_rmsnorm_b704",
+        "signature": "CUdeviceptr,CUdeviceptr,CUdeviceptr",
+        "rows": 704,
+        "hidden_size": 2560,
+        "epsilon": 1e-06,
+        "grid": [
+          44,
+          1,
+          1
+        ],
+        "block": [
+          32,
+          16,
+          1
+        ],
+        "warps": 16,
+        "source": "cuda_nvcc",
+        "source_file": "native/cuda/dm05_prefix_input_rmsnorm.cu",
+        "source_sha256": "9e0aee47093a94d61e19adb4815dddd1b0ec41d8f5bbe16aa7485601e19d4f4c",
+        "compile_command": [
+          "nvcc",
+          "--std=c++17",
+          "-O3",
+          "--cubin",
+          "--generate-code=arch=compute_89,code=sm_89",
+          "-DDM05_PREFIX_RMSNORM_ROWS=704",
+          "dm05_prefix_input_rmsnorm.cu",
+          "-o",
+          "dm05_prefix_input_rmsnorm_b704_sm89.cubin"
+        ],
+        "generated_cubin": "dm05_prefix_input_rmsnorm_b704_sm89.cubin",
+        "generated_cubin_sha256": "149a7c6a757bd42a2ffc0d734b126cf84ca2749ab9bba454716be828272e2ca6",
+        "generated_header": "dm05_prefix_input_rmsnorm_b704_linked.h",
+        "generated_header_sha256": "3bec75cdc23597c69b602ba813e7dce86305047ae4c4b5dd043fbe3df0edaa2b",
+        "generated_source": "dm05_prefix_input_rmsnorm_b704_linked.c",
+        "generated_source_sha256": "cc96028287f1adc932ae5dbd14ea755c239578d9336dc670c3695b0508e91b4f"
+      },
+      {
+        "kernel": "_qkv_qknorm_rope_split_kernel",
+        "output_name": "dm05_prefix_qkv_qknorm_rope_b704",
+        "signature": "*bf16:16,*bf16:16,*bf16:16,*bf16:16,*bf16:16,*bf16:16,*bf16:16,*bf16:16,704,1,704,256,8,4,4096,1e-06,256",
+        "grid": [
+          1024,
+          1,
+          1
+        ],
+        "warps": 8,
+        "stages": 3,
+        "source": "oracle",
+        "generated_header": "dm05_prefix_qkv_qknorm_rope_b704_linked.h",
+        "generated_source": "dm05_prefix_qkv_qknorm_rope_b704_linked.c"
+      },
+      {
+        "kernel": "_convert_kernel",
+        "output_name": "dm05_prefix_bf16_to_fp16_b704",
+        "signature": "*bf16:16,*fp16:16,1802240,1024",
+        "grid": [
+          1760,
+          1,
+          1
+        ],
+        "warps": 8,
+        "stages": 3,
+        "source": "native",
+        "generated_header": "dm05_prefix_bf16_to_fp16_b704_linked.h",
+        "generated_source": "dm05_prefix_bf16_to_fp16_b704_linked.c"
+      },
+      {
+        "kernel": "_convert_kernel",
+        "output_name": "dm05_prefix_fp16_to_bf16_b704",
+        "signature": "*fp16:16,*bf16:16,1802240,1024",
+        "grid": [
+          1760,
+          1,
+          1
+        ],
+        "warps": 8,
+        "stages": 3,
+        "source": "native",
+        "generated_header": "dm05_prefix_fp16_to_bf16_b704_linked.h",
+        "generated_source": "dm05_prefix_fp16_to_bf16_b704_linked.c"
+      },
+      {
+        "kernel": "_prefix_gqa_attention_kernel",
+        "output_name": "dm05_prefix_attention_b704",
+        "signature": "*bf16:16,*bf16:16,*bf16:16,*i8:16,*i8:16,*i32:16,*i32:16,*bf16:16,704,256,8,4,16,32,128,128",
+        "grid": [
+          44,
+          8,
+          1
+        ],
+        "warps": 4,
+        "stages": 1,
+        "source": "native",
+        "generated_header": "dm05_prefix_attention_b704_linked.h",
+        "generated_source": "dm05_prefix_attention_b704_linked.c"
+      },
+      {
+        "kernel": "_prefix_attention_head_to_token_kernel",
+        "output_name": "dm05_prefix_attention_head_to_token_b704",
+        "signature": "*bf16:16,*bf16:16,704,256,8,1441792,1024",
+        "grid": [
+          1408,
+          1,
+          1
+        ],
+        "warps": 8,
+        "stages": 1,
+        "source": "native",
+        "generated_header": "dm05_prefix_attention_head_to_token_b704_linked.h",
+        "generated_source": "dm05_prefix_attention_head_to_token_b704_linked.c"
+      },
+      {
+        "kernel": "_prefix_attn_postnorm_residual_prenorm_kernel",
+        "output_name": "dm05_prefix_attn_postnorm_residual_prenorm_b704",
+        "signature": "*bf16:16,*bf16:16,*bf16:16,*bf16:16,*bf16:16,*bf16:16,704,2560,1e-06,1e-06,1024",
+        "grid": [
+          704,
+          1,
+          1
+        ],
+        "warps": 8,
+        "stages": 3,
+        "source": "oracle",
+        "generated_header": "dm05_prefix_attn_postnorm_residual_prenorm_b704_linked.h",
+        "generated_source": "dm05_prefix_attn_postnorm_residual_prenorm_b704_linked.c"
+      },
+      {
+        "kernel": "_prefix_post_ffn_norm_residual_kernel",
+        "output_name": "dm05_prefix_post_ffn_norm_residual_b704",
+        "signature": "*bf16:16,*bf16:16,*bf16:16,*bf16:16,704,2560,1e-06,1024",
+        "grid": [
+          704,
+          1,
+          1
+        ],
+        "warps": 8,
+        "stages": 3,
+        "source": "oracle",
+        "generated_header": "dm05_prefix_post_ffn_norm_residual_b704_linked.h",
+        "generated_source": "dm05_prefix_post_ffn_norm_residual_b704_linked.c"
+      },
+      {
+        "kernel": "_suffix_qk_logits_kernel",
+        "output_name": "dm05_suffix_qk_logits_b704",
+        "signature": "*bf16:16,*bf16:16,*bf16:16,*i8:16,*fp32:16,1,704,10,714,714,8,4,256,0.0625,16,32,64",
+        "grid": [
+          184,
+          1,
+          1
+        ],
+        "warps": 4,
+        "stages": 4,
+        "source": "oracle",
+        "generated_header": "dm05_suffix_qk_logits_b704_linked.h",
+        "generated_source": "dm05_suffix_qk_logits_b704_linked.c"
+      },
+      {
+        "kernel": "_suffix_softmax_kernel",
+        "output_name": "dm05_suffix_softmax_b704",
+        "signature": "*fp32:16,*bf16:16,1,10,714,714,8,2,1024",
+        "grid": [
+          40,
+          1,
+          1
+        ],
+        "warps": 8,
+        "stages": 3,
+        "source": "oracle",
+        "generated_header": "dm05_suffix_softmax_b704_linked.h",
+        "generated_source": "dm05_suffix_softmax_b704_linked.c"
+      },
+      {
+        "kernel": "_suffix_attn_value_kernel",
+        "output_name": "dm05_suffix_attn_value_b704",
+        "signature": "*bf16:16,*bf16:16,*bf16:16,*bf16:16,1,704,10,714,714,8,4,256,16,64,64",
+        "grid": [
+          32,
+          1,
+          1
+        ],
+        "warps": 4,
+        "stages": 4,
+        "source": "oracle",
+        "generated_header": "dm05_suffix_attn_value_b704_linked.h",
+        "generated_source": "dm05_suffix_attn_value_b704_linked.c"
+      }
+    ],
+    "768": [
+      {
+        "kernel": "_embedding_lookup_kernel",
+        "output_name": "dm05_prefix_embedding_b768",
+        "signature": "*i64:16,*bf16:16,*bf16:16,768,262208,2560,1024",
+        "grid": [
+          768,
+          1,
+          1
+        ],
+        "warps": 8,
+        "stages": 3,
+        "source": "native",
+        "generated_header": "dm05_prefix_embedding_b768_linked.h",
+        "generated_source": "dm05_prefix_embedding_b768_linked.c"
+      },
+      {
+        "kernel": "_prefix_image_merge_kernel",
+        "output_name": "dm05_prefix_image_merge_b768",
+        "signature": "*i64:16,*bf16:16,*bf16:16,262144,768,2560,1024,1024",
+        "grid": [
+          768,
+          1,
+          1
+        ],
+        "warps": 8,
+        "stages": 3,
+        "source": "oracle",
+        "generated_header": "dm05_prefix_image_merge_b768_linked.h",
+        "generated_source": "dm05_prefix_image_merge_b768_linked.c"
+      },
+      {
+        "kernel": "dm05_prefix_input_rmsnorm_sm89",
+        "output_name": "dm05_prefix_input_rmsnorm_b768",
+        "signature": "CUdeviceptr,CUdeviceptr,CUdeviceptr",
+        "rows": 768,
+        "hidden_size": 2560,
+        "epsilon": 1e-06,
+        "grid": [
+          48,
+          1,
+          1
+        ],
+        "block": [
+          32,
+          16,
+          1
+        ],
+        "warps": 16,
+        "source": "cuda_nvcc",
+        "source_file": "native/cuda/dm05_prefix_input_rmsnorm.cu",
+        "source_sha256": "9e0aee47093a94d61e19adb4815dddd1b0ec41d8f5bbe16aa7485601e19d4f4c",
+        "compile_command": [
+          "nvcc",
+          "--std=c++17",
+          "-O3",
+          "--cubin",
+          "--generate-code=arch=compute_89,code=sm_89",
+          "-DDM05_PREFIX_RMSNORM_ROWS=768",
+          "dm05_prefix_input_rmsnorm.cu",
+          "-o",
+          "dm05_prefix_input_rmsnorm_b768_sm89.cubin"
+        ],
+        "generated_cubin": "dm05_prefix_input_rmsnorm_b768_sm89.cubin",
+        "generated_cubin_sha256": "7f197e7e417c098e8d3bbb0f6fb028a7353f04be87d932aeca98f51e43402455",
+        "generated_header": "dm05_prefix_input_rmsnorm_b768_linked.h",
+        "generated_header_sha256": "223d76a07c9d559005e1430ba9cf350b9b19966e5bb0da81cf67f6a131e3aaef",
+        "generated_source": "dm05_prefix_input_rmsnorm_b768_linked.c",
+        "generated_source_sha256": "3be9a05de05184f6a1fd80d1913c18fb15b1912e2f52202d269768ac637612e6"
+      },
+      {
+        "kernel": "_qkv_qknorm_rope_split_kernel",
+        "output_name": "dm05_prefix_qkv_qknorm_rope_b768",
+        "signature": "*bf16:16,*bf16:16,*bf16:16,*bf16:16,*bf16:16,*bf16:16,*bf16:16,*bf16:16,768,1,768,256,8,4,4096,1e-06,256",
+        "grid": [
+          1024,
+          1,
+          1
+        ],
+        "warps": 8,
+        "stages": 3,
+        "source": "oracle",
+        "generated_header": "dm05_prefix_qkv_qknorm_rope_b768_linked.h",
+        "generated_source": "dm05_prefix_qkv_qknorm_rope_b768_linked.c"
+      },
+      {
+        "kernel": "_convert_kernel",
+        "output_name": "dm05_prefix_bf16_to_fp16_b768",
+        "signature": "*bf16:16,*fp16:16,1966080,1024",
+        "grid": [
+          1920,
+          1,
+          1
+        ],
+        "warps": 8,
+        "stages": 3,
+        "source": "native",
+        "generated_header": "dm05_prefix_bf16_to_fp16_b768_linked.h",
+        "generated_source": "dm05_prefix_bf16_to_fp16_b768_linked.c"
+      },
+      {
+        "kernel": "_convert_kernel",
+        "output_name": "dm05_prefix_fp16_to_bf16_b768",
+        "signature": "*fp16:16,*bf16:16,1966080,1024",
+        "grid": [
+          1920,
+          1,
+          1
+        ],
+        "warps": 8,
+        "stages": 3,
+        "source": "native",
+        "generated_header": "dm05_prefix_fp16_to_bf16_b768_linked.h",
+        "generated_source": "dm05_prefix_fp16_to_bf16_b768_linked.c"
+      },
+      {
+        "kernel": "_prefix_gqa_attention_kernel",
+        "output_name": "dm05_prefix_attention_b768",
+        "signature": "*bf16:16,*bf16:16,*bf16:16,*i8:16,*i8:16,*i32:16,*i32:16,*bf16:16,768,256,8,4,16,32,128,128",
+        "grid": [
+          48,
+          8,
+          1
+        ],
+        "warps": 4,
+        "stages": 1,
+        "source": "native",
+        "generated_header": "dm05_prefix_attention_b768_linked.h",
+        "generated_source": "dm05_prefix_attention_b768_linked.c"
+      },
+      {
+        "kernel": "_prefix_attn_postnorm_residual_prenorm_kernel",
+        "output_name": "dm05_prefix_attn_postnorm_residual_prenorm_b768",
+        "signature": "*bf16:16,*bf16:16,*bf16:16,*bf16:16,*bf16:16,*bf16:16,768,2560,1e-06,1e-06,1024",
+        "grid": [
+          768,
+          1,
+          1
+        ],
+        "warps": 8,
+        "stages": 3,
+        "source": "oracle",
+        "generated_header": "dm05_prefix_attn_postnorm_residual_prenorm_b768_linked.h",
+        "generated_source": "dm05_prefix_attn_postnorm_residual_prenorm_b768_linked.c"
+      },
+      {
+        "kernel": "_prefix_post_ffn_norm_residual_kernel",
+        "output_name": "dm05_prefix_post_ffn_norm_residual_b768",
+        "signature": "*bf16:16,*bf16:16,*bf16:16,*bf16:16,768,2560,1e-06,1024",
+        "grid": [
+          768,
+          1,
+          1
+        ],
+        "warps": 8,
+        "stages": 3,
+        "source": "oracle",
+        "generated_header": "dm05_prefix_post_ffn_norm_residual_b768_linked.h",
+        "generated_source": "dm05_prefix_post_ffn_norm_residual_b768_linked.c"
+      },
+      {
+        "kernel": "_suffix_qk_logits_kernel",
+        "output_name": "dm05_suffix_qk_logits_b768",
+        "signature": "*bf16:16,*bf16:16,*bf16:16,*i8:16,*fp32:16,1,768,10,778,778,8,4,256,0.0625,16,32,64",
+        "grid": [
+          200,
+          1,
+          1
+        ],
+        "warps": 4,
+        "stages": 4,
+        "source": "oracle",
+        "generated_header": "dm05_suffix_qk_logits_b768_linked.h",
+        "generated_source": "dm05_suffix_qk_logits_b768_linked.c"
+      },
+      {
+        "kernel": "_suffix_softmax_kernel",
+        "output_name": "dm05_suffix_softmax_b768",
+        "signature": "*fp32:16,*bf16:16,1,10,778,778,8,2,1024",
+        "grid": [
+          40,
+          1,
+          1
+        ],
+        "warps": 8,
+        "stages": 3,
+        "source": "oracle",
+        "generated_header": "dm05_suffix_softmax_b768_linked.h",
+        "generated_source": "dm05_suffix_softmax_b768_linked.c"
+      },
+      {
+        "kernel": "_suffix_attn_value_kernel",
+        "output_name": "dm05_suffix_attn_value_b768",
+        "signature": "*bf16:16,*bf16:16,*bf16:16,*bf16:16,1,768,10,778,778,8,4,256,16,64,64",
+        "grid": [
+          32,
+          1,
+          1
+        ],
+        "warps": 4,
+        "stages": 4,
+        "source": "oracle",
+        "generated_header": "dm05_suffix_attn_value_b768_linked.h",
+        "generated_source": "dm05_suffix_attn_value_b768_linked.c"
+      }
+    ],
+    "896": [
+      {
+        "kernel": "_embedding_lookup_kernel",
+        "output_name": "dm05_prefix_embedding_b896",
+        "signature": "*i64:16,*bf16:16,*bf16:16,896,262208,2560,1024",
+        "grid": [
+          896,
+          1,
+          1
+        ],
+        "warps": 8,
+        "stages": 3,
+        "source": "native",
+        "generated_header": "dm05_prefix_embedding_b896_linked.h",
+        "generated_source": "dm05_prefix_embedding_b896_linked.c"
+      },
+      {
+        "kernel": "_prefix_image_merge_kernel",
+        "output_name": "dm05_prefix_image_merge_b896",
+        "signature": "*i64:16,*bf16:16,*bf16:16,262144,896,2560,1024,1024",
+        "grid": [
+          896,
+          1,
+          1
+        ],
+        "warps": 8,
+        "stages": 3,
+        "source": "oracle",
+        "generated_header": "dm05_prefix_image_merge_b896_linked.h",
+        "generated_source": "dm05_prefix_image_merge_b896_linked.c"
+      },
+      {
+        "kernel": "dm05_prefix_input_rmsnorm_sm89",
+        "output_name": "dm05_prefix_input_rmsnorm_b896",
+        "signature": "CUdeviceptr,CUdeviceptr,CUdeviceptr",
+        "rows": 896,
+        "hidden_size": 2560,
+        "epsilon": 1e-06,
+        "grid": [
+          56,
+          1,
+          1
+        ],
+        "block": [
+          32,
+          16,
+          1
+        ],
+        "warps": 16,
+        "source": "cuda_nvcc",
+        "source_file": "native/cuda/dm05_prefix_input_rmsnorm.cu",
+        "source_sha256": "9e0aee47093a94d61e19adb4815dddd1b0ec41d8f5bbe16aa7485601e19d4f4c",
+        "compile_command": [
+          "nvcc",
+          "--std=c++17",
+          "-O3",
+          "--cubin",
+          "--generate-code=arch=compute_89,code=sm_89",
+          "-DDM05_PREFIX_RMSNORM_ROWS=896",
+          "dm05_prefix_input_rmsnorm.cu",
+          "-o",
+          "dm05_prefix_input_rmsnorm_b896_sm89.cubin"
+        ],
+        "generated_cubin": "dm05_prefix_input_rmsnorm_b896_sm89.cubin",
+        "generated_cubin_sha256": "ef82910d6ec948cd5e2495aea1e7522cad60d6c6956dd7e33a844271952fec06",
+        "generated_header": "dm05_prefix_input_rmsnorm_b896_linked.h",
+        "generated_header_sha256": "04ab3cf86c3543d8aeff82a14dfb6dc7a6b1c745ce120df1db9f7a22a1582092",
+        "generated_source": "dm05_prefix_input_rmsnorm_b896_linked.c",
+        "generated_source_sha256": "49bdfdb9530ae4da70942732beaf20b86794d514fe62d793dfa136adf3cc4780"
+      },
+      {
+        "kernel": "_qkv_qknorm_rope_split_kernel",
+        "output_name": "dm05_prefix_qkv_qknorm_rope_b896",
+        "signature": "*bf16:16,*bf16:16,*bf16:16,*bf16:16,*bf16:16,*bf16:16,*bf16:16,*bf16:16,896,1,896,256,8,4,4096,1e-06,256",
+        "grid": [
+          1024,
+          1,
+          1
+        ],
+        "warps": 8,
+        "stages": 3,
+        "source": "oracle",
+        "generated_header": "dm05_prefix_qkv_qknorm_rope_b896_linked.h",
+        "generated_source": "dm05_prefix_qkv_qknorm_rope_b896_linked.c"
+      },
+      {
+        "kernel": "_convert_kernel",
+        "output_name": "dm05_prefix_bf16_to_fp16_b896",
+        "signature": "*bf16:16,*fp16:16,2293760,1024",
+        "grid": [
+          2240,
+          1,
+          1
+        ],
+        "warps": 8,
+        "stages": 3,
+        "source": "native",
+        "generated_header": "dm05_prefix_bf16_to_fp16_b896_linked.h",
+        "generated_source": "dm05_prefix_bf16_to_fp16_b896_linked.c"
+      },
+      {
+        "kernel": "_convert_kernel",
+        "output_name": "dm05_prefix_fp16_to_bf16_b896",
+        "signature": "*fp16:16,*bf16:16,2293760,1024",
+        "grid": [
+          2240,
+          1,
+          1
+        ],
+        "warps": 8,
+        "stages": 3,
+        "source": "native",
+        "generated_header": "dm05_prefix_fp16_to_bf16_b896_linked.h",
+        "generated_source": "dm05_prefix_fp16_to_bf16_b896_linked.c"
+      },
+      {
+        "kernel": "_prefix_gqa_attention_kernel",
+        "output_name": "dm05_prefix_attention_b896",
+        "signature": "*bf16:16,*bf16:16,*bf16:16,*i8:16,*i8:16,*i32:16,*i32:16,*bf16:16,896,256,8,4,16,32,128,128",
+        "grid": [
+          56,
+          8,
+          1
+        ],
+        "warps": 4,
+        "stages": 1,
+        "source": "native",
+        "generated_header": "dm05_prefix_attention_b896_linked.h",
+        "generated_source": "dm05_prefix_attention_b896_linked.c"
+      },
+      {
+        "kernel": "_prefix_attn_postnorm_residual_prenorm_kernel",
+        "output_name": "dm05_prefix_attn_postnorm_residual_prenorm_b896",
+        "signature": "*bf16:16,*bf16:16,*bf16:16,*bf16:16,*bf16:16,*bf16:16,896,2560,1e-06,1e-06,1024",
+        "grid": [
+          896,
+          1,
+          1
+        ],
+        "warps": 8,
+        "stages": 3,
+        "source": "oracle",
+        "generated_header": "dm05_prefix_attn_postnorm_residual_prenorm_b896_linked.h",
+        "generated_source": "dm05_prefix_attn_postnorm_residual_prenorm_b896_linked.c"
+      },
+      {
+        "kernel": "_prefix_post_ffn_norm_residual_kernel",
+        "output_name": "dm05_prefix_post_ffn_norm_residual_b896",
+        "signature": "*bf16:16,*bf16:16,*bf16:16,*bf16:16,896,2560,1e-06,1024",
+        "grid": [
+          896,
+          1,
+          1
+        ],
+        "warps": 8,
+        "stages": 3,
+        "source": "oracle",
+        "generated_header": "dm05_prefix_post_ffn_norm_residual_b896_linked.h",
+        "generated_source": "dm05_prefix_post_ffn_norm_residual_b896_linked.c"
+      },
+      {
+        "kernel": "_suffix_qk_logits_kernel",
+        "output_name": "dm05_suffix_qk_logits_b896",
+        "signature": "*bf16:16,*bf16:16,*bf16:16,*i8:16,*fp32:16,1,896,10,906,906,8,4,256,0.0625,16,32,64",
+        "grid": [
+          232,
+          1,
+          1
+        ],
+        "warps": 4,
+        "stages": 4,
+        "source": "oracle",
+        "generated_header": "dm05_suffix_qk_logits_b896_linked.h",
+        "generated_source": "dm05_suffix_qk_logits_b896_linked.c"
+      },
+      {
+        "kernel": "_suffix_softmax_kernel",
+        "output_name": "dm05_suffix_softmax_b896",
+        "signature": "*fp32:16,*bf16:16,1,10,906,906,8,2,1024",
+        "grid": [
+          40,
+          1,
+          1
+        ],
+        "warps": 8,
+        "stages": 3,
+        "source": "oracle",
+        "generated_header": "dm05_suffix_softmax_b896_linked.h",
+        "generated_source": "dm05_suffix_softmax_b896_linked.c"
+      },
+      {
+        "kernel": "_suffix_attn_value_kernel",
+        "output_name": "dm05_suffix_attn_value_b896",
+        "signature": "*bf16:16,*bf16:16,*bf16:16,*bf16:16,1,896,10,906,906,8,4,256,16,64,64",
+        "grid": [
+          32,
+          1,
+          1
+        ],
+        "warps": 4,
+        "stages": 4,
+        "source": "oracle",
+        "generated_header": "dm05_suffix_attn_value_b896_linked.h",
+        "generated_source": "dm05_suffix_attn_value_b896_linked.c"
+      }
+    ],
+    "1024": [
+      {
+        "kernel": "_embedding_lookup_kernel",
+        "output_name": "dm05_prefix_embedding_b1024",
+        "signature": "*i64:16,*bf16:16,*bf16:16,1024,262208,2560,1024",
+        "grid": [
+          1024,
+          1,
+          1
+        ],
+        "warps": 8,
+        "stages": 3,
+        "source": "native",
+        "generated_header": "dm05_prefix_embedding_b1024_linked.h",
+        "generated_source": "dm05_prefix_embedding_b1024_linked.c"
+      },
+      {
+        "kernel": "_prefix_image_merge_kernel",
+        "output_name": "dm05_prefix_image_merge_b1024",
+        "signature": "*i64:16,*bf16:16,*bf16:16,262144,1024,2560,1024,1024",
+        "grid": [
+          1024,
+          1,
+          1
+        ],
+        "warps": 8,
+        "stages": 3,
+        "source": "oracle",
+        "generated_header": "dm05_prefix_image_merge_b1024_linked.h",
+        "generated_source": "dm05_prefix_image_merge_b1024_linked.c"
+      },
+      {
+        "kernel": "dm05_prefix_input_rmsnorm_sm89",
+        "output_name": "dm05_prefix_input_rmsnorm_b1024",
+        "signature": "CUdeviceptr,CUdeviceptr,CUdeviceptr",
+        "rows": 1024,
+        "hidden_size": 2560,
+        "epsilon": 1e-06,
+        "grid": [
+          64,
+          1,
+          1
+        ],
+        "block": [
+          32,
+          16,
+          1
+        ],
+        "warps": 16,
+        "source": "cuda_nvcc",
+        "source_file": "native/cuda/dm05_prefix_input_rmsnorm.cu",
+        "source_sha256": "9e0aee47093a94d61e19adb4815dddd1b0ec41d8f5bbe16aa7485601e19d4f4c",
+        "compile_command": [
+          "nvcc",
+          "--std=c++17",
+          "-O3",
+          "--cubin",
+          "--generate-code=arch=compute_89,code=sm_89",
+          "-DDM05_PREFIX_RMSNORM_ROWS=1024",
+          "dm05_prefix_input_rmsnorm.cu",
+          "-o",
+          "dm05_prefix_input_rmsnorm_b1024_sm89.cubin"
+        ],
+        "generated_cubin": "dm05_prefix_input_rmsnorm_b1024_sm89.cubin",
+        "generated_cubin_sha256": "d2bfccc71562c2b6e204de97b957d5e98341b37fb4c2af87a374c36569073c62",
+        "generated_header": "dm05_prefix_input_rmsnorm_b1024_linked.h",
+        "generated_header_sha256": "ce81165eb1d15e2d861e1f0dac10bf9d1c22515ff510218b5bd6f1dc93a315f2",
+        "generated_source": "dm05_prefix_input_rmsnorm_b1024_linked.c",
+        "generated_source_sha256": "1351a2bcb535db86b5a53c9d1aae17f62e4d088743bb16dc0ade38067c164946"
+      },
+      {
+        "kernel": "_qkv_qknorm_rope_split_kernel",
+        "output_name": "dm05_prefix_qkv_qknorm_rope_b1024",
+        "signature": "*bf16:16,*bf16:16,*bf16:16,*bf16:16,*bf16:16,*bf16:16,*bf16:16,*bf16:16,1024,1,1024,256,8,4,4096,1e-06,256",
+        "grid": [
+          1024,
+          1,
+          1
+        ],
+        "warps": 8,
+        "stages": 3,
+        "source": "oracle",
+        "generated_header": "dm05_prefix_qkv_qknorm_rope_b1024_linked.h",
+        "generated_source": "dm05_prefix_qkv_qknorm_rope_b1024_linked.c"
+      },
+      {
+        "kernel": "_convert_kernel",
+        "output_name": "dm05_prefix_bf16_to_fp16_b1024",
+        "signature": "*bf16:16,*fp16:16,2621440,1024",
+        "grid": [
+          2560,
+          1,
+          1
+        ],
+        "warps": 8,
+        "stages": 3,
+        "source": "native",
+        "generated_header": "dm05_prefix_bf16_to_fp16_b1024_linked.h",
+        "generated_source": "dm05_prefix_bf16_to_fp16_b1024_linked.c"
+      },
+      {
+        "kernel": "_convert_kernel",
+        "output_name": "dm05_prefix_fp16_to_bf16_b1024",
+        "signature": "*fp16:16,*bf16:16,2621440,1024",
+        "grid": [
+          2560,
+          1,
+          1
+        ],
+        "warps": 8,
+        "stages": 3,
+        "source": "native",
+        "generated_header": "dm05_prefix_fp16_to_bf16_b1024_linked.h",
+        "generated_source": "dm05_prefix_fp16_to_bf16_b1024_linked.c"
+      },
+      {
+        "kernel": "_prefix_gqa_attention_kernel",
+        "output_name": "dm05_prefix_attention_b1024",
+        "signature": "*bf16:16,*bf16:16,*bf16:16,*i8:16,*i8:16,*i32:16,*i32:16,*bf16:16,1024,256,8,4,16,32,128,128",
+        "grid": [
+          64,
+          8,
+          1
+        ],
+        "warps": 4,
+        "stages": 1,
+        "source": "native",
+        "generated_header": "dm05_prefix_attention_b1024_linked.h",
+        "generated_source": "dm05_prefix_attention_b1024_linked.c"
+      },
+      {
+        "kernel": "_prefix_attn_postnorm_residual_prenorm_kernel",
+        "output_name": "dm05_prefix_attn_postnorm_residual_prenorm_b1024",
+        "signature": "*bf16:16,*bf16:16,*bf16:16,*bf16:16,*bf16:16,*bf16:16,1024,2560,1e-06,1e-06,1024",
+        "grid": [
+          1024,
+          1,
+          1
+        ],
+        "warps": 8,
+        "stages": 3,
+        "source": "oracle",
+        "generated_header": "dm05_prefix_attn_postnorm_residual_prenorm_b1024_linked.h",
+        "generated_source": "dm05_prefix_attn_postnorm_residual_prenorm_b1024_linked.c"
+      },
+      {
+        "kernel": "_prefix_post_ffn_norm_residual_kernel",
+        "output_name": "dm05_prefix_post_ffn_norm_residual_b1024",
+        "signature": "*bf16:16,*bf16:16,*bf16:16,*bf16:16,1024,2560,1e-06,1024",
+        "grid": [
+          1024,
+          1,
+          1
+        ],
+        "warps": 8,
+        "stages": 3,
+        "source": "oracle",
+        "generated_header": "dm05_prefix_post_ffn_norm_residual_b1024_linked.h",
+        "generated_source": "dm05_prefix_post_ffn_norm_residual_b1024_linked.c"
+      },
+      {
+        "kernel": "_suffix_qk_logits_kernel",
+        "output_name": "dm05_suffix_qk_logits_b1024",
+        "signature": "*bf16:16,*bf16:16,*bf16:16,*i8:16,*fp32:16,1,1024,10,1034,1034,8,4,256,0.0625,16,32,64",
+        "grid": [
+          264,
+          1,
+          1
+        ],
+        "warps": 4,
+        "stages": 4,
+        "source": "oracle",
+        "generated_header": "dm05_suffix_qk_logits_b1024_linked.h",
+        "generated_source": "dm05_suffix_qk_logits_b1024_linked.c"
+      },
+      {
+        "kernel": "_suffix_softmax_kernel",
+        "output_name": "dm05_suffix_softmax_b1024",
+        "signature": "*fp32:16,*bf16:16,1,10,1034,1034,8,2,1024",
+        "grid": [
+          40,
+          1,
+          1
+        ],
+        "warps": 8,
+        "stages": 3,
+        "source": "oracle",
+        "generated_header": "dm05_suffix_softmax_b1024_linked.h",
+        "generated_source": "dm05_suffix_softmax_b1024_linked.c"
+      },
+      {
+        "kernel": "_suffix_attn_value_kernel",
+        "output_name": "dm05_suffix_attn_value_b1024",
+        "signature": "*bf16:16,*bf16:16,*bf16:16,*bf16:16,1,1024,10,1034,1034,8,4,256,16,64,64",
+        "grid": [
+          32,
+          1,
+          1
+        ],
+        "warps": 4,
+        "stages": 4,
+        "source": "oracle",
+        "generated_header": "dm05_suffix_attn_value_b1024_linked.h",
+        "generated_source": "dm05_suffix_attn_value_b1024_linked.c"
+      }
+    ]
+  },
+  "prefix_rmsnorm_cuda": {
+    "generator": "tools/generate_prefix_rmsnorm_cuda.py",
+    "generator_version": 1,
+    "generator_sha256": "4ffdeee1eb6a5b5379c4bdcb26a90999ab89db488f7d49f97bd4ea442818a645",
+    "build_image": "sha256:dd50d9c5b10590df274c4d190f323f5fd59038dea54b6d2c726da716b8701ef0",
+    "nvcc_release": "12.8",
+    "nvcc_build": "V12.8.93",
+    "nvcc_version_output": "nvcc: NVIDIA (R) Cuda compiler driver\nCopyright (c) 2005-2025 NVIDIA Corporation\nBuilt on Fri_Feb_21_20:23:50_PST_2025\nCuda compilation tools, release 12.8, V12.8.93\nBuild cuda_12.8.r12.8/compiler.35583870_0",
+    "target": "sm_89",
+    "generation_gpu": "NVIDIA GeForce RTX 4090 D, 8.9",
+    "nvidia_visible_devices": "7"
+  }
+}

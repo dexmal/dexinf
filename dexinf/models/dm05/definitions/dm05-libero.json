@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "model_id": "dm05-libero",
+  "family": "dm05",
+  "robot_prompt_label": "franka",
+  "hf_repo": "Dexmal/DM05-libero",
+  "revision": "25a8e0d38a8eaeaae41a44d7b4a2378fd8ce1088",
+  "cameras": [
+    "agentview_image",
+    "robot0_eye_in_hand_image"
+  ],
+  "image_prompts": [
+    "Head",
+    "Left wrist"
+  ],
+  "state_dim": 8,
+  "action_dim": 7,
+  "chunk_size": 10,
+  "add_state": false,
+  "sampling": {
+    "method": "legacy_euler",
+    "steps": 10
+  },
+  "files": {
+    "model.safetensors": {
+      "sha256": "575d0d8e0f75822e95f7adf3a5e62a7c331da0b82e6fc3efeea19ef1b927353f",
+      "size_bytes": 11658431136
+    },
+    "config.json": {
+      "sha256": "43b2a56ed9c79c3068849caa0a140458515e654d34ae0b06bb0bbb3ef4dd0f80",
+      "size_bytes": 6795
+    },
+    "norm_stats.json": {
+      "sha256": "06382f26d9f9fdba10ee2dba77783ec8c31e6a6dcb348806583cb6217e18303b",
+      "size_bytes": 1900
+    },
+    "tokenizer.json": {
+      "sha256": "daab2354f8a74e70d70b4d1f804939b68a8c9624dd06cb7858e52dd8970e9726",
+      "size_bytes": 33384567
+    },
+    "tokenizer_config.json": {
+      "sha256": "eb28e3a9807f77cd74dce1b8aed91884621c0302941794470c5a46f884462615",
+      "size_bytes": 715
+    },
+    "chat_template.jinja": {
+      "sha256": "7de1c58e208eda46e9c7f86397df37ec49883aeece39fb961e0a6b24088dd3c4",
+      "size_bytes": 1532
+    },
+    "processor_config.json": {
+      "sha256": "9eb2e8baf401c81b1517343d1dfc799a4c1b2238acaece111fe68f5fbe3a8d57",
+      "size_bytes": 560
+    },
+    "generation_config.json": {
+      "sha256": "640dbc106facaf0fb90980b5e182ce0c1fcfad6e88da14737578b5b65cb42f7a",
+      "size_bytes": 204
+    }
+  }
+}

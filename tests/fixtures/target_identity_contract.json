@@ -1,0 +1,548 @@
+{
+  "schema_version": 1,
+  "cases": [
+    {
+      "name": "dm05-flat-string",
+      "family": "dm05",
+      "target": {
+        "name": "nvidia/rtx4090d",
+        "compute_capability": "8.9"
+      },
+      "accepted": true
+    },
+    {
+      "name": "dm05-historical-no-flat-cc",
+      "family": "dm05",
+      "target": {
+        "name": "nvidia/rtx4090d"
+      },
+      "accepted": true
+    },
+    {
+      "name": "dm05-nested-only",
+      "family": "dm05",
+      "target": {
+        "name": "nvidia/rtx4090d",
+        "expected_metadata": {
+          "compute_capability": [
+            8,
+            9
+          ]
+        }
+      },
+      "accepted": true
+    },
+    {
+      "name": "dm05-wrong-product-cc",
+      "family": "dm05",
+      "target": {
+        "name": "nvidia/rtx4090d",
+        "compute_capability": "11.0"
+      },
+      "accepted": false
+    },
+    {
+      "name": "dm05-flat-array",
+      "family": "dm05",
+      "target": {
+        "name": "nvidia/rtx4090d",
+        "compute_capability": [
+          8,
+          9
+        ]
+      },
+      "accepted": false
+    },
+    {
+      "name": "dm05-flat-null",
+      "family": "dm05",
+      "target": {
+        "name": "nvidia/rtx4090d",
+        "compute_capability": null
+      },
+      "accepted": false
+    },
+    {
+      "name": "dm05-flat-integer",
+      "family": "dm05",
+      "target": {
+        "name": "nvidia/rtx4090d",
+        "compute_capability": 89
+      },
+      "accepted": false
+    },
+    {
+      "name": "dm05-noncanonical-string",
+      "family": "dm05",
+      "target": {
+        "name": "nvidia/rtx4090d",
+        "compute_capability": "08.9"
+      },
+      "accepted": false
+    },
+    {
+      "name": "dm05-both-nested-valid",
+      "family": "dm05",
+      "target": {
+        "name": "nvidia/rtx4090d",
+        "compute_capability": "8.9",
+        "expected_metadata": {
+          "compute_capability": [
+            8,
+            9
+          ]
+        },
+        "actual_metadata": {
+          "compute_capability": [
+            8,
+            9
+          ]
+        }
+      },
+      "accepted": true
+    },
+    {
+      "name": "dm05-expected_metadata-wrong",
+      "family": "dm05",
+      "target": {
+        "name": "nvidia/rtx4090d",
+        "compute_capability": "8.9",
+        "expected_metadata": {
+          "compute_capability": [
+            11,
+            0
+          ]
+        }
+      },
+      "accepted": false
+    },
+    {
+      "name": "dm05-expected_metadata-string",
+      "family": "dm05",
+      "target": {
+        "name": "nvidia/rtx4090d",
+        "compute_capability": "8.9",
+        "expected_metadata": {
+          "compute_capability": "8.9"
+        }
+      },
+      "accepted": false
+    },
+    {
+      "name": "dm05-expected_metadata-boolean",
+      "family": "dm05",
+      "target": {
+        "name": "nvidia/rtx4090d",
+        "compute_capability": "8.9",
+        "expected_metadata": {
+          "compute_capability": [
+            8,
+            true
+          ]
+        }
+      },
+      "accepted": false
+    },
+    {
+      "name": "dm05-expected_metadata-null",
+      "family": "dm05",
+      "target": {
+        "name": "nvidia/rtx4090d",
+        "compute_capability": "8.9",
+        "expected_metadata": {
+          "compute_capability": null
+        }
+      },
+      "accepted": false
+    },
+    {
+      "name": "dm05-expected_metadata-not-object",
+      "family": "dm05",
+      "target": {
+        "name": "nvidia/rtx4090d",
+        "compute_capability": "8.9",
+        "expected_metadata": "8.9"
+      },
+      "accepted": false
+    },
+    {
+      "name": "dm05-actual_metadata-wrong",
+      "family": "dm05",
+      "target": {
+        "name": "nvidia/rtx4090d",
+        "compute_capability": "8.9",
+        "actual_metadata": {
+          "compute_capability": [
+            11,
+            0
+          ]
+        }
+      },
+      "accepted": false
+    },
+    {
+      "name": "dm05-actual_metadata-string",
+      "family": "dm05",
+      "target": {
+        "name": "nvidia/rtx4090d",
+        "compute_capability": "8.9",
+        "actual_metadata": {
+          "compute_capability": "8.9"
+        }
+      },
+      "accepted": false
+    },
+    {
+      "name": "dm05-actual_metadata-boolean",
+      "family": "dm05",
+      "target": {
+        "name": "nvidia/rtx4090d",
+        "compute_capability": "8.9",
+        "actual_metadata": {
+          "compute_capability": [
+            8,
+            true
+          ]
+        }
+      },
+      "accepted": false
+    },
+    {
+      "name": "dm05-actual_metadata-null",
+      "family": "dm05",
+      "target": {
+        "name": "nvidia/rtx4090d",
+        "compute_capability": "8.9",
+        "actual_metadata": {
+          "compute_capability": null
+        }
+      },
+      "accepted": false
+    },
+    {
+      "name": "dm05-actual_metadata-not-object",
+      "family": "dm05",
+      "target": {
+        "name": "nvidia/rtx4090d",
+        "compute_capability": "8.9",
+        "actual_metadata": "8.9"
+      },
+      "accepted": false
+    },
+    {
+      "name": "dm05-conflicting-metadata",
+      "family": "dm05",
+      "target": {
+        "name": "nvidia/rtx4090d",
+        "compute_capability": "8.9",
+        "expected_metadata": {
+          "compute_capability": [
+            8,
+            9
+          ]
+        },
+        "actual_metadata": {
+          "compute_capability": [
+            11,
+            0
+          ]
+        }
+      },
+      "accepted": false
+    },
+    {
+      "name": "dm05-unknown-product",
+      "family": "dm05",
+      "target": {
+        "name": "nvidia/unknown",
+        "compute_capability": "8.9"
+      },
+      "accepted": false
+    },
+    {
+      "name": "dm05-known-unimplemented-product",
+      "family": "dm05",
+      "target": {
+        "name": "nvidia/h200",
+        "compute_capability": "9.0"
+      },
+      "accepted": false
+    },
+    {
+      "name": "pi05-flat-string",
+      "family": "pi05",
+      "target": {
+        "name": "nvidia/rtx4090d",
+        "compute_capability": "8.9"
+      },
+      "accepted": true
+    },
+    {
+      "name": "pi05-historical-no-flat-cc",
+      "family": "pi05",
+      "target": {
+        "name": "nvidia/rtx4090d"
+      },
+      "accepted": false
+    },
+    {
+      "name": "pi05-nested-only",
+      "family": "pi05",
+      "target": {
+        "name": "nvidia/rtx4090d",
+        "expected_metadata": {
+          "compute_capability": [
+            8,
+            9
+          ]
+        }
+      },
+      "accepted": false
+    },
+    {
+      "name": "pi05-wrong-product-cc",
+      "family": "pi05",
+      "target": {
+        "name": "nvidia/rtx4090d",
+        "compute_capability": "11.0"
+      },
+      "accepted": false
+    },
+    {
+      "name": "pi05-flat-array",
+      "family": "pi05",
+      "target": {
+        "name": "nvidia/rtx4090d",
+        "compute_capability": [
+          8,
+          9
+        ]
+      },
+      "accepted": false
+    },
+    {
+      "name": "pi05-flat-null",
+      "family": "pi05",
+      "target": {
+        "name": "nvidia/rtx4090d",
+        "compute_capability": null
+      },
+      "accepted": false
+    },
+    {
+      "name": "pi05-flat-integer",
+      "family": "pi05",
+      "target": {
+        "name": "nvidia/rtx4090d",
+        "compute_capability": 89
+      },
+      "accepted": false
+    },
+    {
+      "name": "pi05-noncanonical-string",
+      "family": "pi05",
+      "target": {
+        "name": "nvidia/rtx4090d",
+        "compute_capability": "08.9"
+      },
+      "accepted": false
+    },
+    {
+      "name": "pi05-both-nested-valid",
+      "family": "pi05",
+      "target": {
+        "name": "nvidia/rtx4090d",
+        "compute_capability": "8.9",
+        "expected_metadata": {
+          "compute_capability": [
+            8,
+            9
+          ]
+        },
+        "actual_metadata": {
+          "compute_capability": [
+            8,
+            9
+          ]
+        }
+      },
+      "accepted": true
+    },
+    {
+      "name": "pi05-expected_metadata-wrong",
+      "family": "pi05",
+      "target": {
+        "name": "nvidia/rtx4090d",
+        "compute_capability": "8.9",
+        "expected_metadata": {
+          "compute_capability": [
+            11,
+            0
+          ]
+        }
+      },
+      "accepted": false
+    },
+    {
+      "name": "pi05-expected_metadata-string",
+      "family": "pi05",
+      "target": {
+        "name": "nvidia/rtx4090d",
+        "compute_capability": "8.9",
+        "expected_metadata": {
+          "compute_capability": "8.9"
+        }
+      },
+      "accepted": false
+    },
+    {
+      "name": "pi05-expected_metadata-boolean",
+      "family": "pi05",
+      "target": {
+        "name": "nvidia/rtx4090d",
+        "compute_capability": "8.9",
+        "expected_metadata": {
+          "compute_capability": [
+            8,
+            true
+          ]
+        }
+      },
+      "accepted": false
+    },
+    {
+      "name": "pi05-expected_metadata-null",
+      "family": "pi05",
+      "target": {
+        "name": "nvidia/rtx4090d",
+        "compute_capability": "8.9",
+        "expected_metadata": {
+          "compute_capability": null
+        }
+      },
+      "accepted": false
+    },
+    {
+      "name": "pi05-expected_metadata-not-object",
+      "family": "pi05",
+      "target": {
+        "name": "nvidia/rtx4090d",
+        "compute_capability": "8.9",
+        "expected_metadata": "8.9"
+      },
+      "accepted": false
+    },
+    {
+      "name": "pi05-actual_metadata-wrong",
+      "family": "pi05",
+      "target": {
+        "name": "nvidia/rtx4090d",
+        "compute_capability": "8.9",
+        "actual_metadata": {
+          "compute_capability": [
+            11,
+            0
+          ]
+        }
+      },
+      "accepted": false
+    },
+    {
+      "name": "pi05-actual_metadata-string",
+      "family": "pi05",
+      "target": {
+        "name": "nvidia/rtx4090d",
+        "compute_capability": "8.9",
+        "actual_metadata": {
+          "compute_capability": "8.9"
+        }
+      },
+      "accepted": false
+    },
+    {
+      "name": "pi05-actual_metadata-boolean",
+      "family": "pi05",
+      "target": {
+        "name": "nvidia/rtx4090d",
+        "compute_capability": "8.9",
+        "actual_metadata": {
+          "compute_capability": [
+            8,
+            true
+          ]
+        }
+      },
+      "accepted": false
+    },
+    {
+      "name": "pi05-actual_metadata-null",
+      "family": "pi05",
+      "target": {
+        "name": "nvidia/rtx4090d",
+        "compute_capability": "8.9",
+        "actual_metadata": {
+          "compute_capability": null
+        }
+      },
+      "accepted": false
+    },
+    {
+      "name": "pi05-actual_metadata-not-object",
+      "family": "pi05",
+      "target": {
+        "name": "nvidia/rtx4090d",
+        "compute_capability": "8.9",
+        "actual_metadata": "8.9"
+      },
+      "accepted": false
+    },
+    {
+      "name": "pi05-conflicting-metadata",
+      "family": "pi05",
+      "target": {
+        "name": "nvidia/rtx4090d",
+        "compute_capability": "8.9",
+        "expected_metadata": {
+          "compute_capability": [
+            8,
+            9
+          ]
+        },
+        "actual_metadata": {
+          "compute_capability": [
+            11,
+            0
+          ]
+        }
+      },
+      "accepted": false
+    },
+    {
+      "name": "pi05-unknown-product",
+      "family": "pi05",
+      "target": {
+        "name": "nvidia/unknown",
+        "compute_capability": "8.9"
+      },
+      "accepted": false
+    },
+    {
+      "name": "pi05-thor-flat-string",
+      "family": "pi05",
+      "target": {
+        "name": "nvidia/thor",
+        "compute_capability": "11.0"
+      },
+      "accepted": true
+    },
+    {
+      "name": "dm05-thor-flat-string",
+      "family": "dm05",
+      "target": {
+        "name": "nvidia/thor",
+        "compute_capability": "11.0"
+      },
+      "accepted": true
+    }
+  ]
+}

@@ -1,0 +1,137 @@
+{
+  "checkpoints": {
+    "dm1-3view-midtrain-ecot10-6000": {
+      "directory": "checkpoint-6000",
+      "weights_sha256": "50308caf259a0daad51c87037279b4915ab5099d3d8410747f6a2d73c6fbdd3c",
+      "metadata": {
+        "config.json": "2cd07487f4416ec37bc938f6f19b5a35b4cd04093cba31630d9cbf9a9763e9c2",
+        "norm_stats.json": "e83c9c4b36e5510472b7d9548d9989f69c0bb616b3b1f35ac7de0986f4f2d124",
+        "tokenizer.json": "87a7830d63fcf43bf241c3c5242e96e62dd3fdc29224ca26fed8ea333db72de4"
+      },
+      "hf_metadata": {
+        "config.json": "5df53cbc765d233975b3ed815ab09fd4a915dbb640c376f99f79f3c249fd165a",
+        "norm_stats.json": "8d311a5976555b7c49efb596065d63b87197c4e3461ee1688309695ba77c8e53",
+        "tokenizer.json": "87a7830d63fcf43bf241c3c5242e96e62dd3fdc29224ca26fed8ea333db72de4"
+      },
+      "dm1_flash_metadata": {
+        "config.json": "c2934d9600cfdc449ca372349a1b18bdb7ba254233a1830b4ee86de76c332342",
+        "norm_stats.json": "8d311a5976555b7c49efb596065d63b87197c4e3461ee1688309695ba77c8e53",
+        "tokenizer.json": "87a7830d63fcf43bf241c3c5242e96e62dd3fdc29224ca26fed8ea333db72de4"
+      },
+      "public_processors": {
+        "hf_metadata": "2b4feba3739e2a3d6d10f5112d7c1b843c927335ab318861a28b1068cff7b3dd",
+        "dm1_flash_metadata": "e6a081b5ecefc7c2c596c1b462ee661dcc2115d3bf9b0709153e3702d3cb1b33"
+      },
+      "reference_metadata": {
+        "tokenizer_config.json": "e98f1901ac6f0adff67b1d540bfa0c36ac1a0cf59eb72ed78146ef89aafa1182",
+        "processor_config.json": "4a35fa8c5f6dcfc1be84024ef772d32e0955f6297c985f6e676b97e040ecf5f4",
+        "generation_config.json": "21e53024322d093be34f45a02e4f7f70a527e9d4c01d6be85c8dca5189ef1581",
+        "chat_template.jinja": "d5ddb788d5f3df12e32244954037eb535409d24eeb48c2429d7588af4e7b69a7"
+      }
+    },
+    "dm1-3view-120k": {
+      "directory": "checkpoint-120000",
+      "weights_sha256": "8dd21fd83dec6990a0ad419b08443cf2b1b82b3f093b247099a4f3e6eaf0a8a6",
+      "metadata": {
+        "config.json": "e7f17baccf51fabe6c17aadd8be7fd73780282fb6f2603e86ab08889fb36d8f8",
+        "norm_stats.json": "0ccab4431de187924fbf823528c43abe9a0c224ea654ba977689fb7b89b56b5a",
+        "tokenizer.json": "87a7830d63fcf43bf241c3c5242e96e62dd3fdc29224ca26fed8ea333db72de4"
+      }
+    }
+  },
+  "routing_keys": [
+    "NCCL_P2P_DISABLE",
+    "NCCL_P2P_LEVEL",
+    "NCCL_SHM_DISABLE",
+    "NCCL_NVLS_ENABLE",
+    "NCCL_ALGO",
+    "NCCL_PROTO",
+    "NCCL_MIN_NCHANNELS",
+    "NCCL_MAX_NCHANNELS",
+    "NCCL_CUMEM_ENABLE",
+    "NCCL_CUMEM_HOST_ENABLE",
+    "NCCL_TOPO_FILE",
+    "NCCL_CONF_FILE",
+    "NCCL_NET",
+    "NCCL_IB_DISABLE"
+  ],
+  "engines": {
+    "host": {
+      "engine_sha": "a2cc0735648356d9bbd3e80a5c69e0dad60282576e359cd023735a892d4b1aed",
+      "engine_revision": "0393567777395f6161cb0c6786ac3738e245a7f5e71bf90bc05e70dba53baa06",
+      "transport": "host"
+    },
+    "ipc": {
+      "engine_sha": "a2cc0735648356d9bbd3e80a5c69e0dad60282576e359cd023735a892d4b1aed",
+      "engine_revision": "0393567777395f6161cb0c6786ac3738e245a7f5e71bf90bc05e70dba53baa06",
+      "transport": "ipc"
+    },
+    "stripe": {
+      "engine_sha": "a2cc0735648356d9bbd3e80a5c69e0dad60282576e359cd023735a892d4b1aed",
+      "engine_revision": "0393567777395f6161cb0c6786ac3738e245a7f5e71bf90bc05e70dba53baa06",
+      "transport": "stripe"
+    },
+    "multi": {
+      "engine_sha": "a2cc0735648356d9bbd3e80a5c69e0dad60282576e359cd023735a892d4b1aed",
+      "engine_revision": "0393567777395f6161cb0c6786ac3738e245a7f5e71bf90bc05e70dba53baa06",
+      "transport": "multi"
+    }
+  },
+  "routes": {
+    "nvidia/rtx4090": {
+      "1": {
+        "cot": { "route": "R1C-6", "policy": -908, "vision": "prestack", "variant": "host", "profile_sha256": "2f44899d589caffe8d957c3c86adf087394731c534f062faaf748dc4161cdbfd" },
+        "nocot": { "route": "R1N-2", "policy": 0, "vision": "prestack", "variant": "host", "profile_sha256": "15e608576e4316edcc0ba1a2eb90f56d29885fc7c9d7a16434fb85ce9a30d110" }
+      },
+      "2": {
+        "cot": { "route": "03-earlier02", "policy": -8, "vision": "off", "variant": "host", "profile_sha256": "521e45531280ece3654016821d943060aa753a24f6e3656180f9044311d3c075" },
+        "nocot": { "route": "R2N-2", "policy": 0, "vision": "prestack", "variant": "host", "profile_sha256": "fb7af01e02fca2c648e58a4d2814d7187f3cdc727a516ea52837e67ee808cefd" }
+      },
+      "4": {
+        "cot": { "route": "03-G08", "policy": -908, "vision": "prestackfast", "variant": "host", "profile_sha256": "db34cf77a924098131970bcfec0df3302748ac975ce5c8aae5a227dd0901dfb1" },
+        "nocot": { "route": "R4WARM-2", "policy": 0, "vision": "prestackfast", "variant": "host", "profile_sha256": "493091b1ca4a18bc300d82b16aefc98f60cd988e848bab0289d34c3f0c644333" }
+      },
+      "8": {
+        "cot": { "route": "R8C04A-2", "policy": -908, "vision": "prestack", "variant": "host", "profile_sha256": "2e4cd45b066fbe69cd3c6f48af0ee3cd1a705185919222097fcaf67e9fbb491a" },
+        "nocot": { "route": "R8N-2", "policy": 0, "vision": "prestack", "variant": "host", "profile_sha256": "1811d21694a5cc5ba1d00883805d60cf64d8cc5a9fcd9408f46d9958397ed990" }
+      }
+    },
+    "nvidia/pro6000": {
+      "1": {
+        "cot": { "route": "P1CW-2", "policy": -908, "vision": "prestackfast", "variant": "host", "profile_sha256": "79e2393b71595330d6f1d868f0574afad5df9f66a84aff207a73778cc45bd408" },
+        "nocot": { "route": "P1NV-2", "policy": 0, "vision": "prestackringfast", "variant": "host", "profile_sha256": "c783eac5c18de41b795d76e38f7e77790ee20c11aeab43d02c333e41f358566e" }
+      },
+      "2": {
+        "cot": { "route": "P2CV-4", "policy": -2806, "vision": "prestackringfast", "variant": "host", "profile_sha256": "3f2406c8a806dcb80813dc06f3082465b56e5fd02cf83606d6c8e7b185e11898" },
+        "nocot": { "route": "P2NW-2", "policy": 0, "vision": "prestackringfast", "variant": "host", "profile_sha256": "d106900f70b136c82ae766be02efc92d8775be79f3ebaa7a06d074fb5b4fc0c9" }
+      },
+      "4": {
+        "cot": { "route": "03-G11", "policy": -908, "vision": "prestackfast", "variant": "host", "profile_sha256": "253e7eea33b1698ee5c8120b456845fd2fdc069015a0c14f53e219d27288e3e9" },
+        "nocot": { "route": "P4ON-3", "policy": 0, "vision": "prestackringoverlapfast", "variant": "host", "profile_sha256": "8946adb62f0295061dc027a20e99e8522a428dac948c5b938ad2c62798efaab7" }
+      },
+      "8": {
+        "cot": { "route": "P8CV-4", "policy": -2806, "vision": "prestackoverlap", "variant": "host", "profile_sha256": "9068b2274809e4f2282cace094ce4ed080d416e9c377b48a1ce34e1a8bdcd468" },
+        "nocot": { "route": "P8ON-3", "policy": 0, "vision": "prestackoverlap", "variant": "host", "profile_sha256": "814b8c656aec881521a3101bc0546ed92a623acb311f2dbad41011b9a273bffc" }
+      }
+    },
+    "nvidia/h100": {
+      "1": {
+        "cot": { "route": "H1P2U9FFN-2", "policy": -2304, "vision": "off", "variant": "host", "profile_sha256": "41ae543f15c9d5f360647eb01027123c8191424a0e7448462730938990fc0e83" },
+        "nocot": { "route": "H1N04V-3", "policy": 0, "vision": "prestackfast", "variant": "host", "profile_sha256": "ccdce3f58ba5988baf1dfdc2e48044cdf4462cd84c5975915b7695d3fcc8b7ea" }
+      },
+      "2": {
+        "cot": { "route": "H2C04V-3", "policy": -2206, "vision": "prestackfast", "variant": "ipc", "profile_sha256": "a324a850f7537243671f468fdec9e569c761c5d53ccc6111942d42423d01db5b" },
+        "nocot": { "route": "H2N04V-3", "policy": 0, "vision": "prestackfast", "variant": "ipc", "profile_sha256": "af2e18c721d8b5a4caa49481b76887cad1efbee8dc45c94c0233004029eb7ea1" }
+      },
+      "4": {
+        "cot": { "route": "H4C04S-2", "policy": -908, "vision": "prestackfast", "variant": "stripe", "profile_sha256": "56f2a879d1ef257fb89ae1f8752292244e89498b7db9c0f7c2e17cca464fd488" },
+        "nocot": { "route": "H4N04S-2", "policy": 0, "vision": "prefetch", "variant": "stripe", "profile_sha256": "dfbebc645a6b8ab30738f3b841b11e7bff833166ea2251edfd135ff654d6afab" }
+      },
+      "8": {
+        "cot": { "route": "H8C04A-2", "policy": -908, "vision": "prefetch", "variant": "multi", "profile_sha256": "3c8ca5459a5571596a27b8777e766006bdec76e5f9d6e0e56ea43457fa827979" },
+        "nocot": { "route": "03-G02", "policy": 0, "vision": "off", "variant": "multi", "profile_sha256": "430e593b97f8c11cc70f872827d5ef6b52d9d66038a1de4d830f888ee48546f2" }
+      }
+    }
+  },
+  "source_revision": "d61f36306373dbe7762d93f56f17382204aa31d7"
+}

@@ -1,0 +1,59 @@
+[package]
+name = "dexinf-model-pi05"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish = false
+build = "build.rs"
+
+[features]
+default = []
+paired-noise = ["dep:sha2", "dep:serde_json"]
+libtorch-runtime = []
+model-runtime = ["dep:memmap2", "dep:safetensors", "dep:sha2", "dep:serde_json"]
+capture-failure-test = ["model-runtime"]
+tokenizer-runtime = ["dep:serde_json"]
+policy-runtime = ["paired-noise", "model-runtime", "tokenizer-runtime", "dep:anyhow", "dep:base64", "dep:dexinf-core", "dep:image", "dep:rayon"]
+
+[dependencies]
+memmap2 = { version = "0.9", optional = true }
+safetensors = { version = "0.8", optional = true }
+sha2 = { version = "0.10", optional = true }
+serde_json = { version = "1", optional = true }
+anyhow = { version = "1.0", optional = true }
+base64 = { version = "0.13", optional = true }
+dexinf-core = { path = "../dexinf-core", optional = true }
+image = { version = "0.25", default-features = false, features = ["jpeg", "png"], optional = true }
+rayon = { version = "1.12", optional = true }
+
+[[bin]]
+name = "dexinf-pi05-vision-probe"
+path = "src/bin/vision_probe.rs"
+required-features = ["libtorch-runtime"]
+
+[[bin]]
+name = "dexinf-pi05-model-probe"
+path = "src/bin/model_probe.rs"
+required-features = ["model-runtime"]
+
+[[bin]]
+name = "dexinf-pi05-tokenizer-probe"
+path = "src/bin/tokenizer_probe.rs"
+required-features = ["tokenizer-runtime"]
+
+[[bin]]
+name = "dexinf-pi05-tokenizer-bench"
+path = "src/bin/tokenizer_bench.rs"
+required-features = ["tokenizer-runtime"]
+
+[[bin]]
+name = "dexinf-pi05-policy-probe"
+path = "src/bin/policy_probe.rs"
+required-features = ["policy-runtime"]
+
+[[bin]]
+name = "dexinf-pi05-noise-probe"
+path = "src/bin/noise_probe.rs"
+required-features = ["paired-noise"]

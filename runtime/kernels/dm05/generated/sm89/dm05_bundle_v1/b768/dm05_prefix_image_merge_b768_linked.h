@@ -1,0 +1,12 @@
+#include <cuda.h>
+
+CUresult dm05_prefix_image_merge_b768_262144x768x2560x1024x1024_warps8xstages3(CUstream stream, CUdeviceptr input_ids_ptr, CUdeviceptr image_features_ptr, CUdeviceptr inputs_embeds_ptr);
+void load_dm05_prefix_image_merge_b768_262144x768x2560x1024x1024_warps8xstages3();
+void unload_dm05_prefix_image_merge_b768_262144x768x2560x1024x1024_warps8xstages3();
+
+int dm05_prefix_image_merge_b768_get_num_algos(void);
+
+CUresult dm05_prefix_image_merge_b768_default(CUstream stream, CUdeviceptr input_ids_ptr, CUdeviceptr image_features_ptr, CUdeviceptr inputs_embeds_ptr);
+CUresult dm05_prefix_image_merge_b768(CUstream stream, CUdeviceptr input_ids_ptr, CUdeviceptr image_features_ptr, CUdeviceptr inputs_embeds_ptr, int algo_id);
+void load_dm05_prefix_image_merge_b768();
+void unload_dm05_prefix_image_merge_b768();

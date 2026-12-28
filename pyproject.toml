@@ -1,0 +1,49 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dexinf"
+version = "0.1.0"
+description = "Dexmal VLA native inference and SnapFlow distillation tools"
+readme = "README.md"
+license = {file = "LICENSE"}
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.24", "Pillow>=10", "requests>=2.31"]
+
+[project.urls]
+Repository = "https://github.com/dexmal/dexinf"
+
+[project.optional-dependencies]
+hub = ["huggingface-hub>=0.24"]
+pi05 = ["sentencepiece>=0.2"]
+train = ["torch>=2.6", "safetensors>=0.4"]
+dev = ["pytest>=8", "build>=1", "Flask>=3"]
+style = ["ruff==0.14.2", "clang-format==18.1.8", "pre-commit==4.3.0"]
+
+[tool.setuptools]
+include-package-data = false
+
+[tool.setuptools.packages.find]
+include = [
+    "dexinf", "dexinf.*",
+    "tools", "tools.diagnostics", "tools.scripts", "tools.scripts.eval", "tools.scripts.native",
+    "runtime", "runtime.native", "runtime.native.common.cuda", "runtime.native.dm1",
+    "runtime.native.pi05", "runtime.kernels.dm05",
+]
+
+[tool.setuptools.package-data]
+"dexinf" = ["targets.json"]
+"dexinf.models.dm1" = ["reference.json"]
+"dexinf.models.dm05" = ["definitions/*.json", "recipes/*.json"]
+"dexinf.models.pi05" = ["definitions/*.json", "inventories/*.json"]
+"dexinf.contracts" = ["schemas/*.json"]
+"dexinf.evaluation" = ["protocols/*.json"]
+"runtime.native.dm1" = ["CMakeLists.txt", "compile_prefill.py", "*.cc", "*.cu", "*.h", "tests/*.cc"]
+"runtime.native.pi05" = ["*.cu", "*.cuh", "*.c", "*.h", "*.cc", "README.md"]
+"runtime.native.common.cuda" = ["src/*.cpp", "include/dexinf/cuda/*.h"]
+"runtime.kernels.dm05" = ["profiles/*.json", "cuda/*.cu", "cuda/thor/*.cu"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"

@@ -1,0 +1,129 @@
+# Ubuntu corresponding source for Dexinf runtime 0.1.0
+
+Platform `linux/amd64`
+
+| OCI object | Digest |
+| --- | --- |
+| Image index | `sha256:40b30b7451cb3b19910e8eca384c0ef35814b3ef0d9d7868e2c279f43f3ac299` |
+| Platform manifest | `sha256:d0da4833324fe500e1ed0488b1165f95f9b68003304b9902eb1b6eba0aa68e61` |
+
+The Ubuntu source links open the exact package version on Launchpad. Use the files in the Downloads section to retrieve the upstream source, Ubuntu packaging and patches, and the signed `.dsc` metadata.
+
+| Installed binary | Binary version | Ubuntu source package and version |
+| --- | --- | --- |
+| `apt` | `2.8.4ubuntu0.1` | [apt 2.8.4ubuntu0.1](https://launchpad.net/ubuntu/+source/apt/2.8.4ubuntu0.1) |
+| `base-files` | `13ubuntu10.5` | [base-files 13ubuntu10.5](https://launchpad.net/ubuntu/+source/base-files/13ubuntu10.5) |
+| `base-passwd` | `3.6.3build1` | [base-passwd 3.6.3build1](https://launchpad.net/ubuntu/+source/base-passwd/3.6.3build1) |
+| `bash` | `5.2.21-2ubuntu4` | [bash 5.2.21-2ubuntu4](https://launchpad.net/ubuntu/+source/bash/5.2.21-2ubuntu4) |
+| `binutils` | `2.42-4ubuntu2.12` | [binutils 2.42-4ubuntu2.12](https://launchpad.net/ubuntu/+source/binutils/2.42-4ubuntu2.12) |
+| `binutils-common:amd64` | `2.42-4ubuntu2.12` | [binutils 2.42-4ubuntu2.12](https://launchpad.net/ubuntu/+source/binutils/2.42-4ubuntu2.12) |
+| `binutils-x86-64-linux-gnu` | `2.42-4ubuntu2.12` | [binutils 2.42-4ubuntu2.12](https://launchpad.net/ubuntu/+source/binutils/2.42-4ubuntu2.12) |
+| `bsdutils` | `1:2.39.3-9ubuntu6.7` | [util-linux 2.39.3-9ubuntu6.7](https://launchpad.net/ubuntu/+source/util-linux/2.39.3-9ubuntu6.7) |
+| `coreutils` | `9.4-3ubuntu6.3` | [coreutils 9.4-3ubuntu6.3](https://launchpad.net/ubuntu/+source/coreutils/9.4-3ubuntu6.3) |
+| `dash` | `0.5.12-6ubuntu5` | [dash 0.5.12-6ubuntu5](https://launchpad.net/ubuntu/+source/dash/0.5.12-6ubuntu5) |
+| `debconf` | `1.5.86ubuntu1` | [debconf 1.5.86ubuntu1](https://launchpad.net/ubuntu/+source/debconf/1.5.86ubuntu1) |
+| `debianutils` | `5.17build1` | [debianutils 5.17build1](https://launchpad.net/ubuntu/+source/debianutils/5.17build1) |
+| `diffutils` | `1:3.10-1ubuntu0.1` | [diffutils 1:3.10-1ubuntu0.1](https://launchpad.net/ubuntu/+source/diffutils/1%3A3.10-1ubuntu0.1) |
+| `dpkg` | `1.22.6ubuntu6.6` | [dpkg 1.22.6ubuntu6.6](https://launchpad.net/ubuntu/+source/dpkg/1.22.6ubuntu6.6) |
+| `e2fsprogs` | `1.47.0-2.4~exp1ubuntu4.1` | [e2fsprogs 1.47.0-2.4~exp1ubuntu4.1](https://launchpad.net/ubuntu/+source/e2fsprogs/1.47.0-2.4~exp1ubuntu4.1) |
+| `findutils` | `4.9.0-5build1` | [findutils 4.9.0-5build1](https://launchpad.net/ubuntu/+source/findutils/4.9.0-5build1) |
+| `gcc-14-base:amd64` | `14.2.0-4ubuntu2~24.04.2` | [gcc-14 14.2.0-4ubuntu2~24.04.2](https://launchpad.net/ubuntu/+source/gcc-14/14.2.0-4ubuntu2~24.04.2) |
+| `gpgv` | `2.4.4-2ubuntu17.7` | [gnupg2 2.4.4-2ubuntu17.7](https://launchpad.net/ubuntu/+source/gnupg2/2.4.4-2ubuntu17.7) |
+| `grep` | `3.11-4build1` | [grep 3.11-4build1](https://launchpad.net/ubuntu/+source/grep/3.11-4build1) |
+| `gzip` | `1.12-1ubuntu3.2` | [gzip 1.12-1ubuntu3.2](https://launchpad.net/ubuntu/+source/gzip/1.12-1ubuntu3.2) |
+| `hostname` | `3.23+nmu2ubuntu2` | [hostname 3.23+nmu2ubuntu2](https://launchpad.net/ubuntu/+source/hostname/3.23%2Bnmu2ubuntu2) |
+| `init-system-helpers` | `1.66ubuntu1` | [init-system-helpers 1.66ubuntu1](https://launchpad.net/ubuntu/+source/init-system-helpers/1.66ubuntu1) |
+| `libacl1:amd64` | `2.3.2-1build1.1` | [acl 2.3.2-1build1.1](https://launchpad.net/ubuntu/+source/acl/2.3.2-1build1.1) |
+| `libapt-pkg6.0t64:amd64` | `2.8.4ubuntu0.1` | [apt 2.8.4ubuntu0.1](https://launchpad.net/ubuntu/+source/apt/2.8.4ubuntu0.1) |
+| `libassuan0:amd64` | `2.5.6-1build1` | [libassuan 2.5.6-1build1](https://launchpad.net/ubuntu/+source/libassuan/2.5.6-1build1) |
+| `libattr1:amd64` | `1:2.5.2-1ubuntu0.1` | [attr 1:2.5.2-1ubuntu0.1](https://launchpad.net/ubuntu/+source/attr/1%3A2.5.2-1ubuntu0.1) |
+| `libaudit-common` | `1:3.1.2-2.1ubuntu0.1` | [audit 1:3.1.2-2.1ubuntu0.1](https://launchpad.net/ubuntu/+source/audit/1%3A3.1.2-2.1ubuntu0.1) |
+| `libaudit1:amd64` | `1:3.1.2-2.1ubuntu0.1` | [audit 1:3.1.2-2.1ubuntu0.1](https://launchpad.net/ubuntu/+source/audit/1%3A3.1.2-2.1ubuntu0.1) |
+| `libbinutils:amd64` | `2.42-4ubuntu2.12` | [binutils 2.42-4ubuntu2.12](https://launchpad.net/ubuntu/+source/binutils/2.42-4ubuntu2.12) |
+| `libblkid1:amd64` | `2.39.3-9ubuntu6.7` | [util-linux 2.39.3-9ubuntu6.7](https://launchpad.net/ubuntu/+source/util-linux/2.39.3-9ubuntu6.7) |
+| `libbz2-1.0:amd64` | `1.0.8-5.1ubuntu0.1` | [bzip2 1.0.8-5.1ubuntu0.1](https://launchpad.net/ubuntu/+source/bzip2/1.0.8-5.1ubuntu0.1) |
+| `libc-bin` | `2.39-0ubuntu8.13` | [glibc 2.39-0ubuntu8.13](https://launchpad.net/ubuntu/+source/glibc/2.39-0ubuntu8.13) |
+| `libc6:amd64` | `2.39-0ubuntu8.13` | [glibc 2.39-0ubuntu8.13](https://launchpad.net/ubuntu/+source/glibc/2.39-0ubuntu8.13) |
+| `libcap-ng0:amd64` | `0.8.4-2build2` | [libcap-ng 0.8.4-2build2](https://launchpad.net/ubuntu/+source/libcap-ng/0.8.4-2build2) |
+| `libcap2:amd64` | `1:2.66-5ubuntu2.4` | [libcap2 1:2.66-5ubuntu2.4](https://launchpad.net/ubuntu/+source/libcap2/1%3A2.66-5ubuntu2.4) |
+| `libcom-err2:amd64` | `1.47.0-2.4~exp1ubuntu4.1` | [e2fsprogs 1.47.0-2.4~exp1ubuntu4.1](https://launchpad.net/ubuntu/+source/e2fsprogs/1.47.0-2.4~exp1ubuntu4.1) |
+| `libcrypt1:amd64` | `1:4.4.36-4build1` | [libxcrypt 1:4.4.36-4build1](https://launchpad.net/ubuntu/+source/libxcrypt/1%3A4.4.36-4build1) |
+| `libctf-nobfd0:amd64` | `2.42-4ubuntu2.12` | [binutils 2.42-4ubuntu2.12](https://launchpad.net/ubuntu/+source/binutils/2.42-4ubuntu2.12) |
+| `libctf0:amd64` | `2.42-4ubuntu2.12` | [binutils 2.42-4ubuntu2.12](https://launchpad.net/ubuntu/+source/binutils/2.42-4ubuntu2.12) |
+| `libdb5.3t64:amd64` | `5.3.28+dfsg2-7` | [db5.3 5.3.28+dfsg2-7](https://launchpad.net/ubuntu/+source/db5.3/5.3.28%2Bdfsg2-7) |
+| `libdebconfclient0:amd64` | `0.271ubuntu3` | [cdebconf 0.271ubuntu3](https://launchpad.net/ubuntu/+source/cdebconf/0.271ubuntu3) |
+| `libexpat1:amd64` | `2.6.1-2ubuntu0.10` | [expat 2.6.1-2ubuntu0.10](https://launchpad.net/ubuntu/+source/expat/2.6.1-2ubuntu0.10) |
+| `libext2fs2t64:amd64` | `1.47.0-2.4~exp1ubuntu4.1` | [e2fsprogs 1.47.0-2.4~exp1ubuntu4.1](https://launchpad.net/ubuntu/+source/e2fsprogs/1.47.0-2.4~exp1ubuntu4.1) |
+| `libffi8:amd64` | `3.4.6-1build1` | [libffi 3.4.6-1build1](https://launchpad.net/ubuntu/+source/libffi/3.4.6-1build1) |
+| `libgcc-s1:amd64` | `14.2.0-4ubuntu2~24.04.2` | [gcc-14 14.2.0-4ubuntu2~24.04.2](https://launchpad.net/ubuntu/+source/gcc-14/14.2.0-4ubuntu2~24.04.2) |
+| `libgcrypt20:amd64` | `1.10.3-2ubuntu0.2` | [libgcrypt20 1.10.3-2ubuntu0.2](https://launchpad.net/ubuntu/+source/libgcrypt20/1.10.3-2ubuntu0.2) |
+| `libgmp10:amd64` | `2:6.3.0+dfsg-2ubuntu6.1` | [gmp 2:6.3.0+dfsg-2ubuntu6.1](https://launchpad.net/ubuntu/+source/gmp/2%3A6.3.0%2Bdfsg-2ubuntu6.1) |
+| `libgnutls30t64:amd64` | `3.8.3-1.1ubuntu3.6` | [gnutls28 3.8.3-1.1ubuntu3.6](https://launchpad.net/ubuntu/+source/gnutls28/3.8.3-1.1ubuntu3.6) |
+| `libgomp1:amd64` | `14.2.0-4ubuntu2~24.04.2` | [gcc-14 14.2.0-4ubuntu2~24.04.2](https://launchpad.net/ubuntu/+source/gcc-14/14.2.0-4ubuntu2~24.04.2) |
+| `libgpg-error0:amd64` | `1.47-3build2.1` | [libgpg-error 1.47-3build2.1](https://launchpad.net/ubuntu/+source/libgpg-error/1.47-3build2.1) |
+| `libgprofng0:amd64` | `2.42-4ubuntu2.12` | [binutils 2.42-4ubuntu2.12](https://launchpad.net/ubuntu/+source/binutils/2.42-4ubuntu2.12) |
+| `libhogweed6t64:amd64` | `3.9.1-2.2build1.1` | [nettle 3.9.1-2.2build1.1](https://launchpad.net/ubuntu/+source/nettle/3.9.1-2.2build1.1) |
+| `libidn2-0:amd64` | `2.3.7-2build1.1` | [libidn2 2.3.7-2build1.1](https://launchpad.net/ubuntu/+source/libidn2/2.3.7-2build1.1) |
+| `libjansson4:amd64` | `2.14-2build2` | [jansson 2.14-2build2](https://launchpad.net/ubuntu/+source/jansson/2.14-2build2) |
+| `liblz4-1:amd64` | `1.9.4-1build1.1` | [lz4 1.9.4-1build1.1](https://launchpad.net/ubuntu/+source/lz4/1.9.4-1build1.1) |
+| `liblzma5:amd64` | `5.6.1+really5.4.5-1ubuntu0.4` | [xz-utils 5.6.1+really5.4.5-1ubuntu0.4](https://launchpad.net/ubuntu/+source/xz-utils/5.6.1%2Breally5.4.5-1ubuntu0.4) |
+| `libmd0:amd64` | `1.1.0-2build1.1` | [libmd 1.1.0-2build1.1](https://launchpad.net/ubuntu/+source/libmd/1.1.0-2build1.1) |
+| `libmount1:amd64` | `2.39.3-9ubuntu6.7` | [util-linux 2.39.3-9ubuntu6.7](https://launchpad.net/ubuntu/+source/util-linux/2.39.3-9ubuntu6.7) |
+| `libncursesw6:amd64` | `6.4+20240113-1ubuntu2.2` | [ncurses 6.4+20240113-1ubuntu2.2](https://launchpad.net/ubuntu/+source/ncurses/6.4%2B20240113-1ubuntu2.2) |
+| `libnettle8t64:amd64` | `3.9.1-2.2build1.1` | [nettle 3.9.1-2.2build1.1](https://launchpad.net/ubuntu/+source/nettle/3.9.1-2.2build1.1) |
+| `libnpth0t64:amd64` | `1.6-3.1build1` | [npth 1.6-3.1build1](https://launchpad.net/ubuntu/+source/npth/1.6-3.1build1) |
+| `libp11-kit0:amd64` | `0.25.3-4ubuntu2.2` | [p11-kit 0.25.3-4ubuntu2.2](https://launchpad.net/ubuntu/+source/p11-kit/0.25.3-4ubuntu2.2) |
+| `libpam-modules-bin` | `1.5.3-5ubuntu5.7` | [pam 1.5.3-5ubuntu5.7](https://launchpad.net/ubuntu/+source/pam/1.5.3-5ubuntu5.7) |
+| `libpam-modules:amd64` | `1.5.3-5ubuntu5.7` | [pam 1.5.3-5ubuntu5.7](https://launchpad.net/ubuntu/+source/pam/1.5.3-5ubuntu5.7) |
+| `libpam-runtime` | `1.5.3-5ubuntu5.7` | [pam 1.5.3-5ubuntu5.7](https://launchpad.net/ubuntu/+source/pam/1.5.3-5ubuntu5.7) |
+| `libpam0g:amd64` | `1.5.3-5ubuntu5.7` | [pam 1.5.3-5ubuntu5.7](https://launchpad.net/ubuntu/+source/pam/1.5.3-5ubuntu5.7) |
+| `libpcre2-8-0:amd64` | `10.42-4ubuntu2.2` | [pcre2 10.42-4ubuntu2.2](https://launchpad.net/ubuntu/+source/pcre2/10.42-4ubuntu2.2) |
+| `libproc2-0:amd64` | `2:4.0.4-4ubuntu3.3` | [procps 2:4.0.4-4ubuntu3.3](https://launchpad.net/ubuntu/+source/procps/2%3A4.0.4-4ubuntu3.3) |
+| `libpython3-stdlib:amd64` | `3.12.3-0ubuntu2.1` | [python3-defaults 3.12.3-0ubuntu2.1](https://launchpad.net/ubuntu/+source/python3-defaults/3.12.3-0ubuntu2.1) |
+| `libpython3.12-minimal:amd64` | `3.12.3-1ubuntu0.19` | [python3.12 3.12.3-1ubuntu0.19](https://launchpad.net/ubuntu/+source/python3.12/3.12.3-1ubuntu0.19) |
+| `libpython3.12-stdlib:amd64` | `3.12.3-1ubuntu0.19` | [python3.12 3.12.3-1ubuntu0.19](https://launchpad.net/ubuntu/+source/python3.12/3.12.3-1ubuntu0.19) |
+| `libreadline8t64:amd64` | `8.2-4build1` | [readline 8.2-4build1](https://launchpad.net/ubuntu/+source/readline/8.2-4build1) |
+| `libseccomp2:amd64` | `2.5.5-1ubuntu3.1` | [libseccomp 2.5.5-1ubuntu3.1](https://launchpad.net/ubuntu/+source/libseccomp/2.5.5-1ubuntu3.1) |
+| `libselinux1:amd64` | `3.5-2ubuntu2.1` | [libselinux 3.5-2ubuntu2.1](https://launchpad.net/ubuntu/+source/libselinux/3.5-2ubuntu2.1) |
+| `libsemanage-common` | `3.5-1build5` | [libsemanage 3.5-1build5](https://launchpad.net/ubuntu/+source/libsemanage/3.5-1build5) |
+| `libsemanage2:amd64` | `3.5-1build5` | [libsemanage 3.5-1build5](https://launchpad.net/ubuntu/+source/libsemanage/3.5-1build5) |
+| `libsepol2:amd64` | `3.5-2build1` | [libsepol 3.5-2build1](https://launchpad.net/ubuntu/+source/libsepol/3.5-2build1) |
+| `libsframe1:amd64` | `2.42-4ubuntu2.12` | [binutils 2.42-4ubuntu2.12](https://launchpad.net/ubuntu/+source/binutils/2.42-4ubuntu2.12) |
+| `libsmartcols1:amd64` | `2.39.3-9ubuntu6.7` | [util-linux 2.39.3-9ubuntu6.7](https://launchpad.net/ubuntu/+source/util-linux/2.39.3-9ubuntu6.7) |
+| `libsqlite3-0:amd64` | `3.45.1-1ubuntu2.12` | [sqlite3 3.45.1-1ubuntu2.12](https://launchpad.net/ubuntu/+source/sqlite3/3.45.1-1ubuntu2.12) |
+| `libss2:amd64` | `1.47.0-2.4~exp1ubuntu4.1` | [e2fsprogs 1.47.0-2.4~exp1ubuntu4.1](https://launchpad.net/ubuntu/+source/e2fsprogs/1.47.0-2.4~exp1ubuntu4.1) |
+| `libssl3t64:amd64` | `3.0.13-0ubuntu3.18` | [openssl 3.0.13-0ubuntu3.18](https://launchpad.net/ubuntu/+source/openssl/3.0.13-0ubuntu3.18) |
+| `libstdc++6:amd64` | `14.2.0-4ubuntu2~24.04.2` | [gcc-14 14.2.0-4ubuntu2~24.04.2](https://launchpad.net/ubuntu/+source/gcc-14/14.2.0-4ubuntu2~24.04.2) |
+| `libsystemd0:amd64` | `255.4-1ubuntu8.19` | [systemd 255.4-1ubuntu8.19](https://launchpad.net/ubuntu/+source/systemd/255.4-1ubuntu8.19) |
+| `libtasn1-6:amd64` | `4.19.0-3ubuntu0.24.04.2` | [libtasn1-6 4.19.0-3ubuntu0.24.04.2](https://launchpad.net/ubuntu/+source/libtasn1-6/4.19.0-3ubuntu0.24.04.2) |
+| `libtinfo6:amd64` | `6.4+20240113-1ubuntu2.2` | [ncurses 6.4+20240113-1ubuntu2.2](https://launchpad.net/ubuntu/+source/ncurses/6.4%2B20240113-1ubuntu2.2) |
+| `libudev1:amd64` | `255.4-1ubuntu8.19` | [systemd 255.4-1ubuntu8.19](https://launchpad.net/ubuntu/+source/systemd/255.4-1ubuntu8.19) |
+| `libunistring5:amd64` | `1.1-2build1.1` | [libunistring 1.1-2build1.1](https://launchpad.net/ubuntu/+source/libunistring/1.1-2build1.1) |
+| `libuuid1:amd64` | `2.39.3-9ubuntu6.7` | [util-linux 2.39.3-9ubuntu6.7](https://launchpad.net/ubuntu/+source/util-linux/2.39.3-9ubuntu6.7) |
+| `libxxhash0:amd64` | `0.8.2-2build1` | [xxhash 0.8.2-2build1](https://launchpad.net/ubuntu/+source/xxhash/0.8.2-2build1) |
+| `libzstd1:amd64` | `1.5.5+dfsg2-2ubuntu0.1` | [libzstd 1.5.5+dfsg2-2ubuntu0.1](https://launchpad.net/ubuntu/+source/libzstd/1.5.5%2Bdfsg2-2ubuntu0.1) |
+| `login` | `1:4.13+dfsg1-4ubuntu3.2` | [shadow 1:4.13+dfsg1-4ubuntu3.2](https://launchpad.net/ubuntu/+source/shadow/1%3A4.13%2Bdfsg1-4ubuntu3.2) |
+| `logsave` | `1.47.0-2.4~exp1ubuntu4.1` | [e2fsprogs 1.47.0-2.4~exp1ubuntu4.1](https://launchpad.net/ubuntu/+source/e2fsprogs/1.47.0-2.4~exp1ubuntu4.1) |
+| `mawk` | `1.3.4.20240123-1build1` | [mawk 1.3.4.20240123-1build1](https://launchpad.net/ubuntu/+source/mawk/1.3.4.20240123-1build1) |
+| `media-types` | `10.1.0` | [media-types 10.1.0](https://launchpad.net/ubuntu/+source/media-types/10.1.0) |
+| `mount` | `2.39.3-9ubuntu6.7` | [util-linux 2.39.3-9ubuntu6.7](https://launchpad.net/ubuntu/+source/util-linux/2.39.3-9ubuntu6.7) |
+| `ncurses-base` | `6.4+20240113-1ubuntu2.2` | [ncurses 6.4+20240113-1ubuntu2.2](https://launchpad.net/ubuntu/+source/ncurses/6.4%2B20240113-1ubuntu2.2) |
+| `ncurses-bin` | `6.4+20240113-1ubuntu2.2` | [ncurses 6.4+20240113-1ubuntu2.2](https://launchpad.net/ubuntu/+source/ncurses/6.4%2B20240113-1ubuntu2.2) |
+| `netbase` | `6.4` | [netbase 6.4](https://launchpad.net/ubuntu/+source/netbase/6.4) |
+| `passwd` | `1:4.13+dfsg1-4ubuntu3.2` | [shadow 1:4.13+dfsg1-4ubuntu3.2](https://launchpad.net/ubuntu/+source/shadow/1%3A4.13%2Bdfsg1-4ubuntu3.2) |
+| `perl-base` | `5.38.2-3.2ubuntu0.7` | [perl 5.38.2-3.2ubuntu0.7](https://launchpad.net/ubuntu/+source/perl/5.38.2-3.2ubuntu0.7) |
+| `procps` | `2:4.0.4-4ubuntu3.3` | [procps 2:4.0.4-4ubuntu3.3](https://launchpad.net/ubuntu/+source/procps/2%3A4.0.4-4ubuntu3.3) |
+| `python3` | `3.12.3-0ubuntu2.1` | [python3-defaults 3.12.3-0ubuntu2.1](https://launchpad.net/ubuntu/+source/python3-defaults/3.12.3-0ubuntu2.1) |
+| `python3-minimal` | `3.12.3-0ubuntu2.1` | [python3-defaults 3.12.3-0ubuntu2.1](https://launchpad.net/ubuntu/+source/python3-defaults/3.12.3-0ubuntu2.1) |
+| `python3.12` | `3.12.3-1ubuntu0.19` | [python3.12 3.12.3-1ubuntu0.19](https://launchpad.net/ubuntu/+source/python3.12/3.12.3-1ubuntu0.19) |
+| `python3.12-minimal` | `3.12.3-1ubuntu0.19` | [python3.12 3.12.3-1ubuntu0.19](https://launchpad.net/ubuntu/+source/python3.12/3.12.3-1ubuntu0.19) |
+| `readline-common` | `8.2-4build1` | [readline 8.2-4build1](https://launchpad.net/ubuntu/+source/readline/8.2-4build1) |
+| `sed` | `4.9-2ubuntu0.24.04.1` | [sed 4.9-2ubuntu0.24.04.1](https://launchpad.net/ubuntu/+source/sed/4.9-2ubuntu0.24.04.1) |
+| `sensible-utils` | `0.0.22` | [sensible-utils 0.0.22](https://launchpad.net/ubuntu/+source/sensible-utils/0.0.22) |
+| `sysvinit-utils` | `3.08-6ubuntu3` | [sysvinit 3.08-6ubuntu3](https://launchpad.net/ubuntu/+source/sysvinit/3.08-6ubuntu3) |
+| `tar` | `1.35+dfsg-3ubuntu0.5` | [tar 1.35+dfsg-3ubuntu0.5](https://launchpad.net/ubuntu/+source/tar/1.35%2Bdfsg-3ubuntu0.5) |
+| `tzdata` | `2026f-0ubuntu0.24.04.1` | [tzdata 2026f-0ubuntu0.24.04.1](https://launchpad.net/ubuntu/+source/tzdata/2026f-0ubuntu0.24.04.1) |
+| `ubuntu-keyring` | `2023.11.28.1` | [ubuntu-keyring 2023.11.28.1](https://launchpad.net/ubuntu/+source/ubuntu-keyring/2023.11.28.1) |
+| `unminimize` | `0.2.1` | [unminimize 0.2.1](https://launchpad.net/ubuntu/+source/unminimize/0.2.1) |
+| `util-linux` | `2.39.3-9ubuntu6.7` | [util-linux 2.39.3-9ubuntu6.7](https://launchpad.net/ubuntu/+source/util-linux/2.39.3-9ubuntu6.7) |
+| `zlib1g:amd64` | `1:1.3.dfsg-3.1ubuntu2.3` | [zlib 1:1.3.dfsg-3.1ubuntu2.3](https://launchpad.net/ubuntu/+source/zlib/1%3A1.3.dfsg-3.1ubuntu2.3) |

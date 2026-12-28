@@ -1,0 +1,9 @@
+{
+  "source_revision": "ea904179e65fb8f909cdc5bfe6ff67d664c7af67",
+  "source_files": {
+    "runtime/native/pi05/model_libtorch.h": "7d20a28d9792c36c16e58bd6ae05a0ec693362804dea0173bd48be4a898a22de",
+    "runtime/native/pi05/stage_api.h": "69f8e483211b4d223d090ab2de55bae4b7c352e7551ae68b5275681e3e71569c",
+    "runtime/native/pi05/tokenizer_sentencepiece.h": "5616de2d78ff3ce214800e4a0e6ec0f3d245b8c31a0411b66ec4786802176fc5",
+    "runtime/native/pi05/image_jpeg.c": "e824226b58954e6de4e864b8dd3065f3cb5bf7d8ae2f8a0e8dda6ee4207cf25b"
+  }
+}

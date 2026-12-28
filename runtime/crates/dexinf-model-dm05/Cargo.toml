@@ -1,0 +1,46 @@
+[package]
+name = "dexinf-model-dm05"
+autobins = false
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+description = "DM05 model adapter and native CUDA runtime for dexinf"
+license.workspace = true
+repository.workspace = true
+publish = false
+build = "build.rs"
+
+[features]
+default = []
+native-runtime = []
+
+[lib]
+name = "dm05_fastinfer"
+path = "src/lib.rs"
+
+[dependencies]
+dexinf-core = { path = "../dexinf-core" }
+anyhow = "1.0"
+clap = { version = "4.5", features = ["derive", "env"] }
+hex = "0.4"
+half = "2.7"
+image = { version = "0.25", default-features = false, features = ["jpeg", "png"] }
+libc = "0.2"
+memmap2 = "0.9"
+rayon = "1.12"
+safetensors = "0.8"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+sha2 = "0.10"
+thiserror = "2.0"
+tokenizers = "0.22"
+toml = "0.9"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "fmt"] }
+
+[dev-dependencies]
+approx = "0.5"
+tempfile = "3.20"
+
+[build-dependencies]
+cmake = "0.1"

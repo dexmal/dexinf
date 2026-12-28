@@ -1,0 +1,70 @@
+# Optional named BuildKit context: --build-context runtime-profiles=/path/to/profiles
+ARG DEXINF_BUILD_IMAGE=dexinf:build-0.1.0
+ARG CUDA_RUNTIME_IMAGE=nvcr.io/nvidia/cuda@sha256:e711c99333fdfe8ae1e677b4972be6c5021f0128a1d31f775c7e58d88921b6a9
+
+FROM ${DEXINF_BUILD_IMAGE} AS dexinf-builder
+
+FROM scratch AS runtime-profiles
+COPY LICENSE /LICENSE
+
+FROM runtime-profiles AS selected-runtime-profiles
+
+FROM scratch AS runtime-notices
+FROM runtime-notices AS selected-runtime-notices
+
+FROM ${CUDA_RUNTIME_IMAGE} AS runtime-deps
+ARG UBUNTU_APT_MIRROR=https://archive.ubuntu.com/ubuntu
+RUN --mount=type=tmpfs,target=/mnt/apt \
+    for suite in noble noble-updates noble-security; do \
+        printf 'deb [signed-by=/usr/share/keyrings/ubuntu-archive-keyring.gpg] %s %s main\n' \
+            "$UBUNTU_APT_MIRROR" "$suite"; \
+    done > /mnt/apt/ubuntu.list \
+    && apt-get -o Dir::Etc::sourcelist=/mnt/apt/ubuntu.list -o Dir::Etc::sourceparts=- \
+        -o Acquire::Languages=none -o Acquire::Retries=2 -o Acquire::https::Timeout=30 update \
+    && apt-get -o Dir::Etc::sourcelist=/mnt/apt/ubuntu.list -o Dir::Etc::sourceparts=- \
+        -o Acquire::Retries=2 -o Acquire::https::Timeout=30 install -y --no-install-recommends binutils libgomp1 python3 \
+    && rm -rf /var/lib/apt/lists/*
+ENV PYTHONPATH=/opt/dexinf/python \
+    PYTHONDONTWRITEBYTECODE=1
+
+FROM runtime-deps AS validated-runtime-profiles
+ARG DEXINF_PUBLIC_RUNTIME=0
+RUN --mount=type=bind,from=selected-runtime-profiles,target=/mnt/profiles \
+    --mount=type=bind,source=tools/docker/runtime/prepare_profiles.py,target=/tmp/prepare_profiles.py \
+    case "$DEXINF_PUBLIC_RUNTIME" in \
+        0) set -- ;; \
+        1) . /etc/os-release; \
+           test "$ID" = ubuntu && test "$VERSION_ID" = 24.04 && test ! -e /NGC-DL-CONTAINER-LICENSE \
+               || { echo "Public runtime requires the Ubuntu 24.04 base." >&2; exit 1; }; \
+           set -- --dm1-only ;; \
+        *) echo "Set DEXINF_PUBLIC_RUNTIME to 0 or 1." >&2; exit 1 ;; \
+    esac \
+    && python3 /tmp/prepare_profiles.py --validate-context /mnt/profiles --out /opt/prepared-runtime-profiles "$@"
+
+FROM runtime-deps AS runtime
+ARG DEXINF_PUBLIC_RUNTIME=0
+WORKDIR /opt/dexinf
+RUN --mount=type=bind,target=/mnt/dexinf-source \
+    --mount=type=bind,from=dexinf-builder,source=/opt/dexinf-venv,target=/mnt/builder-venv \
+    if [ "$DEXINF_PUBLIC_RUNTIME" = 1 ]; then set -- --public; else set --; fi \
+    && python3 /mnt/dexinf-source/tools/docker/runtime/stage_runtime.py \
+        /mnt/dexinf-source /mnt/builder-venv /opt/dexinf "$@"
+COPY --from=dexinf-builder /opt/dexinf-native/dm1/dexinf /opt/dexinf-native/dm1/dexinf
+COPY --from=dexinf-builder /opt/dexinf-native/dm1/libdexinf_dm1.so /opt/dexinf-native/dm1/libdexinf_dm1.so
+COPY --from=validated-runtime-profiles /opt/prepared-runtime-profiles/ /opt/dexinf-runtime/profiles/
+ENV NVIDIA_VISIBLE_DEVICES=all \
+    NVIDIA_DRIVER_CAPABILITIES=compute,utility \
+    DEXINF_DM1_RUNTIME=/opt/dexinf-native/dm1/dexinf \
+    DEXINF_DM1_LIBRARY=/opt/dexinf-native/dm1/libdexinf_dm1.so
+COPY --chmod=0755 tools/docker/runtime/start.sh /usr/local/bin/dexinf
+COPY --chmod=0755 tools/docker/runtime/dm1-checkpoint.sh /usr/local/bin/serve-checkpoint
+RUN --mount=type=bind,from=selected-runtime-notices,target=/mnt/native-notices \
+    --mount=type=bind,source=tools/docker/runtime/stage_native_notices.py,target=/tmp/stage_native_notices.py \
+    if [ "$DEXINF_PUBLIC_RUNTIME" = 1 ]; then \
+        python3 /tmp/stage_native_notices.py --install-context /mnt/native-notices /opt/dexinf/licenses/native; \
+    fi
+EXPOSE 8000
+ENTRYPOINT ["/usr/local/bin/dexinf"]
+CMD ["serve", "--bundle", "/bundle", "--host", "0.0.0.0"]
+
+FROM runtime AS default-runtime

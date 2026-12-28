@@ -1,0 +1,12 @@
+#include <cuda.h>
+
+CUresult dm05_prefix_attention_head_to_token_b704_704x256x8x1441792x1024_warps8xstages1(CUstream stream, CUdeviceptr input_ptr, CUdeviceptr output_ptr);
+void load_dm05_prefix_attention_head_to_token_b704_704x256x8x1441792x1024_warps8xstages1();
+void unload_dm05_prefix_attention_head_to_token_b704_704x256x8x1441792x1024_warps8xstages1();
+
+int dm05_prefix_attention_head_to_token_b704_get_num_algos(void);
+
+CUresult dm05_prefix_attention_head_to_token_b704_default(CUstream stream, CUdeviceptr input_ptr, CUdeviceptr output_ptr);
+CUresult dm05_prefix_attention_head_to_token_b704(CUstream stream, CUdeviceptr input_ptr, CUdeviceptr output_ptr, int algo_id);
+void load_dm05_prefix_attention_head_to_token_b704();
+void unload_dm05_prefix_attention_head_to_token_b704();

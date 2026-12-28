@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "model_id": "dm05-robotwin2",
+  "suite": "robotwin2-full",
+  "episodes": 10000,
+  "require_disjoint_selection_confirmation": true,
+  "minimum_delta_successes": 0
+}

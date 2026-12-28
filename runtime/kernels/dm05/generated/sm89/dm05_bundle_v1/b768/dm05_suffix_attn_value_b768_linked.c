@@ -1,0 +1,52 @@
+#include <cuda.h>
+#include <stdint.h>
+#include <assert.h>
+
+// launcher for: dm05_suffix_attn_value_b768_1x768x10x778x778x8x4x256x16x64x64_warps4xstages4
+CUresult dm05_suffix_attn_value_b768_0a0bf92f_0d1d2d3d4567891011121314(CUstream stream, CUdeviceptr probs_ptr, CUdeviceptr prefix_value_ptr, CUdeviceptr suffix_value_ptr, CUdeviceptr out_ptr);
+
+CUresult dm05_suffix_attn_value_b768_1x768x10x778x778x8x4x256x16x64x64_warps4xstages4(CUstream stream, CUdeviceptr probs_ptr, CUdeviceptr prefix_value_ptr, CUdeviceptr suffix_value_ptr, CUdeviceptr out_ptr){
+  if ((probs_ptr % 16 == 0) && (prefix_value_ptr % 16 == 0) && (suffix_value_ptr % 16 == 0) && (out_ptr % 16 == 0))
+    return dm05_suffix_attn_value_b768_0a0bf92f_0d1d2d3d4567891011121314(stream, probs_ptr, prefix_value_ptr, suffix_value_ptr, out_ptr);
+
+  return CUDA_ERROR_INVALID_VALUE;
+}
+
+// load for: dm05_suffix_attn_value_b768_1x768x10x778x778x8x4x256x16x64x64_warps4xstages4
+void load_dm05_suffix_attn_value_b768_0a0bf92f_0d1d2d3d4567891011121314();
+void load_dm05_suffix_attn_value_b768_1x768x10x778x778x8x4x256x16x64x64_warps4xstages4() {
+  load_dm05_suffix_attn_value_b768_0a0bf92f_0d1d2d3d4567891011121314();
+}
+
+// unload for: dm05_suffix_attn_value_b768_1x768x10x778x778x8x4x256x16x64x64_warps4xstages4
+void unload_dm05_suffix_attn_value_b768_0a0bf92f_0d1d2d3d4567891011121314();
+void unload_dm05_suffix_attn_value_b768_1x768x10x778x778x8x4x256x16x64x64_warps4xstages4() {
+  unload_dm05_suffix_attn_value_b768_0a0bf92f_0d1d2d3d4567891011121314();
+}
+
+typedef CUresult (*kernel_func_t)(CUstream stream, CUdeviceptr probs_ptr, CUdeviceptr prefix_value_ptr, CUdeviceptr suffix_value_ptr, CUdeviceptr out_ptr);
+kernel_func_t dm05_suffix_attn_value_b768_kernels[] = {
+  dm05_suffix_attn_value_b768_1x768x10x778x778x8x4x256x16x64x64_warps4xstages4,
+};
+
+int dm05_suffix_attn_value_b768_get_num_algos(void){
+  return (int)(sizeof(dm05_suffix_attn_value_b768_kernels) / sizeof(dm05_suffix_attn_value_b768_kernels[0]));
+}
+
+CUresult dm05_suffix_attn_value_b768(CUstream stream, CUdeviceptr probs_ptr, CUdeviceptr prefix_value_ptr, CUdeviceptr suffix_value_ptr, CUdeviceptr out_ptr, int algo_id){
+  assert (algo_id < (int)sizeof(dm05_suffix_attn_value_b768_kernels));
+  return dm05_suffix_attn_value_b768_kernels[algo_id](stream, probs_ptr, prefix_value_ptr, suffix_value_ptr, out_ptr);
+}
+
+void load_dm05_suffix_attn_value_b768(void){
+  load_dm05_suffix_attn_value_b768_1x768x10x778x778x8x4x256x16x64x64_warps4xstages4();
+}
+
+void unload_dm05_suffix_attn_value_b768(void){
+  unload_dm05_suffix_attn_value_b768_1x768x10x778x778x8x4x256x16x64x64_warps4xstages4();
+}
+
+
+CUresult dm05_suffix_attn_value_b768_default(CUstream stream, CUdeviceptr probs_ptr, CUdeviceptr prefix_value_ptr, CUdeviceptr suffix_value_ptr, CUdeviceptr out_ptr){
+  return dm05_suffix_attn_value_b768(stream, probs_ptr, prefix_value_ptr, suffix_value_ptr, out_ptr, 0);
+}

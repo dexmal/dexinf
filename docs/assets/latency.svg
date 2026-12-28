@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="486" viewBox="0 0 1200 486" role="img" aria-labelledby="title desc">
+  <title id="title">PI0.5 end-to-end latency</title>
+  <desc id="desc">On RTX 4090D, Dexinf took 32.78 ms per LIBERO HTTP round trip versus 82.91 ms for OpenPI/JAX. In separate 2,000-episode LIBERO evaluations, OpenPI/JAX and Dexinf (seed 7) each achieved 96.80% success. FlashRT and SGLang reported different workloads on other devices.</desc>
+  <defs>
+    <linearGradient id="bg" x2="1" y2=".3">
+      <stop stop-color="#0b152b"/><stop offset="1" stop-color="#123952"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="486" rx="20" fill="url(#bg)"/>
+  <g font-family="DejaVu Sans,Arial,sans-serif" fill="#f5faff">
+    <text x="40" y="54" font-size="32" font-weight="bold">PI0.5 · End-to-end latency</text>
+    <text x="1160" y="52" text-anchor="end" font-size="22" fill="#b9cfe4">P50 latency in ms  /  Lower is better</text>
+    <text x="37" y="139" font-size="75" font-weight="bold" fill="#52eed2">2.53×</text>
+    <text x="310" y="104" font-size="29" font-weight="bold">Dexinf speedup over OpenPI/JAX</text>
+    <text x="310" y="140" font-size="21" fill="#b9cfe4">RTX 4090D · LIBERO · 10 steps · HTTP round trip</text>
+    <path d="M885 78V146" stroke="#42617a"/>
+    <g text-anchor="middle">
+      <text x="1020" y="102" font-size="27" font-weight="bold" fill="#52eed2">96.80% each</text>
+      <text x="1020" y="129" font-size="19">LIBERO success</text>
+      <text x="1020" y="152" font-size="17" fill="#b9cfe4">1,936 / 2,000 per run</text>
+    </g>
+    <path d="M40 194H1160 M40 438H1160" stroke="#42617a"/>
+    <g font-size="18" fill="#b9cfe4">
+      <text x="40" y="181">Framework</text>
+      <text x="511" y="181">0</text><text x="658" y="181">50</text>
+      <text x="802" y="181">100</text><text x="952" y="181">150 ms</text>
+    </g>
+    <path d="M516 194V438 M666 194V438 M816 194V438 M966 194V438" stroke="#38546b"/>
+    <g font-size="22">
+      <g transform="translate(0 225)" fill="#f5faff">
+        <text x="40" y="-2">SGLang</text>
+        <text x="40" y="20" font-size="18" font-weight="normal" fill="#b9cfe4">RTX 5090 · 4 robots, 3 cameras</text>
+        <rect x="516" y="-10" width="453" height="20" rx="5" fill="#496985"/>
+        <rect x="516" y="-10" width="405.00" height="20" rx="5" fill="#8daac9"/>
+        <text x="1160" y="8" text-anchor="end">135–151 ms</text>
+      </g>
+      <g transform="translate(0 285)" fill="#f5faff">
+        <text x="40" y="-2">OpenPI/JAX</text>
+        <text x="40" y="20" font-size="18" font-weight="normal" fill="#b9cfe4">RTX 4090D · HTTP round trip</text>
+        <rect x="516" y="-10" width="248.73" height="20" rx="5" fill="#8daac9"/>
+        <text x="1160" y="8" text-anchor="end">82.91 ms</text>
+      </g>
+      <g transform="translate(0 345)" fill="#f5faff">
+        <text x="40" y="-2">FlashRT FP8</text>
+        <text x="40" y="20" font-size="18" font-weight="normal" fill="#b9cfe4">Jetson AGX Thor · Observation to action</text>
+        <rect x="516" y="-10" width="122.13" height="20" rx="5" fill="#8daac9"/>
+        <text x="1160" y="8" text-anchor="end">40.71 ms</text>
+      </g>
+      <g transform="translate(0 405)" fill="#52eed2" font-weight="bold">
+        <text x="40" y="-2">Dexinf</text>
+        <text x="40" y="20" font-size="18" font-weight="normal" fill="#b9cfe4">RTX 4090D · HTTP round trip</text>
+        <rect x="516" y="-10" width="98.34" height="20" rx="5" fill="#52eed2"/>
+        <text x="1160" y="8" text-anchor="end">32.78 ms</text>
+      </g>
+    </g>
+    <text x="40" y="469" font-size="18" fill="#b9cfe4">Only Dexinf and OpenPI/JAX share the same test protocol. Other results use different hardware or workloads.</text>
+  </g>
+</svg>

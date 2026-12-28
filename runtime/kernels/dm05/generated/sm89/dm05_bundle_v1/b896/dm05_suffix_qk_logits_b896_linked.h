@@ -1,0 +1,12 @@
+#include <cuda.h>
+
+CUresult dm05_suffix_qk_logits_b896_1x896x10x906x906x8x4x256x0p0625x16x32x64_warps4xstages4(CUstream stream, CUdeviceptr query_ptr, CUdeviceptr prefix_key_ptr, CUdeviceptr suffix_key_ptr, CUdeviceptr prefix_visible_mask_ptr, CUdeviceptr logits_ptr);
+void load_dm05_suffix_qk_logits_b896_1x896x10x906x906x8x4x256x0p0625x16x32x64_warps4xstages4();
+void unload_dm05_suffix_qk_logits_b896_1x896x10x906x906x8x4x256x0p0625x16x32x64_warps4xstages4();
+
+int dm05_suffix_qk_logits_b896_get_num_algos(void);
+
+CUresult dm05_suffix_qk_logits_b896_default(CUstream stream, CUdeviceptr query_ptr, CUdeviceptr prefix_key_ptr, CUdeviceptr suffix_key_ptr, CUdeviceptr prefix_visible_mask_ptr, CUdeviceptr logits_ptr);
+CUresult dm05_suffix_qk_logits_b896(CUstream stream, CUdeviceptr query_ptr, CUdeviceptr prefix_key_ptr, CUdeviceptr suffix_key_ptr, CUdeviceptr prefix_visible_mask_ptr, CUdeviceptr logits_ptr, int algo_id);
+void load_dm05_suffix_qk_logits_b896();
+void unload_dm05_suffix_qk_logits_b896();

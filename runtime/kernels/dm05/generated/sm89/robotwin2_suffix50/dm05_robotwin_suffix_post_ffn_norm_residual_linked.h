@@ -1,0 +1,12 @@
+#include <cuda.h>
+
+CUresult dm05_robotwin_suffix_post_ffn_norm_residual_3072x1x50x50x1024x1em06x1024_warps8xstages3(CUstream stream, CUdeviceptr mlp_out_ptr, CUdeviceptr residual_ptr, CUdeviceptr mlp_gate_ptr, CUdeviceptr post_ffn_norm_weight_ptr, CUdeviceptr layer_out_ptr);
+void load_dm05_robotwin_suffix_post_ffn_norm_residual_3072x1x50x50x1024x1em06x1024_warps8xstages3();
+void unload_dm05_robotwin_suffix_post_ffn_norm_residual_3072x1x50x50x1024x1em06x1024_warps8xstages3();
+
+int dm05_robotwin_suffix_post_ffn_norm_residual_get_num_algos(void);
+
+CUresult dm05_robotwin_suffix_post_ffn_norm_residual_default(CUstream stream, CUdeviceptr mlp_out_ptr, CUdeviceptr residual_ptr, CUdeviceptr mlp_gate_ptr, CUdeviceptr post_ffn_norm_weight_ptr, CUdeviceptr layer_out_ptr);
+CUresult dm05_robotwin_suffix_post_ffn_norm_residual(CUstream stream, CUdeviceptr mlp_out_ptr, CUdeviceptr residual_ptr, CUdeviceptr mlp_gate_ptr, CUdeviceptr post_ffn_norm_weight_ptr, CUdeviceptr layer_out_ptr, int algo_id);
+void load_dm05_robotwin_suffix_post_ffn_norm_residual();
+void unload_dm05_robotwin_suffix_post_ffn_norm_residual();

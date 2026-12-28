@@ -1,0 +1,12 @@
+#include <cuda.h>
+
+CUresult dm05_prefix_attn_postnorm_residual_prenorm_b576_576x2560x1em06x1em06x1024_warps8xstages3(CUstream stream, CUdeviceptr attn_embeds_ptr, CUdeviceptr hidden_states_ptr, CUdeviceptr post_attention_weight_ptr, CUdeviceptr pre_feedforward_weight_ptr, CUdeviceptr residual_ptr, CUdeviceptr mlp_input_ptr);
+void load_dm05_prefix_attn_postnorm_residual_prenorm_b576_576x2560x1em06x1em06x1024_warps8xstages3();
+void unload_dm05_prefix_attn_postnorm_residual_prenorm_b576_576x2560x1em06x1em06x1024_warps8xstages3();
+
+int dm05_prefix_attn_postnorm_residual_prenorm_b576_get_num_algos(void);
+
+CUresult dm05_prefix_attn_postnorm_residual_prenorm_b576_default(CUstream stream, CUdeviceptr attn_embeds_ptr, CUdeviceptr hidden_states_ptr, CUdeviceptr post_attention_weight_ptr, CUdeviceptr pre_feedforward_weight_ptr, CUdeviceptr residual_ptr, CUdeviceptr mlp_input_ptr);
+CUresult dm05_prefix_attn_postnorm_residual_prenorm_b576(CUstream stream, CUdeviceptr attn_embeds_ptr, CUdeviceptr hidden_states_ptr, CUdeviceptr post_attention_weight_ptr, CUdeviceptr pre_feedforward_weight_ptr, CUdeviceptr residual_ptr, CUdeviceptr mlp_input_ptr, int algo_id);
+void load_dm05_prefix_attn_postnorm_residual_prenorm_b576();
+void unload_dm05_prefix_attn_postnorm_residual_prenorm_b576();

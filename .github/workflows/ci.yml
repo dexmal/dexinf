@@ -1,0 +1,64 @@
+name: CPU checks
+
+on: pull_request
+
+permissions:
+  contents: read
+
+jobs:
+  python:
+    name: Python, formatting and wheel
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      CUDA_VISIBLE_DEVICES: ""
+      OMP_NUM_THREADS: "2"
+      OPENBLAS_NUM_THREADS: "1"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@83679a892e2d95755f2dac6acb0bfd1e9ac5d548 # v6.1.0
+        with:
+          python-version: "3.12"
+      - name: Install CPU dependencies
+        run: |
+          python -m pip install torch==2.7.1 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install -e '.[dev,pi05,train,style]'
+      - name: Check formatting
+        run: |
+          ruff format --check dexinf tools tests examples tutorial
+          python tools/format_native.py --check
+      - name: Run CPU tests
+        run: python -m pytest -q
+      - name: Build and install the wheel outside the checkout
+        run: |
+          python -m build --outdir "$RUNNER_TEMP/dist"
+          python -m venv "$RUNNER_TEMP/wheel-env"
+          "$RUNNER_TEMP/wheel-env/bin/python" -m pip install "$RUNNER_TEMP"/dist/*.whl
+          cd "$RUNNER_TEMP"
+          wheel-env/bin/python -m dexinf models
+
+  native:
+    name: Native C++ and Rust
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      RUSTUP_TOOLCHAIN: "1.97.1"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install the Rust toolchain
+        run: rustup toolchain install "$RUSTUP_TOOLCHAIN" --profile minimal --component rustfmt
+      - name: Run DM1 native CPU checks
+        run: |
+          c++ -std=c++17 -pthread -Iruntime/native/dm1 runtime/native/dm1/tests/rank_gate.cc -o "$RUNNER_TEMP/rank-gate"
+          timeout 10 "$RUNNER_TEMP/rank-gate"
+          c++ -std=c++17 -Iruntime/native/dm1 runtime/native/dm1/tests/drafter.cc -o "$RUNNER_TEMP/drafter"
+          timeout 10 "$RUNNER_TEMP/drafter"
+      - name: Check Rust formatting and tests
+        run: |
+          cargo fmt --all -- --check
+          cargo test --workspace --locked
+          cargo test --locked -p dexinf-runtime --features dm1

@@ -1,0 +1,2 @@
+# Preserve the pinned upstream header bytes, including existing whitespace.
+include/** -whitespace
