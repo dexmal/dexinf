@@ -10,4 +10,4 @@ Dexinf, NVIDIA, and PyTorch license notices are included in the image under `/op
 
 ## Ubuntu corresponding source
 
-The Ubuntu package inventory identifies the OCI image index and Linux amd64 manifest. Each package's exact source version links to its upstream sources, Ubuntu packaging and patches, and signed source metadata. Publish the matching inventory link next to the image's pull instructions. [Ubuntu package inventory for runtime 0.1.0](licenses/runtime-0.1.0-ubuntu-sources.md)
+The Ubuntu package inventory identifies the OCI image index and Linux amd64 manifest. Each package's exact source version links to its upstream sources, Ubuntu packaging and patches, and signed source metadata. Publish the matching inventory link next to the image's pull instructions. [Runtime 0.1.1 image and Ubuntu inventory](licenses/runtime-0.1.1-ubuntu-sources.md) · [Ubuntu package inventory for runtime 0.1.0](licenses/runtime-0.1.0-ubuntu-sources.md)

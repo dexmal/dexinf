@@ -4,14 +4,37 @@ set(LIBTORCH_ROOT "" CACHE PATH "Root containing include/ATen and lib/libtorch_c
 set(NVIDIA_ROOT "${LIBTORCH_ROOT}/../nvidia" CACHE PATH "NVIDIA CUDA 12 and NCCL packages")
 set(CMAKE_CUDA_ARCHITECTURES "89;90;120" CACHE STRING "Supported GPU architectures")
 enable_language(CUDA)
-find_package(Threads REQUIRED)
+
+# Linking libcudart.so.12 alone does not constrain the embedded CUDA images.
+option(DEXINF_DM1_CUDA_128 "Build DM1 for CUDA 12.8 drivers" ON)
 find_package(Python3 COMPONENTS Interpreter REQUIRED)
+set(prefill_env)
+if(DEXINF_DM1_CUDA_128)
+    if(NOT CMAKE_CUDA_COMPILER_ID STREQUAL "NVIDIA" OR
+       NOT CMAKE_CUDA_COMPILER_VERSION MATCHES "^12[.]8[.]")
+        message(FATAL_ERROR
+            "DM1 release builds require CUDA 12.8. Select nvcc with "
+            "-DCMAKE_CUDA_COMPILER=/path/to/cuda-12.8/bin/nvcc in a clean build directory. "
+            "For local builds targeting a different driver, use -DDEXINF_DM1_CUDA_128=OFF.")
+    endif()
+    get_filename_component(cuda_bin "${CMAKE_CUDA_COMPILER}" DIRECTORY)
+    set(ptxas "${cuda_bin}/ptxas")
+    execute_process(COMMAND "${ptxas}" --version OUTPUT_VARIABLE ptxas_version
+                    COMMAND_ERROR_IS_FATAL ANY)
+    if(NOT ptxas_version MATCHES "release 12[.]8,")
+        message(FATAL_ERROR "Expected CUDA 12.8 ptxas at ${ptxas}")
+    endif()
+    # Triton otherwise selects its own bundled assembler for each architecture.
+    set(prefill_env "${CMAKE_COMMAND}" -E env
+        "TRITON_PTXAS_PATH=${ptxas}" "TRITON_PTXAS_BLACKWELL_PATH=${ptxas}")
+endif()
+find_package(Threads REQUIRED)
 find_library(CUDA_DRIVER_LIBRARY cuda HINTS "${CMAKE_CUDA_COMPILER_TOOLKIT_ROOT}/lib64/stubs" REQUIRED)
 add_custom_command(
     OUTPUT dm1_prefill.inc
-    COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/compile_prefill.py"
+    COMMAND ${prefill_env} "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/compile_prefill.py"
         dm1_prefill.inc ${CMAKE_CUDA_ARCHITECTURES}
-    DEPENDS compile_prefill.py
+    DEPENDS compile_prefill.py "${CMAKE_CURRENT_SOURCE_DIR}/CMakeLists.txt"
     VERBATIM)
 
 find_path(NLOHMANN_INCLUDE_DIR nlohmann/json.hpp REQUIRED)

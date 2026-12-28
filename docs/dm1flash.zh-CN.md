@@ -17,7 +17,7 @@ DM1-Flash 默认使用 `POST /v1/infer`。同一个 Rust/CUDA 服务支持 JSON�
 当前镜像兼容新版 `dm1_flash`（`DM1FlashForCausalLM`）和旧版 `dexbotic_dm05_qwen35` 配置。请从同一版本下载完整目录，避免混用配置文件。首次使用新版配置前，请拉取下方镜像并重新创建容器。
 
 ```bash
-DEXINF_RUNTIME_IMAGE=dexmal/dexinf:runtime-0.1.0
+DEXINF_RUNTIME_IMAGE=dexmal/dexinf:runtime-0.1.1
 docker pull "$DEXINF_RUNTIME_IMAGE"
 hf download Dexmal/DM1-Flash --local-dir ./dm1-flash
 DM1_FLASH_DIR="$(realpath ./dm1-flash)"
@@ -241,11 +241,11 @@ docker run --rm \
 
 ```bash
 docker build -f Dockerfile.runtime \
-  --build-arg DEXINF_BUILD_IMAGE=dexinf:build-0.1.0 -t dexinf:runtime-0.1.0 .
+  --build-arg DEXINF_BUILD_IMAGE=dexinf:build-0.1.0 -t dexinf:runtime-0.1.1 .
 docker run --pull=never --rm -d --name dexinf-dm1 --gpus 'device=0' -p 127.0.0.1:8000:8000 \
   --mount type=bind,src="$DM1_FLASH_DIR",dst=/models/dm1-flash,readonly \
   --mount type=bind,src="$PWD/bundles/dm1-flash",dst=/bundle,readonly \
-  dexinf:runtime-0.1.0 serve --bundle /bundle --host 0.0.0.0 --candidate
+  dexinf:runtime-0.1.1 serve --bundle /bundle --host 0.0.0.0 --candidate
 curl -fsS --retry 45 --retry-all-errors --retry-delay 3 --retry-max-time 150 \
   http://127.0.0.1:8000/ready
 ```

@@ -27,11 +27,11 @@
 Run these commands from the repository root on Linux x86-64 with Docker, NVIDIA Container Toolkit, a CUDA 12.8-compatible driver and about 20 GiB of host RAM. [CLI installation](https://huggingface.co/docs/huggingface_hub/guides/cli) · [DM1-Flash weights](https://huggingface.co/Dexmal/DM1-Flash)
 
 ```bash
-docker pull dexmal/dexinf:runtime-0.1.0
+docker pull dexmal/dexinf:runtime-0.1.1
 hf download Dexmal/DM1-Flash --local-dir ./models/dm1-flash
 docker run --rm -d --name dexinf-dm1 --gpus 'device=0' -p 127.0.0.1:8000:8000 \
   --mount type=bind,src="$(realpath ./models/dm1-flash)",dst=/models/dm1-flash,readonly \
-  dexmal/dexinf:runtime-0.1.0 serve-checkpoint --model /models/dm1-flash --candidate
+  dexmal/dexinf:runtime-0.1.1 serve-checkpoint --model /models/dm1-flash --candidate
 curl -fsS --retry 60 --retry-all-errors --retry-delay 3 --retry-max-time 180 \
   http://127.0.0.1:8000/ready
 ```

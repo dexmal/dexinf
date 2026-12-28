@@ -15,6 +15,8 @@ docker run --rm dexinf:build-0.1.0 --version
 
 The builder compiles DM1-Flash for RTX 4090 (SM 89) by default. For H100 or RTX PRO 6000, pass `--build-arg DM1_CUDA_ARCHITECTURES=90` or `--build-arg DM1_CUDA_ARCHITECTURES=120` respectively. Match the compiled native library to the bundle's `--target`. The combined build (`docker build .`) and its `--target builder` accept the same architecture argument. After editing the builder stages in `Dockerfile.build`, run `python tools/docker/builder/sync_dockerfile.py` to update `Dockerfile`.
 
+DM1 release builds require CUDA 12.8 for both `nvcc` and the Triton `ptxas` assembler. When building outside Docker, select the toolkit with `-DCMAKE_CUDA_COMPILER=/path/to/cuda-12.8/bin/nvcc` in a clean CMake build directory. Use `-DDEXINF_DM1_CUDA_128=OFF` only for local builds targeting a different driver.
+
 ## 2. Prepare runtime profiles inside the builder
 
 The runtime image can include profiles for DM1-Flash, DM05, and PI0.5. Each profile takes the native executable, libraries, and license notices from a complete schema 2 execution bundle for the target GPU. Prepare the bundles you want to include.
@@ -53,8 +55,8 @@ docker run --rm --entrypoint python \
 docker build -f Dockerfile.runtime \
   --build-arg DEXINF_BUILD_IMAGE=dexinf:build-0.1.0 \
   --build-context "runtime-profiles=$IMAGE_INPUTS/profiles" \
-  -t dexinf:runtime-0.1.0 .
-docker run --rm dexinf:runtime-0.1.0 --help
+  -t dexinf:runtime-0.1.1 .
+docker run --rm dexinf:runtime-0.1.1 --help
 ```
 
 With a runtime rebuilt from this checkout, `serve-checkpoint --model /models/dm1-flash --candidate --host 0.0.0.0 --port 8081 --device cuda:0` selects the native listening address, port and GPU. Map the same container port with `-p 8081:8081`. The checkpoint default mode is `cot`. Both `--dm1-mode no_cot` and `--dm1-mode nocot` select action-only mode. Each launch reclaims temporary checkpoint bundles from earlier stopped instances. The existing Docker Hub tag predates these options.
@@ -93,8 +95,8 @@ docker build -f Dockerfile.runtime \
   --build-arg DEXINF_BUILD_IMAGE=dexinf:build-0.1.0 \
   --build-context "runtime-profiles=$DM1_IMAGE_INPUTS/profiles" \
   --build-context "runtime-notices=$DM1_IMAGE_INPUTS/notices" \
-  -t dexinf:runtime-0.1.0-dockerhub .
-docker run --rm dexinf:runtime-0.1.0-dockerhub --help
+  -t dexinf:runtime-0.1.1-dockerhub .
+docker run --rm dexinf:runtime-0.1.1-dockerhub --help
 ```
 
 Serve DM05 and PI0.5 with `serve --bundle /bundle` by mounting their complete execution bundles, including TensorRT libraries and engines. Dexinf, PyTorch, and NVIDIA license notices are in `/opt/dexinf/licenses/`. [Public image terms and Ubuntu corresponding source](runtime-third-party.md) · [Mount an execution bundle](serving.md#serve-model-assets-in-docker)
@@ -103,9 +105,9 @@ Link the public image terms and matching Ubuntu source inventory next to the pul
 
 ```bash
 DOCKERHUB_NAMESPACE=your-dockerhub-namespace
-PUBLIC_RUNTIME="docker.io/$DOCKERHUB_NAMESPACE/dexinf:runtime-0.1.0"
+PUBLIC_RUNTIME="docker.io/$DOCKERHUB_NAMESPACE/dexinf:runtime-0.1.1"
 docker login
-docker tag dexinf:runtime-0.1.0-dockerhub "$PUBLIC_RUNTIME"
+docker tag dexinf:runtime-0.1.1-dockerhub "$PUBLIC_RUNTIME"
 docker push "$PUBLIC_RUNTIME"
 docker buildx imagetools inspect "$PUBLIC_RUNTIME"
 ```

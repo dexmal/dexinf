@@ -17,7 +17,7 @@ Use the Hugging Face CLI to download the complete model directory, including the
 The current image accepts both `dm1_flash` (`DM1FlashForCausalLM`) and legacy `dexbotic_dm05_qwen35` configurations. Download the complete directory from a single revision. Pull the image below and recreate the container before using the new configuration for the first time.
 
 ```bash
-DEXINF_RUNTIME_IMAGE=dexmal/dexinf:runtime-0.1.0
+DEXINF_RUNTIME_IMAGE=dexmal/dexinf:runtime-0.1.1
 docker pull "$DEXINF_RUNTIME_IMAGE"
 hf download Dexmal/DM1-Flash --local-dir ./dm1-flash
 DM1_FLASH_DIR="$(realpath ./dm1-flash)"
@@ -242,11 +242,11 @@ docker run --rm \
 
 ```bash
 docker build -f Dockerfile.runtime \
-  --build-arg DEXINF_BUILD_IMAGE=dexinf:build-0.1.0 -t dexinf:runtime-0.1.0 .
+  --build-arg DEXINF_BUILD_IMAGE=dexinf:build-0.1.0 -t dexinf:runtime-0.1.1 .
 docker run --pull=never --rm -d --name dexinf-dm1 --gpus 'device=0' -p 127.0.0.1:8000:8000 \
   --mount type=bind,src="$DM1_FLASH_DIR",dst=/models/dm1-flash,readonly \
   --mount type=bind,src="$PWD/bundles/dm1-flash",dst=/bundle,readonly \
-  dexinf:runtime-0.1.0 serve --bundle /bundle --host 0.0.0.0 --candidate
+  dexinf:runtime-0.1.1 serve --bundle /bundle --host 0.0.0.0 --candidate
 curl -fsS --retry 45 --retry-all-errors --retry-delay 3 --retry-max-time 150 \
   http://127.0.0.1:8000/ready
 ```

@@ -15,6 +15,8 @@ docker run --rm dexinf:build-0.1.0 --version
 
 DM1-Flash 的 builder 默认编译 RTX 4090（SM 89）。构建 H100 或 RTX PRO 6000 的 bundle 时，分别传入 `--build-arg DM1_CUDA_ARCHITECTURES=90` 或 `--build-arg DM1_CUDA_ARCHITECTURES=120`。生成的原生库应与 bundle 的 `--target` 对应。组合构建（`docker build .`）及其 `--target builder` 支持相同的架构参数。修改 `Dockerfile.build` 后，运行 `python tools/docker/builder/sync_dockerfile.py` 同步根目录的 `Dockerfile`。
 
+DM1 发布构建使用 CUDA 12.8 的 `nvcc` 和 `ptxas`，Triton 也使用同一套工具。在 Docker 外构建时，请在新的 CMake 构建目录中通过 `-DCMAKE_CUDA_COMPILER=/path/to/cuda-12.8/bin/nvcc` 指定工具链。仅在本地针对其他驱动构建时使用 `-DDEXINF_DM1_CUDA_128=OFF`。
+
 ## 2. 用 builder 生成 runtime profiles
 
 runtime 镜像可集成 DM1-Flash、DM05 和 PI0.5 的 profiles。每个 profile 从对应目标 GPU 的完整 schema 2 execution bundle 提取原生程序、共享库和许可证。先准备所需的 bundle。
@@ -53,8 +55,8 @@ docker run --rm --entrypoint python \
 docker build -f Dockerfile.runtime \
   --build-arg DEXINF_BUILD_IMAGE=dexinf:build-0.1.0 \
   --build-context "runtime-profiles=$IMAGE_INPUTS/profiles" \
-  -t dexinf:runtime-0.1.0 .
-docker run --rm dexinf:runtime-0.1.0 --help
+  -t dexinf:runtime-0.1.1 .
+docker run --rm dexinf:runtime-0.1.1 --help
 ```
 
 从当前源码重新构建 runtime 后，可用 `serve-checkpoint --model /models/dm1-flash --candidate --host 0.0.0.0 --port 8081 --device cuda:0` 指定监听地址、端口和 GPU，用 `-p 8081:8081` 映射容器端口。checkpoint 默认使用 `cot`。`--dm1-mode no_cot` 和 `--dm1-mode nocot` 均选择直接输出 action 的模式。每次启动都会回收此前已停止实例的临时 checkpoint bundle。现有 Docker Hub tag 早于这些参数发布。
@@ -93,8 +95,8 @@ docker build -f Dockerfile.runtime \
   --build-arg DEXINF_BUILD_IMAGE=dexinf:build-0.1.0 \
   --build-context "runtime-profiles=$DM1_IMAGE_INPUTS/profiles" \
   --build-context "runtime-notices=$DM1_IMAGE_INPUTS/notices" \
-  -t dexinf:runtime-0.1.0-dockerhub .
-docker run --rm dexinf:runtime-0.1.0-dockerhub --help
+  -t dexinf:runtime-0.1.1-dockerhub .
+docker run --rm dexinf:runtime-0.1.1-dockerhub --help
 ```
 
 DM05 和 PI0.5 仍用 `serve --bundle /bundle` 启动，需挂载各自的完整 bundle，其中包含 TensorRT 库和 engine。公开镜像内的第三方许可位于 `/opt/dexinf/licenses/`。[公开镜像许可及 Ubuntu 对应源码](runtime-third-party.md) · [挂载 execution bundle](serving.md#serve-model-assets-in-docker)
@@ -103,9 +105,9 @@ DM05 和 PI0.5 仍用 `serve --bundle /bundle` 启动，需挂载各自的完整
 
 ```bash
 DOCKERHUB_NAMESPACE=your-dockerhub-namespace
-PUBLIC_RUNTIME="docker.io/$DOCKERHUB_NAMESPACE/dexinf:runtime-0.1.0"
+PUBLIC_RUNTIME="docker.io/$DOCKERHUB_NAMESPACE/dexinf:runtime-0.1.1"
 docker login
-docker tag dexinf:runtime-0.1.0-dockerhub "$PUBLIC_RUNTIME"
+docker tag dexinf:runtime-0.1.1-dockerhub "$PUBLIC_RUNTIME"
 docker push "$PUBLIC_RUNTIME"
 docker buildx imagetools inspect "$PUBLIC_RUNTIME"
 ```

@@ -18,7 +18,7 @@ missing files in its writable layer before startup.
 ```bash
 docker run --rm --gpus 'device=0' -p 127.0.0.1:8000:8000 \
   --mount type=bind,src="$MODEL_ASSETS",dst=/bundle,readonly \
-  dexmal/dexinf:runtime-0.1.0 serve --bundle /bundle --host 0.0.0.0 --candidate
+  dexmal/dexinf:runtime-0.1.1 serve --bundle /bundle --host 0.0.0.0 --candidate
 ```
 
 For a custom image, use its local tag in the command above.
